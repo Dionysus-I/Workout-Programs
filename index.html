@@ -62,6 +62,11 @@ ol{padding-left:20px;margin-bottom:8px}
 #modal label{margin:10px 0}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--card2);border:1px solid var(--green);border-radius:10px;padding:10px 16px;display:none;z-index:9;width:max-content;max-width:92vw}
 #warn{display:none;border-color:var(--red)}
+.foot{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0a1126}
+.foot label{margin-bottom:8px}
+.foot .accent{font-size:13px;color:#c4b5ff;overflow-wrap:anywhere}
+.mistakes b{display:block;color:var(--red);font-size:13px}
+.mistakes ul{padding-left:20px;color:var(--muted);font-size:13px}
 </style>
 <div class="wrap">
   <header class="top">
@@ -94,11 +99,17 @@ const TABNAME={legs:['Ноги №1','Legs #1'],chest:['Груди + Тріце�
 const EN={};
 // [група, назва, тренажер, кроки, типова помилка]
 const LIB=[
-['Ноги','Жим ногами','Платформа для жиму','Притисни поперек і таз до спинки|Постав стопи на ширині плечей|Опускай платформу, доки таз не відривається|Видихни й вижми, не замикаючи коліна','Відрив тазу від сидіння'],
+['Ноги','Жим Платформи','Платформа для жиму','Притисни поперек і таз до спинки|Обери положення ніг|Опускай платформу, доки таз не відривається|Видихни й вижми, не замикаючи коліна','При витисканні платформи упор іде на носки, а не на п’яти|Відрив таза від спинки тренажера|Коліна зводяться в середину',[
+['Ноги зверху, широко, носки в сторони','Акцент на задню і внутрішню поверхню стегна'],
+['Ноги зверху, вузько, носки прямо','Акцент на задню поверхню і трохи на сідниці'],
+['Ноги внизу, широко, носки в сторони','Акцент на квадріцепс і також внутрішню поверхню стегна'],
+['Ноги внизу, вузько, носки прямо','Акцент на квадріцепс і латеральну частину стегна'],
+['Ноги на середині, широко, носки в сторони','Щось середнє: акцент між квадріцепсом, задньою частиною стегна, а також внутрішньою поверхнею стегна'],
+['Ноги на середині по центру, носки прямо','Щось між квадріцепсом та задньою поверхнею стегна']]],
 ['Ноги','Присідання в Сміті','Машина Сміта','Гриф на верх спини, не на шию|Стопи трохи попереду грифа|Присідай, спрямовуючи коліна в бік носків|Підіймайся, тиснучи всією стопою','Коліна завалюються всередину'],
 ['Ноги','Гакк-присідання','Гакк-машина','Спину й плечі притисни до опор|Зніми фіксатори|Плавно опустися в комфортну глибину|Вижми вгору без ривка','Відрив п’ят від платформи'],
 ['Ноги','Розгинання ніг','Тренажер для квадрицепса','Вісь тренажера навпроти коліна|Валик над стопою|Розігни ноги й коротко затримайся|Повільно опусти','Махи з великою вагою'],
-['Ноги','Згинання ніг лежачи','Тренажер для задньої поверхні стегна','Валик трохи вище п’ят|Притисни таз до лави|Зігни ноги до сідниць|Повільно поверни','Підіймання тазу'],
+['Ноги','Згинання Ніг Лежачи','Тренажер для задньої поверхні стегна','Ноги на ширині плечей|Коліно на рівні осі|Повністю згинай ноги до сідничних м’язів|Опускай у самий низ, трохи нижче паралелі','Коліна сильно випирають за осі назовні тренажера|Коліна сильно висунуті вперед до тренажера'],
 ['Ноги','Згинання ніг сидячи','Тренажер сидячи','Вісь навпроти коліна|Зафіксуй стегна валиком|Зігни коліна вниз і назад|Повільно поверни','Неповна амплітуда'],
 ['Ноги','Зведення ніг','Тренажер для привідних','Сядь рівно, спина на опорі|Виставь комфортну ширину|Плавно зведи стегна|Повільно розведи','Різке розведення'],
 ['Ноги','Розведення ніг','Тренажер для відвідних','Сядь рівно або трохи нахилися|Подушки зовні стегон|Розведи ноги|Повільно поверни','Удар плит унизу'],
@@ -152,7 +163,7 @@ addPh:'Впиши вправу…',add:'+ Додати',superset:'Суперсе
 newWT:'Нове тренування',create:'Створити',editWT:'Редагувати тренування',repWT:'Повторити тренування',copyBtn:'Створити копію',copied:'Скопійовано без позначок виконання',delWQ:'Видалити «{0}»?',delBtn:'Видалити',delExQ:'Видалити вправу?',
 newTabT:'Нова вкладка',tabNameL:'Назва, напр. «Спина та груди»',renTabT:'Перейменувати вкладку',newName:'Нова назва',delTabQ:'Видалити вкладку «{0}» і тренування в ній ({1})?',save:'Зберегти',cancel:'Скасувати',fillAll:'Заповни всі поля',
 wTitle:'Назва тренування',wTab:'Вкладка',wDate:'Дата тренування',defTitle:'День: {0}',
-search:'🔍 Пошук вправи або тренажера',all:'Усі',safe:'Починай з легкої ваги. За гострого болю зупинись.',how:'Як виконувати',mistake:'⚠️ Помилка: ',addToW:'+ Додати в тренування',nothing:'Нічого не знайдено.',whereTo:'Куди додати',newOpt:'➕ Нове тренування',dateNew:'Дата (для нового тренування)',addedToast:'Додано: {0}',
+search:'🔍 Пошук вправи або тренажера',all:'Усі',safe:'Починай з легкої ваги. За гострого болю зупинись.',how:'Як виконувати',mistake:'⚠️ Помилка: ',footPos:'Положення ніг',accent:'Акцент: ',addToW:'+ Додати в тренування',nothing:'Нічого не знайдено.',whereTo:'Куди додати',newOpt:'➕ Нове тренування',dateNew:'Дата (для нового тренування)',addedToast:'Додано: {0}',
 footLocal:'Дані зберігаються тільки в цьому браузері. Час від часу роби резервну копію.',footCloud:'Дані зберігаються у спільній базі. Тренер і клієнт бачать зміни одне одного наживо.',
 exp:'⬇️ Зберегти копію',imp:'⬆️ Відновити з копії',replaceQ:'Замінити поточні записи даними з копії?',replaceBtn:'Замінити',restored:'Відновлено',badFile:'Це не файл копії щоденника',
 stLocal:'💾 Лише цей пристрій',stConn:'Підключення…',stLive:'🟢 Наживо',stSlow:'Немає зв’язку, зміни можуть не зберегтися',stErr:'Спільні дані недоступні',stRO:'👁 Лише перегляд',saveFail:'Не вдалося зберегти зміну',
@@ -165,7 +176,7 @@ addPh:'Type an exercise…',add:'+ Add',superset:'Superset',secondPh:'Second exe
 newWT:'New workout',create:'Create',editWT:'Edit workout',repWT:'Repeat workout',copyBtn:'Create copy',copied:'Copied without completion marks',delWQ:'Delete “{0}”?',delBtn:'Delete',delExQ:'Delete exercise?',
 newTabT:'New tab',tabNameL:'Name, e.g. “Back and chest”',renTabT:'Rename tab',newName:'New name',delTabQ:'Delete tab “{0}” and its workouts ({1})?',save:'Save',cancel:'Cancel',fillAll:'Fill in all fields',
 wTitle:'Workout name',wTab:'Tab',wDate:'Workout date',defTitle:'Day: {0}',
-search:'🔍 Search exercise or machine',all:'All',safe:'Start light. Stop if you feel sharp pain.',how:'How to do it',mistake:'⚠️ Common mistake: ',addToW:'+ Add to workout',nothing:'Nothing found.',whereTo:'Add to',newOpt:'➕ New workout',dateNew:'Date (for a new workout)',addedToast:'Added: {0}',
+search:'🔍 Search exercise or machine',all:'All',safe:'Start light. Stop if you feel sharp pain.',how:'How to do it',mistake:'⚠️ Common mistake: ',footPos:'Foot position',accent:'Accent: ',addToW:'+ Add to workout',nothing:'Nothing found.',whereTo:'Add to',newOpt:'➕ New workout',dateNew:'Date (for a new workout)',addedToast:'Added: {0}',
 footLocal:'Data is stored only in this browser. Make a backup from time to time.',footCloud:'Data is stored in a shared database. Trainer and client see each other’s changes live.',
 exp:'⬇️ Save backup',imp:'⬆️ Restore from backup',replaceQ:'Replace current records with the backup?',replaceBtn:'Replace',restored:'Restored',badFile:'This is not a diary backup file',
 stLocal:'💾 This device only',stConn:'Connecting…',stLive:'🟢 Live',stSlow:'Can’t reach shared data, changes may not save',stErr:'Shared data unavailable',stRO:'👁 View only',saveFail:'Could not save the change',
@@ -369,11 +380,21 @@ document.addEventListener('focusout',()=>{
  if(!dirty)return;
  setTimeout(()=>{const a=document.activeElement;if(!(a&&$('#main').contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName))){dirty=false;render()}},0);
 });
+let posSel={};
 function libHTML(){
  const q=query.trim().toLowerCase();
  return LIB.map((e,i)=>({e,i})).filter(({e})=>(group==='all'||e[0]===group)&&(exName(e)+' '+e[1]+' '+e[2]).toLowerCase().includes(q)).map(({e,i})=>`<article class="card"><h2>${esc(exName(e))}</h2><span class="tag">${esc(grpName(e[0]))}</span><span class="tag">${esc(e[2])}</span>
- <details><summary>${t('how')}</summary><ol>${e[3].split('|').map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="muted">${t('mistake')}${esc(e[4])}</p></details>
+${positionsHTML(e[5],i)}<details><summary>${t('how')}</summary><ol>${e[3].split('|').map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${mistakesHTML(e[4])}</details>
  <button data-a="fromlib" data-n="${i}">${t('addToW')}</button></article>`).join('')||empty(t('nothing'));
+}
+function mistakesHTML(m){
+ const a=String(m||'').split('|').filter(Boolean);
+ return a.length>1?`<div class="mistakes"><b>${esc(t('mistake'))}</b><ul>${a.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`:`<p class="muted">${t('mistake')}${esc(a[0]||'')}</p>`;
+}
+function positionsHTML(list,i){
+ if(!list||!list.length)return '';
+ const cur=list[posSel[i]]?posSel[i]:0;
+ return `<div class="foot"><label>${esc(t('footPos'))}<select data-pos="${i}">${list.map((p,n)=>`<option value="${n}" ${n===cur?'selected':''}>${esc(p[0])}</option>`).join('')}</select></label><p class="accent">${esc(t('accent'))}<span data-acc="${i}">${esc(list[cur][1])}</span></p></div>`;
 }
 
 /* ---------- Вікно ---------- */
@@ -459,6 +480,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target;
+ if(el.dataset.pos!==undefined){const k=el.dataset.pos,p=(LIB[+k][5]||[])[+el.value],a=document.querySelector(`[data-acc="${k}"]`);posSel[k]=+el.value;if(p&&a)a.textContent=p[1];return}
  if(el.id==='day'){if(el.value){day=el.value;render()}return}
  if(el.name==='ss'&&el.closest('.add')){const s=el.closest('.add').querySelector('.second');s.hidden=!el.checked;if(el.checked)s.focus();return}
  if(el.id==='file'){
