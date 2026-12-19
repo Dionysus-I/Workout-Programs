@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body>
-<title>Тренувальний щоденник</title>
+<title>Щоденник тренувань</title>
 <meta name="description" content="Темний неоновий щоденник тренувань: план на день, вкладки груп м'язів, довідник вправ на тренажерах, суперсети, нумерація вправ. Тренер і клієнт редагують разом наживо. Українська та англійська мови. Workout log, gym tracker, training planner.">
 <style>
 :root{--bg:#070b1a;--card:#0f1730;--card2:#152041;--line:#26376b;--text:#e8eeff;--muted:#8f9fce;--cyan:#22e4ff;--violet:#8b6cff;--green:#38f5a4;--red:#ff5c8a;color-scheme:dark}
@@ -88,8 +88,8 @@ ol{padding-left:20px;margin-bottom:8px}
 const GROUPS=['Ноги','Груди','Спина','Плечі','Руки','Прес','Кардіо'];
 const GN={'Ноги':'Legs','Груди':'Chest','Спина':'Back','Плечі':'Shoulders','Руки':'Arms','Прес':'Abs','Кардіо':'Cardio'};
 const GK={'Ноги':'legs','Груди':'chest','Спина':'back','Плечі':'shoulders','Руки':'arms','Прес':'abs','Кардіо':'cardio'};
-const DEFTABS=['legs','chest','back','shoulders','arms'];
-const TABNAME={legs:['Ноги','Legs'],chest:['Груди','Chest'],back:['Спина','Back'],shoulders:['Плечі','Shoulders'],arms:['Руки','Arms']};
+const DEFTABS=['legs','chest','back','legs2','shoulders','arms','backchest'];
+const TABNAME={legs:['Ноги №1','Legs #1'],chest:['Груди + Тріцепс','Chest + Triceps'],back:['Спина + Біцепс','Back + Biceps'],legs2:['Ноги №2','Legs #2'],shoulders:['Плечі','Shoulders'],arms:['Руки','Arms'],backchest:['Спина + Груди','Back + Chest']};
 // Англійські назви вправ: ключ — українська назва, значення — англійська. Наприклад 'Жим ногами':'Leg press'
 const EN={};
 // [група, назва, тренажер, кроки, типова помилка]
@@ -145,12 +145,12 @@ const LIB=[
 
 const I={
 uk:{sub:'План, виконання та довідник вправ.',navPlan:'📅 План на день',navTabs:'💪 Мої тренування',navLib:'📖 Вправи на тренажерах',
-today:'Сьогодні',tomorrow:'Завтра',date:'Дата',newW:'+ Нове тренування',noPlan:'На цей день плану ще немає. Натисни «+ Нове тренування».',noInTab:'У цій вкладці ще немає тренувань.',noTabs:'Вкладок ще немає. Натисни «＋ Своя вкладка».',
-ownTab:'＋ Своя вкладка',renTab:'✏️ Перейменувати вкладку',delTab:'🗑️ Видалити вкладку',done:'✅ Зроблено',left:'⏳ Залишилось',written:'📝 Записано',repeat:'📋 Повторити',
+today:'Сьогодні',tomorrow:'Завтра',date:'Дата',newW:'+ Нове тренування',noPlan:'На цей день плану ще немає. Натисни «+ Нове тренування».',noInTab:'У цій вкладці ще немає тренувань.',noTabs:'Вкладок ще немає. Натисни «Нова вкладка».',
+ownTab:'Нова вкладка',renTab:'✏️ Перейменувати вкладку',delTab:'🗑️ Видалити вкладку',done:'✅ Зроблено',left:'⏳ Залишилось',written:'📝 Записано',repeat:'📋 Повторити',
 editT:'Змінити назву, дату, вкладку',repT:'Повторити на іншу дату',delT:'Видалити тренування',added:'додано',doneAt:'виконано',sets:'Підходи',reps:'Повтори',weight:'Вага / час',
 addPh:'Впиши вправу…',add:'+ Додати',superset:'Суперсет',secondPh:'Друга вправа…',notePh:'Нотатки: самопочуття, техніка, що змінити…',doneAria:'Виконано: {0}',delEx:'Видалити вправу',
 newWT:'Нове тренування',create:'Створити',editWT:'Редагувати тренування',repWT:'Повторити тренування',copyBtn:'Створити копію',copied:'Скопійовано без позначок виконання',delWQ:'Видалити «{0}»?',delBtn:'Видалити',delExQ:'Видалити вправу?',
-newTabT:'Своя вкладка',tabNameL:'Назва, напр. «Спина та груди»',renTabT:'Перейменувати вкладку',newName:'Нова назва',delTabQ:'Видалити вкладку «{0}» і тренування в ній ({1})?',save:'Зберегти',cancel:'Скасувати',fillAll:'Заповни всі поля',
+newTabT:'Нова вкладка',tabNameL:'Назва, напр. «Спина та груди»',renTabT:'Перейменувати вкладку',newName:'Нова назва',delTabQ:'Видалити вкладку «{0}» і тренування в ній ({1})?',save:'Зберегти',cancel:'Скасувати',fillAll:'Заповни всі поля',
 wTitle:'Назва тренування',wTab:'Вкладка',wDate:'Дата тренування',defTitle:'День: {0}',
 search:'🔍 Пошук вправи або тренажера',all:'Усі',safe:'Починай з легкої ваги. За гострого болю зупинись.',how:'Як виконувати',mistake:'⚠️ Помилка: ',addToW:'+ Додати в тренування',nothing:'Нічого не знайдено.',whereTo:'Куди додати',newOpt:'➕ Нове тренування',dateNew:'Дата (для нового тренування)',addedToast:'Додано: {0}',
 footLocal:'Дані зберігаються тільки в цьому браузері. Час від часу роби резервну копію.',footCloud:'Дані зберігаються у спільній базі. Тренер і клієнт бачать зміни одне одного наживо.',
@@ -158,12 +158,12 @@ exp:'⬇️ Зберегти копію',imp:'⬆️ Відновити з ко�
 stLocal:'💾 Лише цей пристрій',stConn:'Підключення…',stLive:'🟢 Наживо',stSlow:'Немає зв’язку, зміни можуть не зберегтися',stErr:'Спільні дані недоступні',stRO:'👁 Лише перегляд',saveFail:'Не вдалося зберегти зміну',
 warn:'⚠️ Браузер не дає зберігати дані. Відкрий файл в іншому браузері або зроби резервну копію.',noDl:'Не вдалося зберегти файл'},
 en:{sub:'Plan, track and look up exercises.',navPlan:'📅 Daily plan',navTabs:'💪 My workouts',navLib:'📖 Machine exercises',
-today:'Today',tomorrow:'Tomorrow',date:'Date',newW:'+ New workout',noPlan:'Nothing planned for this day yet. Tap “+ New workout”.',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “＋ Own tab”.',
-ownTab:'＋ Own tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',written:'📝 Created',repeat:'📋 Repeat',
+today:'Today',tomorrow:'Tomorrow',date:'Date',newW:'+ New workout',noPlan:'Nothing planned for this day yet. Tap “+ New workout”.',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “New tab”.',
+ownTab:'New tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',written:'📝 Created',repeat:'📋 Repeat',
 editT:'Change name, date, tab',repT:'Repeat on another date',delT:'Delete workout',added:'added',doneAt:'done',sets:'Sets',reps:'Reps',weight:'Weight / time',
 addPh:'Type an exercise…',add:'+ Add',superset:'Superset',secondPh:'Second exercise…',notePh:'Notes: how you felt, technique, what to change…',doneAria:'Done: {0}',delEx:'Delete exercise',
 newWT:'New workout',create:'Create',editWT:'Edit workout',repWT:'Repeat workout',copyBtn:'Create copy',copied:'Copied without completion marks',delWQ:'Delete “{0}”?',delBtn:'Delete',delExQ:'Delete exercise?',
-newTabT:'Own tab',tabNameL:'Name, e.g. “Back and chest”',renTabT:'Rename tab',newName:'New name',delTabQ:'Delete tab “{0}” and its workouts ({1})?',save:'Save',cancel:'Cancel',fillAll:'Fill in all fields',
+newTabT:'New tab',tabNameL:'Name, e.g. “Back and chest”',renTabT:'Rename tab',newName:'New name',delTabQ:'Delete tab “{0}” and its workouts ({1})?',save:'Save',cancel:'Cancel',fillAll:'Fill in all fields',
 wTitle:'Workout name',wTab:'Tab',wDate:'Workout date',defTitle:'Day: {0}',
 search:'🔍 Search exercise or machine',all:'All',safe:'Start light. Stop if you feel sharp pain.',how:'How to do it',mistake:'⚠️ Common mistake: ',addToW:'+ Add to workout',nothing:'Nothing found.',whereTo:'Add to',newOpt:'➕ New workout',dateNew:'Date (for a new workout)',addedToast:'Added: {0}',
 footLocal:'Data is stored only in this browser. Make a backup from time to time.',footCloud:'Data is stored in a shared database. Trainer and client see each other’s changes live.',
@@ -189,7 +189,6 @@ const grpName=g=>lang==='en'?GN[g]:g;
 /* ---------- Дані ---------- */
 let data={tabs:[],workouts:[],items:[]},db=null,status='local',readOnly=false;
 let view='plan',day=iso(),tab='legs',group='all',query='';
-const freshData=()=>({tabs:DEFTABS.map((k,i)=>({id:k,name:TABNAME[k][0],custom:false,order:i})),workouts:[],items:[]});
 const sortTabs=()=>data.tabs.sort((a,b)=>(a.order??0)-(b.order??0)||String(a.id).localeCompare(String(b.id)));
 const W=id=>data.workouts.find(w=>w.id===id);
 const T=id=>data.tabs.find(x=>x.id===id);
@@ -216,14 +215,14 @@ function fromAny(d){
  return {tabs,workouts,items};
 }
 function loadLocal(){
- data=freshData();
+ data={tabs:[],workouts:[],items:[]};
  try{
   const raw=localStorage.getItem(KEY),old=localStorage.getItem(OLD);
   const d=fromAny(JSON.parse(raw||old||'null'));
   if(d)data=d;
   localStorage.setItem(KEY+'.test','1');
  }catch(e){const w=$('#warn');w.textContent=t('warn');w.style.display='block'}
- sortTabs();
+ seedTabs();
 }
 function save(){
  if(db)return;
@@ -279,7 +278,7 @@ function startCloud(){
    Object.keys(pend).forEach(k=>{const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);if(c===col&&pend[k].full&&!have.has(id)&&pm.has(id))next.push(pm.get(id))});
    data[col]=next;
    if(col==='tabs')sortTabs();
-   if(!snap.metadata.fromCache){got[col]=true;if(got.tabs&&got.workouts&&got.items){clearTimeout(timer);if(status==='connecting'||status==='slow')status=readOnly?'ro':'live';if(!data.tabs.length)seedTabs()}}
+   if(!snap.metadata.fromCache){got[col]=true;if(got.tabs&&got.workouts&&got.items){clearTimeout(timer);if(status==='connecting'||status==='slow')status=readOnly?'ro':'live';seedTabs()}}
    softRender();
   },()=>{status='error';renderStatus()});
  });
@@ -332,7 +331,7 @@ function renderStatus(){
 }
 function render(){
  document.documentElement.lang=lang;
- $('#h1').textContent='⚡ '+(lang==='en'?'Workout diary':'Тренувальний щоденник');
+ $('#h1').textContent='⚡ '+(lang==='en'?'Training Programs':'Щоденник тренувань');
  $('#sub').textContent=t('sub');
  $('#foot').textContent=db?t('footCloud'):t('footLocal');
  $('#bExport').textContent=t('exp');$('#bImport').textContent=t('imp');
@@ -498,7 +497,7 @@ const _render=render;
 render=function(){
  if(!needLogin){_render();const o=$('#bOut');if(o)o.textContent=t('signOut');$('#status').hidden=false;return}
  document.documentElement.lang=lang;
- $('#h1').textContent='⚡ '+(lang==='en'?'Workout diary':'Тренувальний щоденник');
+ $('#h1').textContent='⚡ '+(lang==='en'?'Training Programs':'Щоденник тренувань');
  $('#sub').textContent=t('sub');$('#status').hidden=true;
  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
  $('#nav').innerHTML='';
@@ -509,7 +508,11 @@ render=function(){
 };
 function seedTabs(){
  if(seeded)return;seeded=true;
- DEFTABS.forEach((k,i)=>{const x={id:k,name:TABNAME[k][0],custom:false,order:i};data.tabs.push(x);persist('tabs',x)});
+ DEFTABS.forEach((k,i)=>{
+  const x=T(k);
+  if(!x){const y={id:k,name:TABNAME[k][0],custom:false,order:i};data.tabs.push(y);persist('tabs',y)}
+  else if(x.order!==i){x.order=i;persist('tabs',x,['order'])}
+ });
  sortTabs();
 }
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
