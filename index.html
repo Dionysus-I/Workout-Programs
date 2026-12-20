@@ -68,6 +68,11 @@ ol{padding-left:20px;margin-bottom:8px}
 .mistakes b{display:block;color:var(--red);font-size:13px}
 .mistakes ul{padding-left:20px;color:var(--muted);font-size:13px}
 .accl{max-width:360px;margin-top:6px}
+body.coach{--cyan:#ffb347;--violet:#ff8a3d;--line:#5c4420;--card:#191306;--card2:#241b0a;--text:#fff1dc;--muted:#c9ac83}
+body.coach{background-color:#0c0903;background-image:radial-gradient(900px 500px at 10% -10%,#7a4b1666,transparent),radial-gradient(700px 500px at 100% 0,#6e2f1d55,transparent)}
+body.coach .primary{background:linear-gradient(90deg,#c9821b,#a84a1e)}
+body.coach .tag,body.coach .badge,body.coach .foot .accent,body.coach .part b,body.coach .add .sstog{color:#ffc98a}
+body.coach .tag,body.coach .badge{border-color:#b97a3d}
 </style>
 <div class="wrap">
   <header class="top">
@@ -79,11 +84,6 @@ ol{padding-left:20px;margin-bottom:8px}
   <main id="main"></main>
   <footer class="card">
     <p class="muted" id="foot"></p>
-    <div class="row" style="margin-top:8px">
-      <button data-a="export" id="bExport"></button>
-      <button data-a="import" id="bImport"></button>
-      <input type="file" id="file" accept=".json" hidden>
-    </div>
   </footer>
 </div>
 <div id="modal"></div>
@@ -109,7 +109,6 @@ const LIB=[
 ['Ноги на середині по центру, носки прямо','Щось між квадріцепсом та задньою поверхнею стегна']]],
 ['Ноги','Присідання зі Штангою','Штанга','Обрати положення ніг і стоп|Заходимо під штангу і кладемо її під 7 шийний хребець «Атлант» і зводимо лопатки для фіксації|Присідаємо до паралелі таза з підлогою|Піднімаємося, не завалюючи коліна в середину і не повністю вирівнюючи колінний суглоб|Підйом завжди з упором на п’яти та зовнішню частину стопи','Кладуть штангу дуже високо або на хребець|Не зводять лопатки|Присідають дуже низько, клюючи тазом|Завалюють коліна в середину при підйомі',[['Ноги на ширині плечей, стопи в сторони','Акцент на задню, передню і внутрішню поверхні стегна, а також сідниці'],['Ноги вузько, на ширині, вужче плечей, стопи прямо','Акцент на передню, латеральну поверхню стегна']]],
 ['Ноги','Присідання в Сміті','Машина Сміта','Обрати положення ніг і стоп|Заходимо під штангу і кладемо її під 7 шийний хребець «Атлант» і зводимо лопатки для фіксації|Присідаємо до паралелі таза з підлогою|Піднімаємося, не завалюючи коліна в середину і не повністю вирівнюючи колінний суглоб|Підйом завжди з упором на п’яти та зовнішню частину стопи','Кладуть штангу дуже високо або на хребець|Не зводять лопатки|Присідають дуже низько, клюючи тазом|Завалюють коліна в середину при підйомі',[['Ноги на ширині плечей, стопи в сторони','Акцент на задню, передню і внутрішню поверхні стегна, а також сідниці'],['Ноги вузько, на ширині, вужче плечей, стопи прямо','Акцент на передню, латеральну поверхню стегна']]],
-['Ноги','Присідання зі Штангою','Штанга','Обрати положення ніг і стоп|Заходимо під штангу і кладемо її під 7 шийний хребець «Атлант» і зводимо лопатки для фіксації|Присідаємо до паралелі таза з підлогою|Піднімаємося, не завалюючи коліна в середину і не повністю вирівнюючи колінний суглоб|Підйом завжди з упором на п’яти та зовнішню частину стопи','Кладуть штангу дуже високо або на хребець|Не зводять лопатки|Присідають дуже низько, клюючи тазом|Завалюють коліна в середину при підйомі',[['Ноги на ширині плечей, стопи в сторони','Акцент на задню, передню і внутрішню поверхні стегна, а також сідниці'],['Ноги вузько, на ширині, вужче плечей, стопи прямо','Акцент на передню, латеральну поверхню стегна']]],
 ['Ноги','Гак Присідання','Гакк-машина','Обрати положення ніг|Щільно притискаємось спиною до спинки та трапеціями до опор тренажера|Присідаємо в самий низ|Підйом завжди з упором на п’яти та зовнішню частину стопи','Завалюють коліна в середину при підйомі|Спина не притискається до спинки та трапеції до опор тренажера',[['Ноги зверху, на ширині плечей, стопи в сторони','Акцент на передню і внутрішню поверхні стегна 80%, а також задню поверхню 20% (силовий метод)'],['Ноги зверху, вузько, стопи прямо','Акцент на передню і латеральну поверхню стегна (силовий метод)'],['Ноги внизу, на ширині плечей, стопи в сторони','Акцент на передню і внутрішню поверхні стегна (на техніку і прожим метод)'],['Ноги внизу, вузько, стопи прямо','Акцент на передню поверхню стегна (на техніку і прожим метод)']]],
 ['Ноги','Розгинання Ніг','Тренажер для квадрицепса','Підсунути спинку тренажера так, щоб при виконанні вправи не було простору в поперековому відділі, а також щоб коліно було на рівні осі|Підняти циліндричної форми валик так, щоб він був між стопою та гомілкою (там, де починається вигин стопи)|Розгинати в самий верх, поки повністю не скоротиться м’яз стегна|Опускати майже в самий низ до моменту торкання плитками ваги інших плиток|Розгинати потужно із середньою швидкістю, а не дьоргаючи і різко|Опускати плавно в негативі, а не швидко і різко','Спина не щільно притиснута до спинки тренажера|Циліндричної форми валик занадто високо піднятий або занадто низько опущений|Підйом і опускання занадто швидкі і різкі|Підйом і опускання відбуваються не в повній амплітуді',[['Обома ногами: ноги на ширині кульшового суглоба, стопи прямо','Акцент на квадрицепси'],['Однією ногою: нога на ширині кульшового суглоба, стопа прямо','Акцент на квадрицепс однієї ноги']]],
 ['Ноги','Згинання Ніг Лежачи','Тренажер для задньої поверхні стегна','Коліна мають бути на рівні осі|Циліндричної форми валик має лежати між стопою і гомілкою або трохи ближче до гомілки|Згинати плавно, без різких рухів, до сідниць|Опускати плавно, в негативі, трохи нижче паралелі','Коліна вище або нижче осі|Циліндричної форми валик занадто високо або занадто низько|Різкі рухи при згинанні чи розгинанні|Коротка амплітуда',[['Обома ногами: ноги на ширині кульшового суглоба, стопи прямо','Акцент на задню поверхню стегна'],['Однією ногою: нога на ширині кульшового суглоба, стопа прямо','Акцент на задню поверхню одного стегна']]],
@@ -159,9 +158,12 @@ const LIB=[
 ['Кардіо','Гребний тренажер','Rower','Почни поштовхом ніг|Далі відхили корпус|Потім підтягни руки|Повертайся: руки, корпус, ноги','Тяга руками раніше за поштовх ніг'],
 ['Кардіо','Степер або сходи','Stair climber','Почни на низькій швидкості|Став стопу впевнено|Тримай корпус прямо|Сповільнись перед зупинкою','Повисання на поручнях']
 ];
+// Вправи з вільною вагою (штанга, гантелі). Решта — вправи в тренажерах.
+const FREE=['Присідання зі Штангою','Сідничний Міст зі Штангою','Руминська Мертва Тяга'];
+const exType=e=>FREE.includes(e[1])?'f':'m';
 
 const I={
-uk:{sub:'План, виконання та довідник вправ.',navPlan:'📅 План на день',navTabs:'💪 Мої тренування',navLib:'📖 Вправи на тренажерах',
+uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navPlan:'📅 План на день',navTabs:'💪 Мої тренування',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Меню',toCoach:'🎽 Тренер',toClient:'👤 Клієнт',menuT:'Меню',subM:'Тренажери',subF:'Вільна вага',
 today:'Сьогодні',tomorrow:'Завтра',date:'Дата',newW:'Нова картка тренувань',noPlan:'На цей день плану ще немає. Натисни «+ Нове тренування».',noInTab:'У цій вкладці ще немає тренувань.',noTabs:'Вкладок ще немає. Натисни «Нова вкладка».',
 ownTab:'Нова вкладка',renTab:'✏️ Перейменувати вкладку',delTab:'🗑️ Видалити вкладку',done:'✅ Зроблено',left:'⏳ Залишилось',written:'📝 Записано',repeat:'📋 Повторити',
 editT:'Змінити назву, дату, вкладку',repT:'Повторити на іншу дату',delT:'Видалити тренування',added:'додано',doneAt:'виконано',sets:'Підходи',reps:'Повтори',weight:'Вага / час',
@@ -174,7 +176,7 @@ footLocal:'Дані зберігаються тільки в цьому брау
 exp:'⬇️ Зберегти копію',imp:'⬆️ Відновити з копії',replaceQ:'Замінити поточні записи даними з копії?',replaceBtn:'Замінити',restored:'Відновлено',badFile:'Це не файл копії щоденника',
 stLocal:'💾 Лише цей пристрій',stConn:'Підключення…',stLive:'🟢 Наживо',stSlow:'Немає зв’язку, зміни можуть не зберегтися',stErr:'Спільні дані недоступні',stRO:'👁 Лише перегляд',saveFail:'Не вдалося зберегти зміну',
 warn:'⚠️ Браузер не дає зберігати дані. Відкрий файл в іншому браузері або зроби резервну копію.',noDl:'Не вдалося зберегти файл'},
-en:{sub:'Plan, track and look up exercises.',navPlan:'📅 Daily plan',navTabs:'💪 My workouts',navLib:'📖 Machine exercises',
+en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navPlan:'📅 Daily plan',navTabs:'💪 My workouts',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Menu',toCoach:'🎽 Trainer',toClient:'👤 Client',menuT:'Menu',subM:'Machines',subF:'Free weight',
 today:'Today',tomorrow:'Tomorrow',date:'Date',newW:'New workout card',noPlan:'Nothing planned for this day yet. Tap “+ New workout”.',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “New tab”.',
 ownTab:'New tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',written:'📝 Created',repeat:'📋 Repeat',
 editT:'Change name, date, tab',repT:'Repeat on another date',delT:'Delete workout',added:'added',doneAt:'done',sets:'Sets',reps:'Reps',weight:'Weight / time',
@@ -192,6 +194,9 @@ warn:'⚠️ The browser blocks saving data. Open the file in another browser or
 const KEY='trainingDiary.v2',OLD='trainingDiary.v1',LK='trainingDiary.lang';
 const $=s=>document.querySelector(s);
 let lang='uk';try{lang=localStorage.getItem(LK)==='en'?'en':'uk'}catch(e){}
+let role='client';try{if(localStorage.getItem(LK+'.role')==='coach')role='coach'}catch(e){}
+const dkey=()=>role==='coach'?KEY+'.coach':KEY;
+const colName=col=>role==='coach'?'coach_'+col:col;
 const t=(k,...a)=>{let s=I[lang][k]??I.uk[k]??k;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -205,7 +210,7 @@ const grpName=g=>lang==='en'?GN[g]:g;
 
 /* ---------- Дані ---------- */
 let data={tabs:[],workouts:[],items:[]},db=null,status='local',readOnly=false;
-let view='tabs',day=iso(),tab='legs',group='all',query='';
+let view='tabs',day=iso(),tab='legs',group='all',sub='all',query='';
 const sortTabs=()=>data.tabs.sort((a,b)=>(a.order??0)-(b.order??0)||String(a.id).localeCompare(String(b.id)));
 const W=id=>data.workouts.find(w=>w.id===id);
 const T=id=>data.tabs.find(x=>x.id===id);
@@ -234,7 +239,7 @@ function fromAny(d){
 function loadLocal(){
  data={tabs:[],workouts:[],items:[]};
  try{
-  const raw=localStorage.getItem(KEY),old=localStorage.getItem(OLD);
+  const raw=localStorage.getItem(dkey()),old=role==='coach'?null:localStorage.getItem(OLD);
   const d=fromAny(JSON.parse(raw||old||'null'));
   if(d)data=d;
   localStorage.setItem(KEY+'.test','1');
@@ -243,7 +248,7 @@ function loadLocal(){
 }
 function save(){
  if(db)return;
- try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){const w=$('#warn');w.textContent=t('warn');w.style.display='block'}
+ try{localStorage.setItem(dkey(),JSON.stringify(data))}catch(e){const w=$('#warn');w.textContent=t('warn');w.style.display='block'}
 }
 
 /* ---------- Спільна база (db) ---------- */
@@ -254,13 +259,13 @@ function dbDo(fn){return fn().catch(e=>{if(e&&e.code==='unavailable')return new 
 const clean=o=>JSON.parse(JSON.stringify(o));
 function persist(col,obj,fields,delay){
  if(!db){save();return}
- const key=col+'/'+obj.id,p=pend[key]||(pend[key]={fields:new Set(),full:false,tm:0});
+ const c=colName(col),key=c+'/'+obj.id,p=pend[key]||(pend[key]={fields:new Set(),full:false,tm:0});
  if(fields)fields.forEach(f=>p.fields.add(f));else p.full=true;
  clearTimeout(p.tm);
- p.tm=setTimeout(()=>flush(col,obj.id),delay||0);
+ p.tm=setTimeout(()=>flush(c,col,obj.id),delay||0);
 }
-function flush(col,id){
- const key=col+'/'+id,p=pend[key];if(!p)return;
+function flush(c,col,id){
+ const key=c+'/'+id,p=pend[key];if(!p)return;
  delete pend[key];
  const obj=data[col].find(x=>x.id===id);if(!obj)return;
  const body=clean(obj),ref=db.doc(key);
@@ -273,31 +278,32 @@ function flush(col,id){
 function removeDoc(col,id){
  data[col]=data[col].filter(x=>x.id!==id);
  if(!db){save();return}
- const key=col+'/'+id;
+ const key=colName(col)+'/'+id;
  if(pend[key]){clearTimeout(pend[key].tm);delete pend[key]}
  chain[key]=(chain[key]||Promise.resolve()).then(()=>dbDo(()=>db.doc(key).delete())).catch(writeFail);
 }
 function removeWorkout(w){itemsOf(w.id).forEach(i=>removeDoc('items',i.id));removeDoc('workouts',w.id)}
 
+let unsubs=[];
 function startCloud(){
  status='connecting';renderStatus();
  const got={};
  const timer=setTimeout(()=>{if(status==='connecting'){status='slow';renderStatus()}},10000);
  ['tabs','workouts','items'].forEach(col=>{
-  db.collection(col).onSnapshot(snap=>{
+  unsubs.push(db.collection(colName(col)).onSnapshot(snap=>{
    const pm=new Map(data[col].map(x=>[x.id,x]));
    const next=snap.docs.map(d=>{
-    const o={...d.data(),id:d.id},p=pend[col+'/'+d.id],old=pm.get(d.id);
+    const o={...d.data(),id:d.id},p=pend[colName(col)+'/'+d.id],old=pm.get(d.id);
     if(p&&old)(p.full?Object.keys(old):[...p.fields]).forEach(f=>{o[f]=old[f]});
     return o;
    });
    const have=new Set(next.map(x=>x.id));
-   Object.keys(pend).forEach(k=>{const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);if(c===col&&pend[k].full&&!have.has(id)&&pm.has(id))next.push(pm.get(id))});
+   Object.keys(pend).forEach(k=>{const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);if(c===colName(col)&&pend[k].full&&!have.has(id)&&pm.has(id))next.push(pm.get(id))});
    data[col]=next;
    if(col==='tabs')sortTabs();
    if(!snap.metadata.fromCache){got[col]=true;if(got.tabs&&got.workouts&&got.items){clearTimeout(timer);if(status==='connecting'||status==='slow')status=readOnly?'ro':'live';seedTabs()}}
    softRender();
-  },()=>{status='error';renderStatus()});
+  },()=>{status='error';renderStatus()}));
  });
 }
 
@@ -356,15 +362,15 @@ function renderStatus(){
 }
 function render(){
  document.documentElement.lang=lang;
- $('#h1').textContent='⚡ '+(lang==='en'?'Training Programs':'Щоденник тренувань');
- $('#sub').textContent=t('sub');
+ document.body.classList.toggle('coach',role==='coach');
+ $('#h1').textContent=role==='coach'?'🏋️ '+(lang==='en'?'Trainer diary':'Щоденник тренера'):'⚡ '+(lang==='en'?'Training Programs':'Щоденник тренувань');
+ $('#sub').textContent=t(role==='coach'?'subCoach':'sub');
  $('#foot').textContent=db?t('footCloud'):t('footLocal');
- $('#bExport').textContent=t('exp');$('#bImport').textContent=t('imp');
  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
  $('#names').innerHTML=LIB.map(e=>`<option value="${esc(exName(e))}">`).join('');
  renderStatus();
  if(!T(tab)&&data.tabs.length)tab=data.tabs[0].id;
- $('#nav').innerHTML=[['tabs','navTabs'],['lib','navLib']].map(([v,k])=>`<button data-view="${v}" class="${view===v?'on':''}">${t(k)}</button>`).join('');
+ $('#nav').innerHTML=[['tabs','navTabs'],['lib','navLib'],['menu','navMenu']].map(([v,k])=>`<button data-view="${v}" class="${view===v?'on':''}">${t(k)}</button>`).join('')+`<button data-role="${role==='coach'?'client':'coach'}">${t(role==='coach'?'toClient':'toCoach')}</button>`;
  let h='';
  if(view==='tabs'){
   const cur=T(tab);
@@ -374,8 +380,10 @@ function render(){
    h+=`<div class="row" style="margin-top:12px"><button class="primary" data-a="new">${t('newW')}</button>${cur.custom?`<button data-a="rentab">${t('renTab')}</button><button class="danger" data-a="deltab">${t('delTab')}</button>`:''}</div>`;
    h+=list.map(workoutHTML).join('')||empty(t('noInTab'));
   }else h+=empty(t('noTabs'));
+ }else if(view==='lib'){
+  h=`<div class="card"><input id="q" style="width:100%" placeholder="${esc(t('search'))}" value="${esc(query)}"><div class="row" style="margin-top:10px">${['all',...GROUPS].map(g=>`<button data-group="${esc(g)}" class="${g===group?'on':''}">${g==='all'?t('all'):grpName(g)}</button>`).join('')}</div><div class="row" style="margin-top:8px">${[['all','all'],['m','subM'],['f','subF']].map(([v,k])=>`<button data-sub="${v}" class="${sub===v?'on':''}">${t(k)}</button>`).join('')}</div><p class="muted" style="margin-top:10px">${t('safe')}</p></div><div class="grid" id="lib">${libHTML()}</div>`;
  }else{
-  h=`<div class="card"><input id="q" style="width:100%" placeholder="${esc(t('search'))}" value="${esc(query)}"><div class="row" style="margin-top:10px">${['all',...GROUPS].map(g=>`<button data-group="${esc(g)}" class="${g===group?'on':''}">${g==='all'?t('all'):grpName(g)}</button>`).join('')}</div><p class="muted" style="margin-top:10px">${t('safe')}</p></div><div class="grid" id="lib">${libHTML()}</div>`;
+  h=`<div class="card"><h2>${t('menuT')}</h2><div class="row" style="margin-top:10px"><button data-a="export">${t('exp')}</button><button data-a="import">${t('imp')}</button>${db?`<button class="danger" id="bOut">${t('signOut')}</button>`:''}<input type="file" id="file" accept=".json" hidden></div></div>`;
  }
  $('#main').innerHTML=h;
 }
@@ -392,7 +400,7 @@ document.addEventListener('focusout',()=>{
 let posSel={},posFree={};
 function libHTML(){
  const q=query.trim().toLowerCase();
- return LIB.map((e,i)=>({e,i})).filter(({e})=>(group==='all'||e[0]===group)&&(exName(e)+' '+e[1]+' '+e[2]).toLowerCase().includes(q)).map(({e,i})=>`<article class="card"><h2>${esc(exName(e))}</h2><span class="tag">${esc(grpName(e[0]))}</span><span class="tag">${esc(e[2])}</span>
+ return LIB.map((e,i)=>({e,i})).filter(({e})=>(group==='all'||e[0]===group)&&(sub==='all'||exType(e)===sub)&&(exName(e)+' '+e[1]+' '+e[2]).toLowerCase().includes(q)).map(({e,i})=>`<article class="card"><h2>${esc(exName(e))}</h2><span class="tag">${esc(grpName(e[0]))}</span><span class="tag">${esc(e[2])}</span>
 ${positionsHTML(e[5],i)}<details><summary>${t('how')}</summary><ol>${e[3].split('|').map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${mistakesHTML(e[4])}</details>
  <button data-a="fromlib" data-n="${i}">${t('addToW')}</button></article>`).join('')||empty(t('nothing'));
 }
@@ -437,6 +445,15 @@ function createW(v,src=[]){
  day=w.date;tab=w.tab;return w;
 }
 function addItem(w,name,name2,acc){const it=newItem(w.id,name,name2);it.acc=acc||'';data.items.push(it);persist('items',it);return it}
+function setRole(r){
+ if(r===role)return;
+ role=r;try{localStorage.setItem(LK+'.role',r)}catch(e){}
+ for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
+ unsubs.forEach(f=>f());unsubs=[];
+ seeded=false;data={tabs:[],workouts:[],items:[]};tab='legs';view='tabs';group='all';sub='all';query='';
+ document.body.classList.toggle('coach',role==='coach');
+ if(db)startCloud();else{loadLocal();render()}
+}
 
 /* ---------- Події ---------- */
 document.addEventListener('click',e=>{
@@ -447,6 +464,8 @@ document.addEventListener('click',e=>{
  if(d.view){view=d.view;return render()}
  if(d.tab){tab=d.tab;return render()}
  if(d.group){group=d.group;return render()}
+ if(d.sub){sub=d.sub;return render()}
+ if(d.role){return setRole(d.role)}
  const w=W(b.closest('[data-w]')?.dataset.w);
  switch(d.a){
   case 'new':{const tid=tab;if(!T(tid)){toast(t('noTabs'));break}
@@ -473,7 +492,7 @@ document.addEventListener('click',e=>{
  }
 });
 async function doExport(){
- const text=JSON.stringify({tabs:data.tabs,workouts:data.workouts,items:data.items},null,2),name=`trenuvannia-${iso()}.json`;
+ const text=JSON.stringify({tabs:data.tabs,workouts:data.workouts,items:data.items},null,2),name=`trenuvannia-${role==='coach'?'trener-':''}${iso()}.json`;
  try{
   const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
   if(dl){await dl.save({filename:name,data:text});return}
@@ -523,13 +542,13 @@ async function restore(d){
  for(const col of ['tabs','workouts','items'])for(const o of d[col]){keep.add(col+'/'+o.id)}
  const old=[];for(const col of ['tabs','workouts','items'])data[col].forEach(o=>{if(!keep.has(col+'/'+o.id))old.push([col,o.id])});
  try{
-  for(const [col,id] of old)await dbDo(()=>db.doc(col+'/'+id).delete());
-  for(const col of ['tabs','workouts','items'])for(const o of d[col])await dbDo(()=>db.doc(col+'/'+o.id).set(clean(o)));
+  for(const [col,id] of old)await dbDo(()=>db.doc(colName(col)+'/'+id).delete());
+  for(const col of ['tabs','workouts','items'])for(const o of d[col])await dbDo(()=>db.doc(colName(col)+'/'+o.id).set(clean(o)));
   toast(t('restored'));
  }catch(e){writeFail(e)}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-window.addEventListener('storage',e=>{if(!db&&e.key===KEY&&e.newValue){const d=fromAny(JSON.parse(e.newValue));if(d){data=d;sortTabs();softRender()}}});
+window.addEventListener('storage',e=>{if(!db&&e.key===dkey()&&e.newValue){const d=fromAny(JSON.parse(e.newValue));if(d){data=d;sortTabs();softRender()}}});
 
 /* ---------- Запуск (Firebase) ---------- */
 // Встав сюди налаштування свого проєкту Firebase (Project settings → Your apps → Web).
@@ -539,7 +558,8 @@ Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign 
 let needLogin=false,started=false,seeded=false;
 const _render=render;
 render=function(){
- if(!needLogin){_render();const o=$('#bOut');if(o)o.textContent=t('signOut');$('#status').hidden=false;return}
+ document.body.classList.toggle('coach',role==='coach');
+ if(!needLogin){_render();$('#status').hidden=false;return}
  document.documentElement.lang=lang;
  $('#h1').textContent='⚡ '+(lang==='en'?'Training Programs':'Щоденник тренувань');
  $('#sub').textContent=t('sub');$('#status').hidden=true;
@@ -579,14 +599,12 @@ document.addEventListener('click',e=>{
   await Promise.all([loadScript(base+'firebase-auth-compat.js'),loadScript(base+'firebase-firestore-compat.js')]);
   firebase.initializeApp(FIREBASE_CONFIG);
  }catch(e){status='error';render();toast(t('loadFail'));return}
- const row=document.querySelector('footer .row'),out=document.createElement('button');
- out.id='bOut';out.hidden=true;row.appendChild(out);
  firebase.auth().onAuthStateChanged(u=>{
   if(u){
-   needLogin=false;out.hidden=false;
+   needLogin=false;
    if(!started){started=true;db=firebase.firestore();startCloud()}
    render();
-  }else{needLogin=true;out.hidden=true;render()}
+  }else{needLogin=true;render()}
  });
 })();
 
