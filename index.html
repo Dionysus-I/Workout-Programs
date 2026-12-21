@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b1a"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><style>[hidden]{display:none!important}</style></head><body>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b1a"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><style>[hidden]{display:none!important}</style></head><body>
 <title>Щоденник тренувань</title>
 <meta name="description" content="Темний неоновий щоденник тренувань: план на день, вкладки груп м'язів, довідник вправ на тренажерах, суперсети, нумерація вправ. Тренер і клієнт редагують разом наживо. Українська та англійська мови. Workout log, gym tracker, training planner.">
 <style>
@@ -30,7 +30,6 @@ button:hover{border-color:var(--cyan);box-shadow:0 0 12px #22e4ff55}
 .pill{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:4px 10px;color:var(--muted);background:#0a1126}
 .pill.live{border-color:var(--green);color:var(--green)}
 .pill.bad{border-color:var(--red);color:var(--red)}
-nav{margin:18px 0 12px}
 .on{border-color:var(--cyan);box-shadow:0 0 14px #22e4ff66;color:var(--cyan)}
 .card{background:linear-gradient(160deg,var(--card),#0c1228);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 8px 30px #0006}
 .card.complete{border-color:var(--green);box-shadow:0 0 18px #38f5a433}
@@ -128,6 +127,8 @@ const GN={'Ноги':'Legs','Груди':'Chest','Спина':'Back','Плечі
 const GK={'Ноги':'legs','Груди':'chest','Спина':'back','Плечі':'shoulders','Руки':'arms','Прес':'abs','Кардіо':'cardio'};
 const DEFTABS=['legs','chest','back','legs2','shoulders','arms','backchest'];
 const TABNAME={legs:['Ноги №1','Legs #1'],chest:['Груди + Тріцепс','Chest + Triceps'],back:['Спина + Біцепс','Back + Biceps'],legs2:['Ноги №2','Legs #2'],shoulders:['Плечі','Shoulders'],arms:['Руки','Arms'],backchest:['Спина + Груди','Back + Chest']};
+const CTAB={legs:['Ноги','Legs'],legs2:['Ноги №2','Legs #2'],chest:['Груди','Chest'],back:['Спина','Back'],shoulders:['Плечи','Shoulders'],arms:['Руки','Arms'],backchest:['Додатковий день','Extra day']};
+const CSUB={base:['legs','chest','back','shoulders','arms','backchest'],gym:['legs','chest','back','legs2','shoulders','arms'],home:['legs','chest','back','shoulders','arms']};
 // Англійські назви вправ: ключ — українська назва, значення — англійська. Наприклад 'Жим ногами':'Leg press'
 const EN={};
 // [група, назва, тренажер, кроки, типова помилка]
@@ -195,7 +196,7 @@ const FREE=['Присідання зі Штангою','Сідничний Мі�
 const exType=e=>FREE.includes(e[1])?'f':'m';
 
 const I={
-uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navPlan:'📅 План на день',navTabs:'💪 Мої тренування',navProgress:'📈 Прогрес',navMeasure:'📏 Заміри',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Налаштування',toCoach:'🎽 Тренер',toClient:'👤 Клієнт',menuT:'Меню',subM:'Тренажери',subF:'Вільна вага',undo:'↩️ Скасувати',deleted:'Видалено',noProg:'Записів прогресу ще немає. Заповни підходи, повтори або вагу в тренуваннях.',records:'Записів',best:'Найкраща вага',newM:'+ Додати замір',noM:'Замірів ще немає.',delMQ:'Видалити цей замір?',mWeight:'Вага тіла, кг',mChest:'Груди, см',mWaist:'Талія, см',mHips:'Стегна, см',mArm:'Рука, см',
+uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navPlan:'📅 План на день',navTabs:'💪 Мої тренування',navProgress:'📈 Прогрес',navMeasure:'📏 Заміри',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Налаштування',toCoach:'🎽 Тренер',toClient:'👤 Клієнт',cBase:'Основні',cGym:'🏋️ Тренування в залі',cHome:'🏠 Тренування на дому',subM:'Тренажери',subF:'Вільна вага',undo:'↩️ Скасувати',deleted:'Видалено',noProg:'Записів прогресу ще немає. Заповни підходи, повтори або вагу в тренуваннях.',records:'Записів',best:'Найкраща вага',newM:'+ Додати замір',noM:'Замірів ще немає.',delMQ:'Видалити цей замір?',mWeight:'Вага тіла, кг',mChest:'Груди, см',mWaist:'Талія, см',mHips:'Стегна, см',mArm:'Рука, см',
 today:'Сьогодні',tomorrow:'Завтра',date:'Дата',newW:'Нова картка тренувань',noPlan:'На цей день плану ще немає. Натисни «+ Нове тренування».',noInTab:'У цій вкладці ще немає тренувань.',noTabs:'Вкладок ще немає. Натисни «Нова вкладка».',
 ownTab:'Нова вкладка',renTab:'✏️ Перейменувати вкладку',delTab:'🗑️ Видалити вкладку',done:'✅ Зроблено',left:'⏳ Залишилось',written:'📝 Записано',repeat:'📋 Повторити',
 editT:'Змінити назву, дату, вкладку',repT:'Повторити на іншу дату',delT:'Видалити тренування',added:'додано',doneAt:'виконано',sets:'Підходи',reps:'Повтори',weight:'Вага / час',
@@ -208,7 +209,7 @@ footLocal:'Дані зберігаються тільки в цьому брау
 exp:'⬇️ Зберегти копію',imp:'⬆️ Відновити з копії',replaceQ:'Замінити поточні записи даними з копії?',replaceBtn:'Замінити',restored:'Відновлено',badFile:'Це не файл копії щоденника',
 stLocal:'💾 Лише цей пристрій',stConn:'Підключення…',stLive:'🟢 Наживо',stSlow:'Немає зв’язку, зміни можуть не зберегтися',stErr:'Спільні дані недоступні',stRO:'👁 Лише перегляд',saveFail:'Не вдалося зберегти зміну',
 warn:'⚠️ Браузер не дає зберігати дані. Відкрий файл в іншому браузері або зроби резервну копію.',noDl:'Не вдалося зберегти файл'},
-en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navPlan:'📅 Daily plan',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',toCoach:'🎽 Trainer',toClient:'👤 Client',menuT:'Menu',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',newM:'+ Add measurement',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight, kg',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mArm:'Arm, cm',
+en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navPlan:'📅 Daily plan',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',toCoach:'🎽 Trainer',toClient:'👤 Client',cBase:'Main',cGym:'🏋️ Gym workout',cHome:'🏠 Home workout',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',newM:'+ Add measurement',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight, kg',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mArm:'Arm, cm',
 today:'Today',tomorrow:'Tomorrow',date:'Date',newW:'New workout card',noPlan:'Nothing planned for this day yet. Tap “+ New workout”.',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “New tab”.',
 ownTab:'New tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',written:'📝 Created',repeat:'📋 Repeat',
 editT:'Change name, date, tab',repT:'Repeat on another date',delT:'Delete workout',added:'added',doneAt:'done',sets:'Sets',reps:'Reps',weight:'Weight / time',
@@ -227,6 +228,7 @@ const KEY='trainingDiary.v2',OLD='trainingDiary.v1',LK='trainingDiary.lang';
 const $=s=>document.querySelector(s);
 let lang='uk';try{lang=localStorage.getItem(LK)==='en'?'en':'uk'}catch(e){}
 let role='client';try{if(localStorage.getItem(LK+'.role')==='coach')role='coach'}catch(e){}
+let csub='base';try{const s=localStorage.getItem(LK+'.csub');if(CSUB[s])csub=s}catch(e){}
 const dkey=()=>role==='coach'?KEY+'.coach':KEY;
 const colName=col=>role==='coach'?'coach_'+col:col;
 const t=(k,...a)=>{let s=I[lang][k]??I.uk[k]??k;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
@@ -236,7 +238,8 @@ const iso=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return `${d.ge
 const loc=()=>lang==='en'?'en-GB':'uk-UA';
 const nice=d=>new Date(d+'T12:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'long',year:'numeric'});
 const stamp=x=>new Date(x).toLocaleString(loc(),{dateStyle:'short',timeStyle:'short'});
-const tabName=x=>x?(x.custom?x.name:(TABNAME[x.id]?TABNAME[x.id][lang==='en'?1:0]:x.name)):'';
+const tabName=x=>{if(!x)return '';if(x.custom)return x.name;if(role==='coach'&&CTAB[x.id])return x.id==='legs'&&csub==='gym'?(lang==='en'?'Legs #1':'Ноги №1'):CTAB[x.id][lang==='en'?1:0];return TABNAME[x.id]?TABNAME[x.id][lang==='en'?1:0]:x.name};
+const visibleTabs=()=>role==='coach'?data.tabs.filter(x=>x.custom||CSUB[csub].includes(x.id)):data.tabs;
 const exName=e=>(lang==='en'&&EN[e[1]])||e[1];
 const grpName=g=>lang==='en'?GN[g]:g;
 
@@ -331,7 +334,7 @@ function startCloud(){
  status='connecting';renderStatus();
  const got={};
  const timer=setTimeout(()=>{if(status==='connecting'){status='slow';renderStatus()}},10000);
- ['tabs','workouts','items','measures'].forEach(col=>{
+ COLS.forEach(col=>{
   unsubs.push(db.collection(colName(col)).onSnapshot(snap=>{
    const pm=new Map(data[col].map(x=>[x.id,x]));
    const next=snap.docs.map(d=>{
@@ -386,7 +389,7 @@ function itemHTML(i,n){
 function workoutHTML(w){
  const s=stats([w]),id=esc(w.id);
  return `<article class="card ${s.all&&!s.left?'complete':''}" data-w="${id}">
- <div class="head"><div><h2>${esc(w.title)}</h2><p class="muted">📂 ${esc(tabName(T(w.tab)))} · 📅 ${nice(w.date)}<br>${t('written')}: ${stamp(w.created)}</p></div>
+ <div class="head"><div><h2>${esc(wTitle(w))}</h2><p class="muted">📂 ${esc(tabName(T(w.tab)))} · 📅 ${nice(w.date)}<br>${t('written')}: ${stamp(w.created)}</p></div>
  <div class="row"><button data-a="edit" title="${esc(t('editT'))}">✏️</button><button data-a="copy" title="${esc(t('repT'))}">${t('repeat')}</button><button class="danger" data-a="delw" title="${esc(t('delT'))}">🗑️</button></div></div>
  ${progress([w])}
  ${itemsOf(w.id).map((i,n)=>itemHTML(i,n+1)).join('')}
@@ -429,6 +432,7 @@ function renderStatus(){
  const [k,c]=map[status]||map.local;
  el.textContent=t(k);el.className='pill '+c;
 }
+const wTitle=w=>role==='coach'?(tabName(T(w.tab))||w.title):w.title;
 function render(){
  document.documentElement.lang=lang;
  document.body.classList.toggle('coach',role==='coach');
@@ -443,9 +447,11 @@ function render(){
  if(!T(tab)&&data.tabs.length)tab=data.tabs[0].id;
  let h='';
  if(view==='tabs'){
+  const tabs=visibleTabs();if(!tabs.some(x=>x.id===tab))tab=tabs[0]?tabs[0].id:'';
   const cur=T(tab);
   const list=data.workouts.filter(w=>w.tab===tab).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
-  h=`<div class="row">${data.tabs.map(x=>`<button data-tab="${esc(x.id)}" class="${x.id===tab?'on':''}">${esc(tabName(x))} <span class="muted">${data.workouts.filter(w=>w.tab===x.id).length}</span></button>`).join('')}<button data-a="newtab">${t('ownTab')}</button></div>`;
+  if(role==='coach')h=`<div class="row">${[['base','cBase'],['gym','cGym'],['home','cHome']].map(([v,k])=>`<button data-csub="${v}" class="${csub===v?'on':''}">${t(k)}</button>`).join('')}</div>`;
+  h+=`<div class="row" style="margin-top:10px">${tabs.map(x=>`<button data-tab="${esc(x.id)}" class="${x.id===tab?'on':''}">${esc(tabName(x))} <span class="muted">${data.workouts.filter(w=>w.tab===x.id).length}</span></button>`).join('')}<button data-a="newtab">${t('ownTab')}</button></div>`;
   if(cur){
    h+=`<div class="row" style="margin-top:12px"><button class="primary" data-a="new">${t('newW')}</button>${cur.custom?`<button data-a="rentab">${t('renTab')}</button><button class="danger" data-a="deltab">${t('delTab')}</button>`:''}</div>`;
    h+=list.map(workoutHTML).join('')||empty(t('noInTab'));
@@ -549,7 +555,7 @@ function modal(title,fields,ok,okText){
  m.querySelector('input,select,button').focus();
 }
 const close=()=>$('#modal').classList.remove('open');
-const tabOptions=()=>data.tabs.map(x=>[x.id,tabName(x)]);
+const tabOptions=()=>visibleTabs().map(x=>[x.id,tabName(x)]);
 function workoutFields(w){return[{n:'tab',l:t('wTab'),type:'select',v:w.tab,options:tabOptions()},{n:'date',l:t('wDate'),type:'date',v:w.date}]}
 function createW(v,src=[]){
  const now=Date.now();
@@ -580,6 +586,7 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
  if(d.lang){lang=d.lang;try{localStorage.setItem(LK,lang)}catch(x){}return render()}
  if(d.view){view=d.view;setDrawer(false);return render()}
+ if(d.csub){csub=d.csub;try{localStorage.setItem(LK+'.csub',csub)}catch(x){}return render()}
  if(d.tab){tab=d.tab;return render()}
  if(d.group){group=d.group;return render()}
  if(d.sub){sub=d.sub;return render()}
@@ -592,12 +599,12 @@ document.addEventListener('click',e=>{
   case 'copy':modal(t('repWT'),workoutFields({...w,date:iso(1)}),v=>{createW(v,itemsOf(w.id));toast(t('copied'))},t('copyBtn'));break;
   case 'prog':progEx=d.n;return render();
   case 'delm':{const id=b.closest('[data-m]').dataset.m,m=data.measures.find(x=>x.id===id);modal(t('delMQ'),[],()=>m&&deleteWithUndo([['measures',m]]),t('delBtn'));break}
-  case 'delw':modal(t('delWQ',w.title),[],()=>deleteWithUndo([['workouts',w],...itemsOf(w.id).map(i=>['items',i])]),t('delBtn'));break;
+  case 'delw':modal(t('delWQ',wTitle(w)),[],()=>deleteWithUndo([['workouts',w],...itemsOf(w.id).map(i=>['items',i])]),t('delBtn'));break;
   case 'deli':{const id=b.closest('[data-i]').dataset.i,it=data.items.find(x=>x.id===id);modal(t('delExQ'),[],()=>it&&deleteWithUndo([['items',it]]),t('delBtn'));break}
   case 'newtab':modal(t('newTabT'),[{n:'name',l:t('tabNameL')}],v=>{const x={id:uid(),name:v.name.trim(),custom:true,order:Date.now()};data.tabs.push(x);sortTabs();persist('tabs',x);tab=x.id},t('create'));break;
   case 'rentab':{const x=T(tab);modal(t('renTabT'),[{n:'name',l:t('newName'),v:x.name}],v=>{x.name=v.name.trim();persist('tabs',x,['name'])});break}
   case 'deltab':{const x=T(tab),ws=data.workouts.filter(q=>q.tab===tab);
-   modal(t('delTabQ',tabName(x),ws.length),[],()=>{deleteWithUndo([['tabs',x],...ws.map(w=>['workouts',w]),...ws.flatMap(w=>itemsOf(w.id).map(i=>['items',i]))]);tab=data.tabs[0]?data.tabs[0].id:''},t('delBtn'));break}
+   modal(t('delTabQ',tabName(x),ws.length),[],()=>{deleteWithUndo([['tabs',x],...ws.map(w=>['workouts',w]),...ws.flatMap(w=>itemsOf(w.id).map(i=>['items',i]))]); tab=visibleTabs()[0]?.id||''},t('delBtn'));break}
   case 'fromlib':{
    const ex=LIB[+d.n],today=iso(),tk=GK[ex[0]],target=T(tk)?tk:(data.tabs[0]&&data.tabs[0].id);
    if(!T(target)){toast(t('noTabs'));break}
@@ -704,7 +711,7 @@ function seedTabs(){
   if(!x){const y={id:k,name:TABNAME[k][0],custom:false,order:i};data.tabs.push(y);persist('tabs',y)}
   else if(x.order!==i){x.order=i;persist('tabs',x,['order'])}
  });
- data.workouts.forEach(w=>{const n=tabName(T(w.tab));if(n&&w.title!==n){w.title=n;persist('workouts',w,['title'])}});
+ if(role!=='coach')data.workouts.forEach(w=>{const n=tabName(T(w.tab));if(n&&w.title!==n){w.title=n;persist('workouts',w,['title'])}});
  sortTabs();
 }
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
