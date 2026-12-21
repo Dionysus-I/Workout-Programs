@@ -7,7 +7,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--text);line-height:1.45;min-height:100vh;background:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent),var(--bg);background-color:var(--bg);background-attachment:fixed}
 .wrap{max-width:1000px;margin:auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:start}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 16px;align-items:start;margin-bottom:16px}
 .burger{width:44px;height:44px;min-height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
 .burger span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}
 .ttl{min-width:0}
@@ -18,11 +18,11 @@ h2{font-size:18px;overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:13px}
 button,input,select,textarea{font:inherit;color:var(--text);border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:9px 12px;min-height:42px;max-width:100%}
 button{cursor:pointer;transition:.15s}
-button:hover{border-color:var(--cyan);box-shadow:0 0 12px #22e4ff55}
+button:hover{border-color:var(--cyan);box-shadow:0 0 7px #22e4ff44}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .primary{background:linear-gradient(90deg,#1291c9,#6a4be0);border-color:transparent;font-weight:600}
 .danger:hover{border-color:var(--red);box-shadow:0 0 12px #ff5c8a55}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .seg{display:flex;gap:0;flex:none;justify-self:end}
 .seg button{border-radius:0;min-height:36px;padding:6px 12px}
 .seg button:first-child{border-radius:10px 0 0 10px}
@@ -30,10 +30,19 @@ button:hover{border-color:var(--cyan);box-shadow:0 0 12px #22e4ff55}
 .pill{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:4px 10px;color:var(--muted);background:#0a1126}
 .pill.live{border-color:var(--green);color:var(--green)}
 .pill.bad{border-color:var(--red);color:var(--red)}
-.on{border-color:var(--cyan);box-shadow:0 0 14px #22e4ff66;color:var(--cyan)}
+.on{border-color:var(--cyan);box-shadow:0 0 6px #22e4ff55;color:var(--cyan)}
 .card{background:linear-gradient(160deg,var(--card),#0c1228);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 8px 30px #0006}
 .card.complete{border-color:var(--green);box-shadow:0 0 18px #38f5a433}
-.head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#main{margin-top:14px}
+.ring{position:relative;width:78px;height:78px;flex:none;display:grid;place-items:center;margin-left:auto}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring circle{fill:none;stroke-width:5}
+.ring .tr{stroke:var(--line)}
+.ring .pr{stroke:var(--green);stroke-linecap:round;filter:drop-shadow(0 0 3px #38f5a488);transition:stroke-dashoffset .25s}
+.ring .txt{position:relative;text-align:center;line-height:1.15;padding:0 8px}
+.ring b{display:block;font-size:15px;color:var(--green)}
+.ring small{display:block;font-size:9px;color:var(--muted);white-space:nowrap}
 .bar{height:8px;background:#070b1a;border-radius:9px;margin:10px 0;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 10px var(--cyan);transition:width .25s}
 .ex{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start}
@@ -90,7 +99,7 @@ body.coach .tag,body.coach .badge{border-color:#b97a3d}
 body.coach #drawer{background:linear-gradient(160deg,#191306,#0c0903)}
 body.lock{overflow:hidden}
 .dh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;padding:2px 2px 4px}
-.dnav,.dsub{display:flex;flex-direction:column;gap:8px}
+.dnav,.dsub{display:flex;flex-direction:column;gap:10px}
 .dsub{padding-left:10px;margin-left:4px;border-left:2px solid var(--line)}
 .ditem{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;min-height:48px;font-size:16px;padding:10px 14px;background:var(--card2)}
 .dsep{border-top:1px solid var(--line);margin:2px 0}
@@ -198,7 +207,7 @@ const exType=e=>FREE.includes(e[1])?'f':'m';
 const I={
 uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navPlan:'📅 План на день',navTabs:'💪 Мої тренування',navProgress:'📈 Прогрес',navMeasure:'📏 Заміри',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Налаштування',toCoach:'🎽 Тренер',toClient:'👤 Клієнт',cGym:'🏋️ Тренування в залі',cHome:'🏠 Тренування на дому',subM:'Тренажери',subF:'Вільна вага',undo:'↩️ Скасувати',deleted:'Видалено',noProg:'Записів прогресу ще немає. Заповни підходи, повтори або вагу в тренуваннях.',records:'Записів',best:'Найкраща вага',newM:'+ Додати замір',noM:'Замірів ще немає.',delMQ:'Видалити цей замір?',mWeight:'Вага тіла, кг',mChest:'Груди, см',mWaist:'Талія, см',mHips:'Стегна, см',mArm:'Рука, см',
 today:'Сьогодні',tomorrow:'Завтра',date:'Дата',newW:'Нова картка тренувань',noPlan:'На цей день плану ще немає. Натисни «+ Нове тренування».',noInTab:'У цій вкладці ще немає тренувань.',noTabs:'Вкладок ще немає. Натисни «Нова вкладка».',
-ownTab:'Нова вкладка',renTab:'✏️ Перейменувати вкладку',delTab:'🗑️ Видалити вкладку',done:'✅ Зроблено',left:'⏳ Залишилось',written:'📝 Записано',repeat:'📋 Повторити',
+ownTab:'Нова вкладка',renTab:'✏️ Перейменувати вкладку',delTab:'🗑️ Видалити вкладку',done:'✅ Зроблено',left:'⏳ Залишилось',lShort:'Ще {0}',written:'📝 Записано',repeat:'📋 Повторити',
 editT:'Змінити назву, дату, вкладку',repT:'Повторити на іншу дату',delT:'Видалити тренування',added:'додано',doneAt:'виконано',sets:'Підходи',reps:'Повтори',weight:'Вага / час',
 addPh:'Впиши вправу…',add:'+ Додати',superset:'Суперсет',secondPh:'Друга вправа…',notePh:'Нотатки: самопочуття, техніка, що змінити…',doneAria:'Виконано: {0}',delEx:'Видалити вправу',
 newWT:'Нове тренування',create:'Створити',editWT:'Редагувати тренування',repWT:'Повторити тренування',copyBtn:'Створити копію',copied:'Скопійовано без позначок виконання',delWQ:'Видалити «{0}»?',delBtn:'Видалити',delExQ:'Видалити вправу?',
@@ -211,7 +220,7 @@ stLocal:'💾 Лише цей пристрій',stConn:'Підключення�
 warn:'⚠️ Браузер не дає зберігати дані. Відкрий файл в іншому браузері або зроби резервну копію.',noDl:'Не вдалося зберегти файл'},
 en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navPlan:'📅 Daily plan',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',toCoach:'🎽 Trainer',toClient:'👤 Client',cGym:'🏋️ Gym workout',cHome:'🏠 Home workout',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',newM:'+ Add measurement',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight, kg',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mArm:'Arm, cm',
 today:'Today',tomorrow:'Tomorrow',date:'Date',newW:'New workout card',noPlan:'Nothing planned for this day yet. Tap “+ New workout”.',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “New tab”.',
-ownTab:'New tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',written:'📝 Created',repeat:'📋 Repeat',
+ownTab:'New tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',lShort:'{0} left',written:'📝 Created',repeat:'📋 Repeat',
 editT:'Change name, date, tab',repT:'Repeat on another date',delT:'Delete workout',added:'added',doneAt:'done',sets:'Sets',reps:'Reps',weight:'Weight / time',
 addPh:'Type an exercise…',add:'+ Add',superset:'Superset',secondPh:'Second exercise…',notePh:'Notes: how you felt, technique, what to change…',doneAria:'Done: {0}',delEx:'Delete exercise',
 newWT:'New workout',create:'Create',editWT:'Edit workout',repWT:'Repeat workout',copyBtn:'Create copy',copied:'Copied without completion marks',delWQ:'Delete “{0}”?',delBtn:'Delete',delExQ:'Delete exercise?',
@@ -240,6 +249,8 @@ const nice=d=>new Date(d+'T12:00').toLocaleDateString(loc(),{weekday:'short',day
 const stamp=x=>new Date(x).toLocaleString(loc(),{dateStyle:'short',timeStyle:'short'});
 const tabName=x=>{if(!x)return '';if(x.custom)return x.name;if(role==='coach'&&CTAB[x.id])return x.id==='legs'&&csub==='gym'?(lang==='en'?'Legs #1':'Ноги №1'):CTAB[x.id][lang==='en'?1:0];return TABNAME[x.id]?TABNAME[x.id][lang==='en'?1:0]:x.name};
 const visibleTabs=()=>role==='coach'?data.tabs.filter(x=>x.custom||CSUB[csub].includes(x.id)):data.tabs;
+const inSub=w=>role!=='coach'||(w.sub||'gym')===csub;
+const subCount=id=>data.workouts.filter(w=>w.tab===id&&inSub(w)).length;
 const exName=e=>(lang==='en'&&EN[e[1]])||e[1];
 const grpName=g=>lang==='en'?GN[g]:g;
 
@@ -361,7 +372,12 @@ function offerUndo(fn){
  clearTimeout(undoTm);undoTm=setTimeout(()=>{undoFn=null;el.style.display='none'},8000);
 }
 function stats(list){const all=list.flatMap(w=>itemsOf(w.id)),done=all.filter(i=>i.done).length;return{all:all.length,done,left:all.length-done,pct:all.length?Math.round(done/all.length*100):0}}
-function progress(list){const s=stats(list);return `<div class="bar"><i style="width:${s.pct}%"></i></div><p class="muted">${t('done')}: ${s.done} · ${t('left')}: ${s.left} · ${s.pct}%</p>`}
+function progress(list){
+ const s=stats(list),r=32,c=2*Math.PI*r,off=c*(1-(s.all?s.done/s.all:0));
+ return `<div class="ring" role="img" aria-label="${esc(t('done'))}: ${s.done}. ${esc(t('left'))}: ${s.left}">
+ <svg viewBox="0 0 76 76" aria-hidden="true"><circle class="tr" cx="38" cy="38" r="${r}"/><circle class="pr" cx="38" cy="38" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 38 38)"/></svg>
+ <div class="txt"><b>${s.done}/${s.all}</b><small>${esc(t('lShort',s.left))}</small></div></div>`;
+}
 const fieldsHTML=(i,x)=>`<div class="fields">
  <label>${t('sets')}<input data-f="sets${x}" inputmode="numeric" value="${esc(i['sets'+x])}"></label>
  <label>${t('reps')}<input data-f="reps${x}" value="${esc(i['reps'+x])}"></label>
@@ -390,8 +406,7 @@ function workoutHTML(w){
  const s=stats([w]),id=esc(w.id);
  return `<article class="card ${s.all&&!s.left?'complete':''}" data-w="${id}">
  <div class="head"><div><h2>${esc(wTitle(w))}</h2><p class="muted">📂 ${esc(tabName(T(w.tab)))} · 📅 ${nice(w.date)}<br>${t('written')}: ${stamp(w.created)}</p></div>
- <div class="row"><button data-a="edit" title="${esc(t('editT'))}">✏️</button><button data-a="copy" title="${esc(t('repT'))}">${t('repeat')}</button><button class="danger" data-a="delw" title="${esc(t('delT'))}">🗑️</button></div></div>
- ${progress([w])}
+ <div class="row"><button data-a="edit" title="${esc(t('editT'))}">✏️</button><button data-a="copy" title="${esc(t('repT'))}">${t('repeat')}</button><button class="danger" data-a="delw" title="${esc(t('delT'))}">🗑️</button>${progress([w])}</div></div>
  ${itemsOf(w.id).map((i,n)=>itemHTML(i,n+1)).join('')}
  <form class="add" data-form="item">
   <input type="text" id="n1-${id}" name="n1" list="names" placeholder="${esc(t('addPh'))}" maxlength="100" autocomplete="off">
@@ -449,9 +464,9 @@ function render(){
  if(view==='tabs'){
   const tabs=visibleTabs();if(!tabs.some(x=>x.id===tab))tab=tabs[0]?tabs[0].id:'';
   const cur=T(tab);
-  const list=data.workouts.filter(w=>w.tab===tab).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+  const list=data.workouts.filter(w=>w.tab===tab&&inSub(w)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
   if(role==='coach')h=`<div class="row">${[['gym','cGym'],['home','cHome']].map(([v,k])=>`<button data-csub="${v}" class="${csub===v?'on':''}">${t(k)}</button>`).join('')}</div>`;
-  h+=`<div class="row" style="margin-top:10px">${tabs.map(x=>`<button data-tab="${esc(x.id)}" class="${x.id===tab?'on':''}">${esc(tabName(x))} <span class="muted">${data.workouts.filter(w=>w.tab===x.id).length}</span></button>`).join('')}<button data-a="newtab">${t('ownTab')}</button></div>`;
+  h+=`<div class="row" style="margin-top:10px">${tabs.map(x=>`<button data-tab="${esc(x.id)}" class="${x.id===tab?'on':''}">${esc(tabName(x))} <span class="muted">${subCount(x.id)}</span></button>`).join('')}<button data-a="newtab">${t('ownTab')}</button></div>`;
   if(cur){
    h+=`<div class="row" style="margin-top:12px"><button class="primary" data-a="new">${t('newW')}</button>${cur.custom?`<button data-a="rentab">${t('renTab')}</button><button class="danger" data-a="deltab">${t('delTab')}</button>`:''}</div>`;
    h+=list.map(workoutHTML).join('')||empty(t('noInTab'));
@@ -499,7 +514,7 @@ function allProg(){
   if(!n||!(it.done||String(s||'').trim()||String(r||'').trim()||String(wt||'').trim()))return;
   const a=map.get(n)||[];a.push({date:w.date,acc:acc||'',sets:s||'',reps:r||'',weight:wt||'',done:!!it.done,created:it.created||0});map.set(n,a);
  };
- for(const it of data.items){const w=W(it.wid);if(!w)continue;
+ for(const it of data.items){const w=W(it.wid);if(!w||!inSub(w))continue;
   add(it.name,it.acc,it.sets,it.reps,it.weight,it,w);
   if(it.ss)add(it.name2,it.acc2,it.sets2,it.reps2,it.weight2,it,w);
  }
@@ -560,6 +575,7 @@ function workoutFields(w){return[{n:'tab',l:t('wTab'),type:'select',v:w.tab,opti
 function createW(v,src=[]){
  const now=Date.now();
  const w={id:uid(),title:tabName(T(v.tab)),tab:v.tab,date:v.date,created:now,note:''};
+ if(role==='coach')w.sub=csub;
  data.workouts.push(w);persist('workouts',w);
  src.forEach((s,n)=>{const it={...newItem(w.id,s.name,s.name2),acc:s.acc||'',acc2:s.acc2||'',sets:s.sets,reps:s.reps,weight:s.weight,sets2:s.sets2||'',reps2:s.reps2||'',weight2:s.weight2||'',created:now+n+1};data.items.push(it);persist('items',it)});
  day=w.date;tab=w.tab;return w;
@@ -608,8 +624,8 @@ document.addEventListener('click',e=>{
   case 'fromlib':{
    const ex=LIB[+d.n],today=iso(),tk=GK[ex[0]],target=T(tk)?tk:(data.tabs[0]&&data.tabs[0].id);
    if(!T(target)){toast(t('noTabs'));break}
-   const opts=[['new',t('newOpt')],...[...data.workouts].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>[x.id,`${x.title} (${x.date.split('-').reverse().join('.')})`])];
-   const pref=data.workouts.find(x=>x.date===today);
+   const opts=[['new',t('newOpt')],...[...data.workouts].filter(inSub).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>[x.id,`${x.title} (${x.date.split('-').reverse().join('.')})`])];
+   const pref=data.workouts.find(x=>x.date===today&&inSub(x));
    modal(exName(ex),[{n:'to',l:t('whereTo'),type:'select',v:pref?pref.id:'new',options:opts},{n:'date',l:t('dateNew'),type:'date',v:today}],v=>{
     const dest=v.to==='new'||!W(v.to)?createW({tab:target,date:v.date}):W(v.to);
     const acc=typeof ex[5]==='string'?ex[5]:ex[5]&&ex[5].length?(ex[5][posSel[d.n]]||ex[5][0])[0]:(posFree[d.n]||'').trim();
