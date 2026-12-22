@@ -43,6 +43,7 @@ button:hover{border-color:var(--cyan);box-shadow:0 0 7px #22e4ff44}
 .ring .txt{position:relative;text-align:center;line-height:1.15;padding:0 8px}
 .ring b{display:block;font-size:15px;color:var(--green)}
 .ring small{display:block;font-size:9px;color:var(--muted);white-space:nowrap}
+.card .ring{align-self:flex-start;margin-top:-16px;margin-bottom:10px}
 .bar{height:8px;background:#070b1a;border-radius:9px;margin:10px 0;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 10px var(--cyan);transition:width .25s}
 .ex{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start}
@@ -55,6 +56,16 @@ button:hover{border-color:var(--cyan);box-shadow:0 0 7px #22e4ff44}
 .part{margin-top:8px}
 .part b{color:var(--violet);margin-right:6px}
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;max-width:360px}
+.fields.dr{grid-template-columns:minmax(0,.7fr) minmax(0,1.25fr) minmax(0,.9fr) minmax(0,.9fr);max-width:520px}
+.drum{height:38px;overflow:hidden;margin-top:3px;border:1px solid var(--line);border-radius:10px;background:var(--card2);scrollbar-width:none;perspective:260px}
+.drum.open{height:108px;overflow-y:auto;scroll-snap-type:y mandatory;padding:36px 0;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent)}
+.drum::-webkit-scrollbar{display:none}
+.drum button{display:block;width:100%;height:36px;min-height:0;border:0;border-radius:0;background:none;padding:0 4px;font-size:13px;color:var(--muted);scroll-snap-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drum:not(.open) button{display:none}
+.drum:not(.open) button.on{display:block}
+.drum button:hover{border-color:transparent;box-shadow:none}
+.drum button.on{color:var(--cyan);font-weight:700}
+.card.fold .ex,.card.fold .add{display:none}
 label{font-size:12px;color:var(--muted);display:block}
 label input,label select{display:block;width:100%;margin-top:3px}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
@@ -98,7 +109,8 @@ body.coach .tag,body.coach .badge{border-color:#b97a3d}
 #drawer.open{transform:none}
 body.coach #drawer{background:linear-gradient(160deg,#191306,#0c0903)}
 body.lock{overflow:hidden}
-.dh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;padding:2px 2px 4px}
+.dh{font-weight:700;font-size:19px;padding:2px 2px 4px}
+.dh .muted{font-weight:400;margin-top:4px}
 .dnav,.dsub{display:flex;flex-direction:column;gap:10px}
 .dsub{padding-left:10px;margin-left:4px;border-left:2px solid var(--line)}
 .ditem{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;min-height:48px;font-size:16px;padding:10px 14px;background:var(--card2)}
@@ -110,6 +122,9 @@ body.lock{overflow:hidden}
  .row>button{min-height:44px}
  .ditem{min-height:52px;font-size:17px}
  .head .row{width:100%;justify-content:flex-end}
+}
+@media (max-width:480px){
+ .fields.dr{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%}
 }
 @media (max-width:400px){
  .head .row{gap:8px}
@@ -208,6 +223,7 @@ const LIB=[
 ['Кардіо','Гребний тренажер','Rower','Почни поштовхом ніг|Далі відхили корпус|Потім підтягни руки|Повертайся: руки, корпус, ноги','Тяга руками раніше за поштовх ніг'],
 ['Кардіо','Степер або сходи','Stair climber','Почни на низькій швидкості|Став стопу впевнено|Тримай корпус прямо|Сповільнись перед зупинкою','Повисання на поручнях']
 ];
+const LIBEN=[["Press your lower back and pelvis to the backrest|Choose your foot position|Lower the platform until your pelvis starts to lift|Breathe out and press up without locking your knees","When pressing the platform, the weight goes on your toes, not your heels|Your pelvis lifts off the machine backrest|Your knees turn inward",[["Feet high, wide, toes out","Targets the back and inner thigh"],["Feet high, narrow, toes forward","Targets the back of the thigh and a little the glutes"],["Feet low, wide, toes out","Targets the quads and the inner thigh"],["Feet low, narrow, toes forward","Targets the quads and the outer thigh"],["Feet in the middle, wide, toes out","In between: targets the quads, the back of the thigh and the inner thigh"],["Feet in the middle, centred, toes forward","Between the quads and the back of the thigh"]]],["Choose foot and stance position|Go under the bar and place it under the C7 vertebra “Atlas” and squeeze your shoulder blades to lock it|Squat until your pelvis is parallel to the floor|Stand up without letting your knees turn inward and without fully locking your knee joint|Always push up through your heels and the outer part of the foot","The bar is placed too high or on the vertebra|The shoulder blades are not squeezed|Squatting too low and tucking the pelvis|Knees turn inward on the way up",[["Feet shoulder-width apart, toes out","Targets the back, front and inner thigh, plus the glutes"],["Narrow stance, feet closer than shoulder-width, toes forward","Targets the front and outer thigh"]]],["Choose foot and stance position|Go under the bar and place it under the C7 vertebra “Atlas” and squeeze your shoulder blades to lock it|Squat until your pelvis is parallel to the floor|Stand up without letting your knees turn inward and without fully locking your knee joint|Always push up through your heels and the outer part of the foot","The bar is placed too high or on the vertebra|The shoulder blades are not squeezed|Squatting too low and tucking the pelvis|Knees turn inward on the way up",[["Feet shoulder-width apart, toes out","Targets the back, front and inner thigh, plus the glutes"],["Narrow stance, feet closer than shoulder-width, toes forward","Targets the front and outer thigh"]]],["Choose foot position|Press your back firmly to the backrest and your traps to the machine pads|Squat as low as you can|Always push up through your heels and the outer part of the foot","Knees turn inward on the way up|The back is not pressed to the backrest and the traps are not on the machine pads",[["Feet high, shoulder-width apart, toes out","Targets the front and inner thigh 80% and the back of the thigh 20% (strength method)"],["Feet high, narrow, toes forward","Targets the front and outer thigh (strength method)"],["Feet low, shoulder-width apart, toes out","Targets the front and inner thigh (technique and squeeze method)"],["Feet low, narrow, toes forward","Targets the front thigh (technique and squeeze method)"]]],["Adjust the backrest so there is no gap behind your lower back and your knee is level with the machine axis|Raise the roller so it sits between the foot and the shin (where the foot starts to bend)|Extend your legs to the top until the thigh muscle is fully contracted|Lower almost to the bottom until the weight plates touch each other|Extend powerfully at a medium speed, without jerking or rushing|Lower smoothly on the negative, not fast or sharp","The back is not pressed firmly to the backrest|The roller is too high or too low|Lifting and lowering are too fast and sharp|Lifting and lowering are not done in full range",[["Both legs: feet hip-width apart, toes forward","Targets the quads"],["One leg: leg hip-width, foot forward","Targets the quad of one leg"]]],["Your knees must be level with the axis|The roller must lie between the foot and the shin or a little closer to the shin|Curl smoothly, without jerky movements, to your glutes|Lower smoothly on the negative, a little below parallel","Knees are above or below the axis|The roller is too high or too low|Sharp movements when curling or lowering|Short range of motion",[["Both legs: feet hip-width apart, toes forward","Targets the back of the thigh"],["One leg: leg hip-width, foot forward","Targets the back of one thigh"]]],["Adjust the backrest so there is no gap behind your lower back|Set the roller between the foot and the shin|Put your legs on top of the cylindrical roller, and the other roller must be above your knees|Curl down powerfully but with control, and lift up smoothly on the negative","The machine backrest is set wrong|The roller is set wrong|Sharp movements when curling and lowering",[["Both legs: feet hip-width apart, toes forward","Targets the back of the thighs"],["One leg: leg hip-width, foot forward","Targets the back of the thigh"]]],["Sit with your back against the machine backrest, or if the seat is longer, move forward a little and sit leaning forward without touching the backrest|Bring your legs together powerfully but with control, until one leg fully touches the other|Move your legs apart smoothly, not sharply and without letting them fall","Jerking and sharply releasing the levers when bringing the legs in or apart|Sitting too far from the backrest or too close to the machine backrest","Targets the inner “adductor” thigh muscles"],["Sit with your lower back (not your upper back) against the machine backrest, or if the seat is longer, move forward a little and sit leaning forward without touching the backrest|Move your legs apart powerfully but with control until you feel a full contraction of the glutes|Bring your legs together smoothly, not sharply and without letting them fall","Jerking and sharply bringing the levers together with very light weight|Sitting too far from the backrest or too close to the machine backrest","Targets the outer small glute muscle"],["Lie on your back on the machine with your shoulder blades and head on the pad|Put your feet shoulder-width apart and turn your toes out|Fix the cylindrical roller or belt with a chain on your lower back|Lift your pelvis as high as you can, a little above parallel, pushing through your heels, not your toes|Lower your pelvis smoothly, feeling the glutes stretch, without touching the floor or the other weight plates","Weight on your toes, not your heels|Knees turn inward|Lying too high or too low",[["Feet shoulder-width apart, toes turned out, weight on the heels","Targets the main glute muscle"]]],["Place a flat bench perpendicular to the bar in advance|Put a cylindrical roller on the bar (in the centre) and place plates on the floor at the sides of the bench at the height of the bar plates, so the bar rises about 20 cm off the floor|Lie with only your shoulder blades on the bench and roll the bar close to you, rolling it onto the prepared plates|Put your feet shoulder-width apart, turn your toes out, weight on your heels|Lift your pelvis powerfully but not sharply to a little above parallel, do not let your knees turn inward, and lower smoothly almost to the bottom","Weight on your toes, not your heels|Knees turn inward|Lying too high or too low",[["Feet shoulder-width apart, toes turned out, weight on the heels","Targets the main glute muscle"]]],["Put the cuff on the lowest part of your shin, then attach it to the carabiner on the lower pulley|Take a small step back from the machine, hold the handles with both hands and lean forward a little|The support leg (the one not attached) stays still with the knee bent about 5–10°, and the working leg is bent from the start|Move the bent leg back, pushing back and sliding the toes along the floor, then try to straighten the leg fully, moving the heel back and up|After the muscle contracts at the peak, lower the leg smoothly on the way back, moving only the knee forward, not the foot, so the glute can stretch","The support leg joint is locked|No forward lean towards the machine|The working leg stays bent all the time|The torso rotates to the side",[["Feet hip-width apart, toes forward","Targets the main glute muscle"]]],["Take a barbell or dumbbells and set your leg and foot position correctly|When lowering the bar or dumbbells, slide them along your thighs and push your pelvis back a little|Bend your knees about 15–20° and keep your back straight, slightly arched in the lower back|Lower a little below the knees|When you fully return to the start, squeeze the glutes as hard as you can and do not lean your back backward","Too much bend in the knees|The back rounds|The head is constantly down|The back leans backward on the way up",[["Feet hip-width apart, toes forward or slightly turned out","Targets the back of the thigh and the main glute muscle"]]],["Stand with the balls of your feet on the curved part of the machine, rest your traps on the machine and stand up straight with your knees straight|Raise your heels as high as you can without bending your knees|Lower slowly as low as you can to stretch the calf muscle","Bending the knees during the exercise|Leaning too far forward or backward|Not raising the heels fully|Not lowering as low as possible",[["Feet forward, narrow","Targets the outer and inner calf muscle"],["Toes out, heels together","Targets more the inner calf muscle"],["Toes together, heels out","Targets more the outer calf muscle"]]],["Choose foot position|Place your feet on the lower edge of the platform|Press the platform up with your legs|Then do calf raises (without bending your knees), lower smoothly and stretch the calf muscles|After the set, lower the platform smoothly to the safety stops to lock it","The lift is sharp and jerky|The lowering is sharp|The knee joints bend|You press with your legs",[["Feet forward, narrow","Targets the outer and inner calf muscle"],["Toes out, heels together","Targets more the inner calf muscle"],["Toes together, heels out","Targets more the outer calf muscle"]]],["Sit and put your legs under the thigh pad, and adjust it to fit you|Place the balls of your feet on the curved part of the machine and choose your foot position|Lift the weight and move the safety latch aside|Raise powerfully, without jerking, then lower to the bottom to stretch the muscle|After the set, raise as high as you can and put the safety latch back","The lift is sharp and jerky|The lift and lowering are not done in full range|The thigh holder is fixed wrong",[["Feet forward, narrow","Targets the outer and inner soleus muscle"],["Toes out, heels together","Targets more the inner soleus muscle"],["Toes together, heels out","Targets more the outer soleus muscle"]]],["Handles at mid-chest level|Squeeze and lower your shoulder blades|Press forward|Return slowly","The shoulders move forward",null],["Shoulder blades squeezed, feet on the floor|Bar over the middle of the chest|Lower with control, elbows at an angle|Press up","Elbows out at 90°",null],["Set the bench under the bar|Lower to the upper chest|Keep the forearms vertical|Press up","The bench angle is too steep",null],["Handles at about chest level|Elbows slightly bent|Bring your hands together in front of you|Open to a comfortable stretch","Opening too far back",null],["Step forward, torso slightly leaned|Elbows softly bent|Bring your hands together in an arc|Return slowly","The movement turns into a press",null],["Choose the counterweight|Lean your torso forward a little|Lower without shoulder pain|Press up","Lowering too deep",null],["Fix your thighs with the roller|Lower your shoulder blades|Pull your elbows down, bar to the upper chest|Straighten your arms slowly","Pulling behind the head or swinging a lot",null],["Sit and lean back a little|Chest forward|Pull your elbows to your sides|Return fully but with control","Pulling with the biceps only",null],["Knees slightly bent, back neutral|Start the movement with your shoulder blades|Pull the handle to your stomach|Return slowly","Rounding and swinging the lower back",null],["Press your chest to the pad|Take the handles|Pull your elbows back|Straighten your arms smoothly","Shoulders raised to the ears",null],["Chest on the pad|Neck follows the back line|Pull the weight to your body|Lower with control","The chest lifts off the pad",null],["Lean forward a little|Elbows slightly bent|Move the handle in an arc to your thighs|Return up slowly","Bending the elbows during the movement",null],["Choose the counterweight|Start by lowering your shoulder blades|Pull up, leading with your elbows down|Lower slowly","Jerking and letting the shoulders hang",null],["The edge of the pad is a little below your hip bones|Lean forward with a straight back|Raise to a straight body line|Do not arch too far at the top","Overarching the lower back",null],["Handles at shoulder level|Tighten your core, back on the pad|Press up|Lower with control","Strong arch in the lower back",null],["Bar in front of your face|Elbows slightly forward|Press up|Lower to about chin level","Pressing from behind the head",null],["The axis is opposite the shoulder joint|Pads by your elbows|Raise your elbows to shoulder level|Lower slowly","Shrugging the shoulders to the ears",null],["Stand sideways to the machine|Elbow slightly bent|Raise your arm to the side to shoulder level|Return slowly","Jerking with the torso",null],["Chest against the pad|Arms at shoulder level|Open your arms back and out to the sides|Return slowly","Squeezing the shoulder blades too much",null],["Pulley at face level|Pull the rope to your forehead, elbows out to the sides|Turn your wrists back|Return smoothly","Too much weight and leaning back",null],["Armpits at the top of the pad|Elbows opposite the axis|Bend your arms|Lower slowly without locking sharply","Elbows lifting off the pad",null],["Stand straight, elbows by your sides|Bend your arms|Squeeze the biceps briefly|Lower slowly","Swinging the back",null],["Palms facing each other|Elbows still|Pull the rope up|Lower with control","Elbows move forward and back",null],["Press your elbows to your sides|Straighten your arms down|Squeeze the triceps|Return to a comfortable bend","Using body weight to help",null],["Stand with your back to the machine|Elbows forward and up|Straighten your arms|Bend slowly","Arching the lower back",null],["Adjust the seat|Fix your torso|Straighten your arms|Return slowly","Shoulders lift up",null],["Adjust the seat and weight|Breathe out and bring your ribs to your pelvis|Hold briefly|Straighten slowly","Pulling with the arms instead of the abs",null],["Kneel down, the rope by your head|Keep your pelvis still|Curl your torso down|Return slowly","Moving the pelvis instead of curling",null],["Forearms on the pads, back on the pad|Raise your knees|Tuck your pelvis a little|Lower slowly","Swinging the legs",null],["Stand sideways, handle by your chest|Tighten your core|Extend your arms without letting your torso turn|Return the handle","The pelvis turns",null],["Start with 5 min of walking|Attach the safety key|Add speed gradually|Finish with easy walking","Always holding the handrails",null],["Put your feet fully on the pedals|Keep your torso straight|Work with arms and legs|Slow down gradually","Leaning heavily on the handles",null],["At the bottom of the pedal stroke the knee is slightly bent|Warm up for 5 min|Keep a steady pace|Finish with light pedalling","Wrong seat height",null],["Start with a leg push|Then lean your torso back|Then pull with your arms|Return: arms, torso, legs","Pulling with the arms before the leg push",null],["Start at low speed|Put your foot down firmly|Keep your torso straight|Slow down before you stop","Hanging on the handrails",null]];
 // Вправи з вільною вагою (штанга, гантелі). Решта — вправи в тренажерах.
 const FREE=['Присідання зі Штангою','Сідничний Міст зі Штангою','Руминська Мертва Тяга'];
 const exType=e=>FREE.includes(e[1])?'f':'m';
@@ -216,7 +232,7 @@ const I={
 uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navPlan:'📅 План на день',navTabs:'💪 Мої тренування',navProgress:'📈 Прогрес',navMeasure:'📏 Заміри',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Налаштування',toCoach:'🎽 Тренер',toClient:'👤 Клієнт',cGym:'🏋️ Тренування в залі',cHome:'🏠 Тренування на дому',subM:'Тренажери',subF:'Вільна вага',undo:'↩️ Скасувати',deleted:'Видалено',noProg:'Записів прогресу ще немає. Заповни підходи, повтори або вагу в тренуваннях.',records:'Записів',best:'Найкраща вага',newM:'+ Додати замір',noM:'Замірів ще немає.',delMQ:'Видалити цей замір?',mWeight:'Вага тіла, кг',mChest:'Груди, см',mWaist:'Талія, см',mHips:'Стегна, см',mArm:'Рука, см',
 today:'Сьогодні',tomorrow:'Завтра',date:'Дата',newW:'Нова картка тренувань',noPlan:'На цей день плану ще немає. Натисни «+ Нове тренування».',noInTab:'У цій вкладці ще немає тренувань.',noTabs:'Вкладок ще немає. Натисни «Нова вкладка».',
 ownTab:'Нова вкладка',renTab:'✏️ Перейменувати вкладку',delTab:'🗑️ Видалити вкладку',done:'✅ Зроблено',left:'⏳ Залишилось',lShort:'Ще {0}',written:'📝 Записано',repeat:'📋 Повторити',
-editT:'Змінити назву, дату, вкладку',repT:'Повторити на іншу дату',delT:'Видалити тренування',added:'додано',doneAt:'виконано',sets:'Підходи',reps:'Повтори',weight:'Вага / час',
+editT:'Змінити назву, дату, вкладку',repT:'Повторити на іншу дату',delT:'Видалити тренування',added:'додано',doneAt:'виконано',sets:'Підходи',reps:'Повтори',weight:'Вага',addW:'+Вага',
 addPh:'Впиши вправу…',add:'+ Додати',superset:'Суперсет',secondPh:'Друга вправа…',notePh:'Нотатки: самопочуття, техніка, що змінити…',doneAria:'Виконано: {0}',delEx:'Видалити вправу',
 newWT:'Нове тренування',create:'Створити',editWT:'Редагувати тренування',repWT:'Повторити тренування',copyBtn:'Створити копію',copied:'Скопійовано без позначок виконання',delWQ:'Видалити «{0}»?',delBtn:'Видалити',delExQ:'Видалити вправу?',
 newTabT:'Нова вкладка',tabNameL:'Назва, напр. «Спина та груди»',renTabT:'Перейменувати вкладку',newName:'Нова назва',delTabQ:'Видалити вкладку «{0}» і тренування в ній ({1})?',save:'Зберегти',cancel:'Скасувати',fillAll:'Заповни всі поля',
@@ -225,11 +241,11 @@ search:'🔍 Пошук вправи або тренажера',all:'Усі',saf
 footLocal:'Дані зберігаються тільки в цьому браузері. Час від часу роби резервну копію.',footCloud:'Дані зберігаються у спільній базі. Тренер і клієнт бачать зміни одне одного наживо.',
 exp:'⬇️ Зберегти копію',imp:'⬆️ Відновити з копії',replaceQ:'Замінити поточні записи даними з копії?',replaceBtn:'Замінити',restored:'Відновлено',badFile:'Це не файл копії щоденника',
 stLocal:'💾 Лише цей пристрій',stConn:'Підключення…',stLive:'🟢 Наживо',stSlow:'Немає зв’язку, зміни можуть не зберегтися',stErr:'Спільні дані недоступні',stRO:'👁 Лише перегляд',saveFail:'Не вдалося зберегти зміну',
-warn:'⚠️ Браузер не дає зберігати дані. Відкрий файл в іншому браузері або зроби резервну копію.',noDl:'Не вдалося зберегти файл'},
+warn:'⚠️ Браузер не дає зберігати дані. Відкрий файл в іншому браузері або зроби резервну копію.',noDl:'Не вдалося зберегти файл',lastTime:'Минулого разу',wkTitle:'Останні 7 днів',wkW:'Тренувань',wkE:'Вправ виконано',wkM:'Днів без тренування'},
 en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navPlan:'📅 Daily plan',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',toCoach:'🎽 Trainer',toClient:'👤 Client',cGym:'🏋️ Gym workout',cHome:'🏠 Home workout',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',newM:'+ Add measurement',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight, kg',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mArm:'Arm, cm',
 today:'Today',tomorrow:'Tomorrow',date:'Date',newW:'New workout card',noPlan:'Nothing planned for this day yet. Tap “+ New workout”.',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “New tab”.',
 ownTab:'New tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',lShort:'{0} left',written:'📝 Created',repeat:'📋 Repeat',
-editT:'Change name, date, tab',repT:'Repeat on another date',delT:'Delete workout',added:'added',doneAt:'done',sets:'Sets',reps:'Reps',weight:'Weight / time',
+editT:'Change name, date, tab',repT:'Repeat on another date',delT:'Delete workout',added:'added',doneAt:'done',sets:'Sets',reps:'Reps',weight:'Weight',addW:'+Weight',
 addPh:'Type an exercise…',add:'+ Add',superset:'Superset',secondPh:'Second exercise…',notePh:'Notes: how you felt, technique, what to change…',doneAria:'Done: {0}',delEx:'Delete exercise',
 newWT:'New workout',create:'Create',editWT:'Edit workout',repWT:'Repeat workout',copyBtn:'Create copy',copied:'Copied without completion marks',delWQ:'Delete “{0}”?',delBtn:'Delete',delExQ:'Delete exercise?',
 newTabT:'New tab',tabNameL:'Name, e.g. “Back and chest”',renTabT:'Rename tab',newName:'New name',delTabQ:'Delete tab “{0}” and its workouts ({1})?',save:'Save',cancel:'Cancel',fillAll:'Fill in all fields',
@@ -238,12 +254,13 @@ search:'🔍 Search exercise or machine',all:'All',safe:'Start light. Stop if yo
 footLocal:'Data is stored only in this browser. Make a backup from time to time.',footCloud:'Data is stored in a shared database. Trainer and client see each other’s changes live.',
 exp:'⬇️ Save backup',imp:'⬆️ Restore from backup',replaceQ:'Replace current records with the backup?',replaceBtn:'Replace',restored:'Restored',badFile:'This is not a diary backup file',
 stLocal:'💾 This device only',stConn:'Connecting…',stLive:'🟢 Live',stSlow:'Can’t reach shared data, changes may not save',stErr:'Shared data unavailable',stRO:'👁 View only',saveFail:'Could not save the change',
-warn:'⚠️ The browser blocks saving data. Open the file in another browser or make a backup.',noDl:'Could not save the file'}
+warn:'⚠️ The browser blocks saving data. Open the file in another browser or make a backup.',noDl:'Could not save the file',lastTime:'Last time',wkTitle:'Last 7 days',wkW:'Workouts',wkE:'Exercises done',wkM:'Days without a workout'}
 };
 
 const KEY='trainingDiary.v2',OLD='trainingDiary.v1',LK='trainingDiary.lang';
 const $=s=>document.querySelector(s);
 let lang='uk';try{lang=localStorage.getItem(LK)==='en'?'en':'uk'}catch(e){}
+const TRAINER_EMAIL='ibraimhelden@gmail.com';let isTrainer=false;
 let role='client';try{if(localStorage.getItem(LK+'.role')==='coach')role='coach'}catch(e){}
 let csub='gym';try{if(localStorage.getItem(LK+'.csub')==='home')csub='home'}catch(e){}
 const dkey=()=>role==='coach'?KEY+'.coach':KEY;
@@ -265,11 +282,12 @@ const grpName=g=>lang==='en'?GN[g]:g;
 /* ---------- Дані ---------- */
 let data={tabs:[],workouts:[],items:[],measures:[]},db=null,status='local',readOnly=false;
 let view='tabs',day=iso(),tab='legs',group='all',sub='all',query='',progEx='';
+const folded=new Set();
 const sortTabs=()=>data.tabs.sort((a,b)=>(a.order??0)-(b.order??0)||String(a.id).localeCompare(String(b.id)));
 const W=id=>data.workouts.find(w=>w.id===id);
 const T=id=>data.tabs.find(x=>x.id===id);
 const itemsOf=wid=>data.items.filter(i=>i.wid===wid).sort((a,b)=>(a.created||0)-(b.created||0)||String(a.id).localeCompare(String(b.id)));
-const newItem=(wid,name,name2)=>({id:uid(),wid,name,name2:name2||'',ss:!!name2,acc:'',acc2:'',sets:'',reps:'',weight:'',sets2:'',reps2:'',weight2:'',done:false,created:Date.now(),doneAt:null});
+const newItem=(wid,name,name2)=>({id:uid(),wid,name,name2:name2||'',ss:!!name2,acc:'',acc2:'',sets:'',reps:'',weight:'',addw:'',sets2:'',reps2:'',weight2:'',addw2:'',note:'',done:false,created:Date.now(),doneAt:null});
 
 function fromAny(d){
  if(!d||!Array.isArray(d.tabs)||!Array.isArray(d.workouts))return null;
@@ -386,15 +404,57 @@ function progress(list){
  <svg viewBox="0 0 76 76" aria-hidden="true"><circle class="tr" cx="38" cy="38" r="${r}"/><circle class="pr" cx="38" cy="38" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 38 38)"/></svg>
  <div class="txt"><b>${s.done}/${s.all}</b><small>${esc(t('lShort',s.left))}</small></div></div>`;
 }
-const fieldsHTML=(i,x)=>`<div class="fields">
- <label>${t('sets')}<input data-f="sets${x}" inputmode="numeric" value="${esc(i['sets'+x])}"></label>
- <label>${t('reps')}<input data-f="reps${x}" value="${esc(i['reps'+x])}"></label>
- <label>${t('weight')}<input data-f="weight${x}" value="${esc(i['weight'+x])}"></label></div>`;
+const DRUM_SET=['1','2','3','4','5','6','7','8','9','10'];
+const DRUM_REP=['1-4 super heavy','4-6 super heavy','6-8 heavy','8-10 heavy','8-12 middle','10-12 middle','12-15 pump','15+ super pump'];
+const REP_UK={'1-4 super heavy':'1-4 дуже важко','4-6 super heavy':'4-6 дуже важко','6-8 heavy':'6-8 важко','8-10 heavy':'8-10 важко','8-12 middle':'8-12 середньо','10-12 middle':'10-12 середньо','12-15 pump':'12-15 памп','15+ super pump':'15+ супер памп'};
+const repLbl=v=>lang==='uk'?(REP_UK[v]||v):v;
+const DRUM_W=Array.from({length:20},(_,k)=>String((k+1)*5));
+const DRUM_ADD=['+1кг','+1.5кг','+2кг','+2,5кг','+5кг','+10кг','+15кг','+20кг'];
+const kgTxt=v=>lang==='en'?v.replace(/\s*кг/,' kg'):v;
+function drumHTML(f,cur,opts,label,fmt){
+ const list=opts.slice();
+ if(cur&&!list.includes(cur))list.unshift(cur);
+ if(!cur)list.unshift('');
+ const idx=Math.max(0,list.indexOf(cur));
+ return `<div class="drum" data-f="${f}" data-k="${idx}" role="listbox" aria-label="${esc(label)}">${list.map(v=>`<button type="button" data-v="${esc(v)}" class="${v===(cur||'')?'on':''}">${esc(v?(fmt?fmt(v):v):'—')}</button>`).join('')}</div>`;
+}
+function initDrums(){document.querySelectorAll('#main .drum').forEach(el=>{el.classList.remove('open');el._idx=+el.dataset.k||0;el.scrollTop=0;el.querySelectorAll('button').forEach(b=>{b.style.transform='';b.style.opacity=''})})}
+function paintDrum(el){
+ const btns=[...el.querySelectorAll('button')],c=el.scrollTop/36;
+ btns.forEach((b,k)=>{const d=k-c,a=Math.max(-90,Math.min(90,d*30));b.style.transform=`rotateX(${-a}deg)`;b.style.opacity=Math.max(.2,1-Math.abs(d)*.28)});
+}
+function setDrumOpen(el,open){
+ if(open){el.classList.add('open');el._openIdx=el._idx||0;el.scrollTop=(el._idx||0)*36;paintDrum(el)}
+ else{el.classList.remove('open');el.scrollTop=0;el.querySelectorAll('button').forEach(b=>{b.style.transform='';b.style.opacity=''})}
+}
+function setDrum(el,idx){
+ const btns=[...el.querySelectorAll('button')];idx=Math.max(0,Math.min(btns.length-1,idx));
+ if(el._idx===idx)return;
+ el._idx=idx;btns.forEach((b,k)=>b.classList.toggle('on',k===idx));
+ const f=el.dataset.f,ex=el.closest('[data-i]');if(!f||!ex)return;
+ const it=data.items.find(x=>x.id===ex.dataset.i);if(!it)return;
+ it[f]=btns[idx].dataset.v||'';persist('items',it,[f],300);
+}
+function drumPick(el,btn){const btns=[...el.querySelectorAll('button')],idx=btns.indexOf(btn);if(idx<0)return;setDrum(el,idx);setDrumOpen(el,false)}
+document.addEventListener('scroll',e=>{
+ const el=e.target;if(!el||!el.classList||!el.classList.contains('drum')||!el.classList.contains('open'))return;
+ paintDrum(el);
+ clearTimeout(el._tm);el._tm=setTimeout(()=>{if(!el.isConnected||!el.classList.contains('open'))return;
+  const idx=Math.round(el.scrollTop/36);setDrum(el,idx);if(idx!==el._openIdx)setDrumOpen(el,false);
+ },140);
+},true);
+const fieldsHTML=(i,x)=>`<div class="fields dr">
+ <label>${t('sets')}${drumHTML('sets'+x,i['sets'+x],DRUM_SET,t('sets'))}</label>
+ <label>${t('reps')}${drumHTML('reps'+x,i['reps'+x],DRUM_REP,t('reps'),repLbl)}</label>
+ <label>${t('weight')}${drumHTML('weight'+x,i['weight'+x],DRUM_W,t('weight'),v=>DRUM_W.includes(v)?kgTxt(v+' кг'):v)}</label>
+ <label>${t('addW')}${drumHTML('addw'+x,i['addw'+x],DRUM_ADD,t('addW'),kgTxt)}</label></div>`;
 
 const libOf=name=>LIB.find(e=>e[1]===name||exName(e)===name);
+const libPos=e=>{const en=lang==='en'&&LIBEN[LIB.indexOf(e)];return en&&en[2]!=null?en[2]:e[5]};
+const accOpts=(e,val)=>{const ep=libPos(e);return `<option value="">—</option>`+e[5].map((p,n)=>`<option value="${esc(p[0])}" ${p[0]===val?'selected':''}>${esc(ep[n]?ep[n][0]:p[0])}</option>`).join('')};
 function accCtl(name,val,field){
  const e=libOf(name);
- if(e&&Array.isArray(e[5])&&e[5].length)return `<select data-f="${field}"><option value="">—</option>${e[5].map(p=>`<option value="${esc(p[0])}" ${p[0]===val?'selected':''}>${esc(p[0])}</option>`).join('')}</select>`;
+ if(e&&Array.isArray(e[5])&&e[5].length)return `<select data-f="${field}">${accOpts(e,val)}</select>`;
  return `<input data-f="${field}" value="${esc(val||'')}" placeholder="${esc(t('accPh'))}" maxlength="100">`;
 }
 function itemHTML(i,n){
@@ -402,20 +462,20 @@ function itemHTML(i,n){
  const acc=(name,val,field)=>`<label class="accl">${esc(t('accent'))}${accCtl(name,val,field)}</label>`;
  const body=i.ss
   ?`<div class="name"><span class="num">${n}</span><span class="badge">${t('superset')}</span></div>${meta}
-    <div class="part"><div class="pname"><b>A</b>${esc(i.name)}</div>${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}</div>
-    <div class="part"><div class="pname"><b>B</b>${esc(i.name2)}</div>${acc(i.name2,i.acc2,'acc2')}${fieldsHTML(i,'2')}</div>`
-  :`<div class="name"><span class="num">${n}</span>${esc(i.name)}</div>${meta}${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}`;
+    <div class="part"><div class="pname"><b>A</b>${esc(i.name)}</div>${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${prevHint(i.name,i.id)}</div>
+    <div class="part"><div class="pname"><b>B</b>${esc(i.name2)}</div>${acc(i.name2,i.acc2,'acc2')}${fieldsHTML(i,'2')}${prevHint(i.name2,i.id)}</div>`
+  :`<div class="name"><span class="num">${n}</span>${esc(i.name)}</div>${meta}${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${prevHint(i.name,i.id)}`;
  return `<div class="ex ${i.done?'done':''} ${i.ss?'super':''}" data-i="${esc(i.id)}">
   <input type="checkbox" data-f="done" ${i.done?'checked':''} aria-label="${esc(t('doneAria',i.ss?i.name+' + '+i.name2:i.name))}">
-  <div>${body}</div>
+  <div>${body}<textarea data-f="note" placeholder="${esc(t('notePh'))}">${esc(i.note)}</textarea></div>
   <button class="danger" data-a="deli" aria-label="${esc(t('delEx'))}">✕</button></div>`;
 }
 function workoutHTML(w){
- const s=stats([w]),id=esc(w.id);
- return `<article class="card ${s.all&&!s.left?'complete':''}" data-w="${id}">
+ const s=stats([w]),id=esc(w.id),its=itemsOf(w.id),fold=!!its.length&&((s.all&&!s.left)||its.length===1);
+ return `<article class="card ${s.all&&!s.left?'complete':''}${fold?' canfold':''}${fold&&folded.has(w.id)?' fold':''}" data-w="${id}">
  <div class="head"><div><h2>${esc(wTitle(w))}</h2><p class="muted">📂 ${esc(tabName(T(w.tab)))} · 📅 ${nice(w.date)}<br>${t('written')}: ${stamp(w.created)}</p></div>
  <div class="row"><button data-a="edit" title="${esc(t('editT'))}">✏️</button><button data-a="copy" title="${esc(t('repT'))}">${t('repeat')}</button><button class="danger" data-a="delw" title="${esc(t('delT'))}">🗑️</button>${progress([w])}</div></div>
- ${itemsOf(w.id).map((i,n)=>itemHTML(i,n+1)).join('')}
+ ${its.map((i,n)=>itemHTML(i,n+1)).join('')}
  <form class="add" data-form="item">
   <input type="text" id="n1-${id}" name="n1" list="names" placeholder="${esc(t('addPh'))}" maxlength="100" autocomplete="off">
   <button class="primary">${t('add')}</button>
@@ -423,19 +483,17 @@ function workoutHTML(w){
   <input type="text" class="second" id="n2-${id}" name="n2" list="names" placeholder="${esc(t('secondPh'))}" maxlength="100" autocomplete="off" hidden>
   <div class="second accslot"></div>
  </form>
- <textarea id="note-${id}" data-f="note" placeholder="${esc(t('notePh'))}">${esc(w.note)}</textarea>
  </article>`;
 }
 const empty=x=>`<div class="card empty">${x}</div>`;
 const titleText=()=>role==='coach'?(lang==='en'?'Trainer diary':'Щоденник тренера'):(lang==='en'?'Training Programs':'Щоденник тренувань');
 const titleHTML=()=>`<span class="emoji">${role==='coach'?'🏋️':'⚡'}</span><span class="grad">${esc(titleText())}</span>`;
 const drawerHTML=()=>`
- <div class="dh">${titleHTML()}</div>
+ <div class="dh">${titleHTML()}<p class="muted">${esc(t(role==='coach'?'subCoach':'sub'))}</p></div>
  <span id="status" class="pill"></span>
  <nav class="dnav">${[['tabs','navTabs'],['progress','navProgress'],['measure','navMeasure'],['lib','navLib']].map(([v,k])=>`<button class="ditem ${view===v?'on':''}" data-view="${v}">${t(k)}</button>`).join('')}</nav>
  <div class="dsep"></div>
- <button class="ditem" data-role="${role==='coach'?'client':'coach'}">${t(role==='coach'?'toClient':'toCoach')}</button>
- <div class="dsep"></div>
+ ${isTrainer?`<button class="ditem" data-role="${role==='coach'?'client':'coach'}">${t(role==='coach'?'toClient':'toCoach')}</button><div class="dsep"></div>`:''}
  <button class="ditem" id="bSet" aria-expanded="${setOpen}">${t('navMenu')}<span>${setOpen?'▾':'▸'}</span></button>
  ${setOpen?`<div class="dsub"><button class="ditem" data-a="export">${t('exp')}</button><button class="ditem" data-a="import">${t('imp')}</button>${db?`<button class="ditem danger" id="bOut">${t('signOut')}</button>`:''}</div>`:''}
  <input type="file" id="file" accept=".json" hidden>`;
@@ -460,8 +518,8 @@ function render(){
  document.documentElement.lang=lang;
  document.body.classList.toggle('coach',role==='coach');
  const bm=$('#bMenu');if(bm){bm.hidden=false;bm.setAttribute('aria-label',lang==='en'?'Menu':'Меню')}
- $('#h1').innerHTML=titleHTML();
- $('#sub').textContent=t(role==='coach'?'subCoach':'sub');
+ $('#h1').innerHTML='';
+ $('#sub').textContent='';
  $('#foot').textContent=db?t('footCloud'):t('footLocal');
  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
  $('#names').innerHTML=LIB.map(e=>`<option value="${esc(exName(e))}">`).join('');
@@ -481,6 +539,7 @@ function render(){
   }else h+=empty(t('noTabs'));
  }else if(view==='progress'){
   const map=allProg();
+  h+=weekCard();
   if(!map.size)h+=empty(t('noProg'));
   else{
    const names=[...map.entries()].sort((a,b)=>String(b[1][b[1].length-1].date).localeCompare(String(a[1][a[1].length-1].date)));
@@ -498,11 +557,15 @@ function render(){
    <label>${t('mHips')}<input name="hips" inputmode="decimal"></label>
    <label>${t('mArm')}<input name="arm" inputmode="decimal"></label></div>
    <div class="row" style="margin-top:10px"><button class="primary">${t('add')}</button></div></form>`;
+  const ms=[...data.measures].filter(m=>m&&m.date).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.created||0)-(b.created||0));
+  const mCh=measureChart(ms);
+  if(mCh)h+=`<div class="card">${mCh}</div>`;
   h+=list.map(m=>`<article class="card" data-m="${esc(m.id)}"><div class="head"><h2>${nice(m.date)}</h2><button class="danger" data-a="delm" title="${esc(t('delT'))}">🗑️</button></div><div class="fields" style="max-width:100%">${[['weight','mWeight'],['chest','mChest'],['waist','mWaist'],['hips','mHips'],['arm','mArm']].filter(([k])=>String(m[k]||'').trim()).map(([k,l])=>`<div><span class="muted">${esc(t(l))}</span><br>${esc(m[k])}</div>`).join('')||`<span class="muted">—</span>`}</div></article>`).join('')||empty(t('noM'));
  }else if(view==='lib'){
   h=`<div class="card"><input id="q" style="width:100%" placeholder="${esc(t('search'))}" value="${esc(query)}"><div class="row" style="margin-top:10px">${['all',...GROUPS].map(g=>`<button data-group="${esc(g)}" class="${g===group?'on':''}">${g==='all'?t('all'):grpName(g)}</button>`).join('')}</div><div class="row" style="margin-top:8px">${[['all','all'],['m','subM'],['f','subF']].map(([v,k])=>`<button data-sub="${v}" class="${sub===v?'on':''}">${t(k)}</button>`).join('')}</div><p class="muted" style="margin-top:10px">${t('safe')}</p></div><div class="grid" id="lib">${libHTML()}</div>`;
  }
  $('#main').innerHTML=h;
+ initDrums();
 }
 let dirty=false;
 function softRender(){
@@ -529,23 +592,63 @@ function allProg(){
  map.forEach(a=>a.sort((x,y)=>String(x.date).localeCompare(String(y.date))||x.created-y.created));
  return map;
 }
+function lineChart(vals){
+ if(vals.length<2)return '';
+ const mn=Math.min(...vals),mx=Math.max(...vals),n=vals.length;
+ const xy=vals.map((v,k)=>[10+580*k/(n-1),20+(mx===mn?0.5:(mx-v)/(mx-mn))*110]);
+ return `<svg viewBox="0 0 600 150" style="width:100%;height:150px;color:var(--cyan)" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="3" points="${xy.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>${xy.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="currentColor"/>`).join('')}</svg>`;
+}
+function measureChart(ms){
+ const keys=[['weight','mWeight'],['chest','mChest'],['waist','mWaist'],['hips','mHips'],['arm','mArm']];
+ return keys.map(([k,l])=>{
+  const vals=ms.map(m=>numOf(m[k])).filter(v=>v!==null);
+  if(vals.length<2)return '';
+  return `<div style="margin-top:10px"><p class="muted">${esc(t(l))}: ${vals[vals.length-1]}</p>${lineChart(vals)}</div>`;
+ }).join('');
+}
+function weekCard(){
+ const days=[];for(let k=6;k>=0;k--)days.push(iso(-k));
+ const set=new Set(days),ws=data.workouts.filter(w=>inSub(w)&&set.has(w.date)),ids=new Set(ws.map(w=>w.id));
+ const done=data.items.filter(i=>ids.has(i.wid)&&i.done).length,active=new Set(ws.map(w=>w.date)).size;
+ return `<div class="card"><h2>${t('wkTitle')}</h2><div class="fields" style="max-width:100%">
+  <div><span class="muted">${t('wkW')}</span><br>${ws.length}</div>
+  <div><span class="muted">${t('wkE')}</span><br>${done}</div>
+  <div><span class="muted">${t('wkM')}</span><br>${days.length-active}</div></div></div>`;
+}
+function prevHint(name,id){
+ let b=null;
+ for(const it of data.items){
+  if(it.id===id)continue;
+  const w=W(it.wid);if(!w||!inSub(w))continue;
+  const chk=(n,s,r,wt)=>{
+   if(n!==name)return;
+   if(!(String(s||'').trim()||String(r||'').trim()||String(wt||'').trim()))return;
+   const d=String(w.date),c=it.created||0;
+   if(!b||d>b.d||(d===b.d&&c>=b.c))b={d,c,s:String(s||'').trim(),r:String(r||'').trim(),wt:String(wt||'').trim()};
+  };
+  chk(it.name,it.sets,it.reps,it.weight);
+  if(it.ss)chk(it.name2,it.sets2,it.reps2,it.weight2);
+ }
+ if(!b)return '';
+ const sr=[b.s,b.r].filter(Boolean).join(' × '),parts=[sr,b.wt].filter(Boolean);
+ return parts.length?`<p class="muted">${t('lastTime')}: ${esc(parts.join(' · '))}</p>`:'';
+}
 function progressCard(name,list){
  const pts=[];list.forEach(r=>{const v=numOf(r.weight);if(v!==null)pts.push({v})});
  const best=pts.length?Math.max(...pts.map(p=>p.v)):null;
- let chart='';
- if(pts.length>1){
-  const vals=pts.map(p=>p.v),mn=Math.min(...vals),mx=Math.max(...vals),n=pts.length;
-  const xy=pts.map((p,k)=>[10+580*k/(n-1),20+(mx===mn?0.5:(mx-p.v)/(mx-mn))*110]);
-  chart=`<svg viewBox="0 0 600 150" style="width:100%;height:150px;color:var(--cyan)" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="3" points="${xy.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>${xy.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="currentColor"/>`).join('')}</svg>`;
- }
+ const chart=lineChart(pts.slice(-10).map(p=>p.v));
  return `<div class="card"><h2>${esc(name)}</h2><p class="muted">${t('records')}: ${list.length}${best!==null?' · '+t('best')+': '+best:''}</p>${chart}<div class="hist">${[...list].reverse().map(r=>`<div class="hrow"><span>${dmy(r.date)}</span><span>${esc([r.sets,r.reps].filter(Boolean).join(' × '))||'—'}</span><span>${esc(r.weight)||'—'}</span></div>`).join('')}</div></div>`;
 }
 let posSel={},posFree={};
 function libHTML(){
  const q=query.trim().toLowerCase();
- return LIB.map((e,i)=>({e,i})).filter(({e})=>(group==='all'||e[0]===group)&&(sub==='all'||exType(e)===sub)&&(exName(e)+' '+e[1]+' '+e[2]).toLowerCase().includes(q)).map(({e,i})=>`<article class="card"><h2>${esc(exName(e))}</h2><span class="tag">${esc(grpName(e[0]))}</span><span class="tag">${esc(e[2])}</span>
-${positionsHTML(e[5],i)}<details><summary>${t('how')}</summary><ol>${e[3].split('|').map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${mistakesHTML(e[4])}</details>
- <button data-a="fromlib" data-n="${i}">${t('addToW')}</button></article>`).join('')||empty(t('nothing'));
+ return LIB.map((e,i)=>({e,i})).filter(({e})=>(group==='all'||e[0]===group)&&(sub==='all'||exType(e)===sub)&&(exName(e)+' '+e[1]+' '+e[2]).toLowerCase().includes(q)).map(({e,i})=>{
+  const en=lang==='en'&&LIBEN[i];
+  const how=(en?en[0]:e[3]).split('|');
+  return `<article class="card"><h2>${esc(exName(e))}</h2><span class="tag">${esc(grpName(e[0]))}</span><span class="tag">${esc(e[2])}</span>
+${positionsHTML(libPos(e),i)}<details><summary>${t('how')}</summary><ol>${how.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${mistakesHTML(en?en[1]:e[4])}</details>
+ <button data-a="fromlib" data-n="${i}">${t('addToW')}</button></article>`;
+ }).join('')||empty(t('nothing'));
 }
 function mistakesHTML(m){
  const a=String(m||'').split('|').filter(Boolean);
@@ -563,8 +666,8 @@ function syncAddAcc(inp){
  const slot=inp.closest('.add').querySelector('.accslot');if(!slot)return;
  const old=(slot.querySelector('[data-f="acc"]')||{}).value||'',name=inp.value.trim(),e=libOf(name);
  if(!name){slot.innerHTML='';return}
- if(e&&typeof e[5]==='string')slot.innerHTML=`<label>${esc(t('accent'))}<input data-f="acc" value="${esc(old||e[5])}" placeholder="${esc(t('accPh'))}" maxlength="100"></label>`;
- else if(e&&Array.isArray(e[5])&&e[5].length)slot.innerHTML=`<label>${esc(t('accent'))}<select data-f="acc"><option value="">—</option>${e[5].map(p=>`<option value="${esc(p[0])}" ${p[0]===old?'selected':''}>${esc(p[0])}</option>`).join('')}</select></label>`;
+ if(e&&typeof e[5]==='string')slot.innerHTML=`<label>${esc(t('accent'))}<input data-f="acc" value="${esc(old||libPos(e))}" placeholder="${esc(t('accPh'))}" maxlength="100"></label>`;
+ else if(e&&Array.isArray(e[5])&&e[5].length)slot.innerHTML=`<label>${esc(t('accent'))}<select data-f="acc">${accOpts(e,old)}</select></label>`;
  else slot.innerHTML=`<label>${esc(t('accent'))}<input data-f="acc" value="${esc(old)}" placeholder="${esc(t('accPh'))}" maxlength="100"></label>`;
 }
 
@@ -585,12 +688,12 @@ function createW(v,src=[]){
  const w={id:uid(),title:tabName(T(v.tab)),tab:v.tab,date:v.date,created:now,note:''};
  if(role==='coach')w.sub=csub;
  data.workouts.push(w);persist('workouts',w);
- src.forEach((s,n)=>{const it={...newItem(w.id,s.name,s.name2),acc:s.acc||'',acc2:s.acc2||'',sets:s.sets,reps:s.reps,weight:s.weight,sets2:s.sets2||'',reps2:s.reps2||'',weight2:s.weight2||'',created:now+n+1};data.items.push(it);persist('items',it)});
+   src.forEach((s,n)=>{const it={...newItem(w.id,s.name,s.name2),acc:s.acc||'',acc2:s.acc2||'',sets:s.sets,reps:s.reps,weight:s.weight,sets2:s.sets2||'',reps2:s.reps2||'',weight2:s.weight2||'',addw:s.addw||'',addw2:s.addw2||'',note:s.note||'',created:now+n+1};data.items.push(it);persist('items',it)});
  day=w.date;tab=w.tab;return w;
 }
 function addItem(w,name,name2,acc){const it=newItem(w.id,name,name2);it.acc=acc||'';data.items.push(it);persist('items',it);return it}
 function setRole(r){
- if(r===role)return;
+ if(r===role||(r==='coach'&&!isTrainer))return;
  role=r;try{localStorage.setItem(LK+'.role',r)}catch(e){}
  for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
  unsubs.forEach(f=>f());unsubs=[];
@@ -603,7 +706,11 @@ function setRole(r){
 document.addEventListener('click',e=>{
  if(e.target.id==='scrim'){setDrawer(false);return}
  if(e.target.id==='modal'||e.target.closest('[data-close]'))return close();
+ document.querySelectorAll('#main .drum.open').forEach(el=>{if(!el.contains(e.target))setDrumOpen(el,false)});
+ const card=e.target.closest('[data-w]');
+ if(card&&card.classList.contains('canfold')&&!e.target.closest('button,input,textarea,select,label,form,.ex')){const id=card.dataset.w;if(folded.has(id))folded.delete(id);else folded.add(id);card.classList.toggle('fold');return}
  const b=e.target.closest('button');if(!b)return;
+ const drum=b.closest('.drum');if(drum){if(!drum.classList.contains('open'))setDrumOpen(drum,true);else drumPick(drum,b);return}
  if(b.id==='bMenu'){setDrawer(!drawerOpen);return}
  if(b.id==='bSet'){setOpen=!setOpen;return render()}
  if(b.id==='bUndo'){const fn=undoFn;hideToast();if(fn)fn();return}
@@ -673,9 +780,9 @@ document.addEventListener('input',e=>{
  if(el.dataset.free!==undefined){posFree[el.dataset.free]=el.value;return}
  if(el.closest('.add')){if(el.name==='n1')syncAddAcc(el);return}
  const f=el.dataset.f;if(!f||f==='done')return;
- const w=W(el.closest('[data-w]').dataset.w);if(!w)return;
- if(f==='note'){w.note=el.value;persist('workouts',w,['note'],500);return}
- const i=data.items.find(x=>x.id===el.closest('[data-i]').dataset.i);if(!i)return;
+ const ex=el.closest('[data-i]'),w=W(el.closest('[data-w]').dataset.w);if(!w)return;
+ if(f==='note'&&!ex){w.note=el.value;persist('workouts',w,['note'],500);return}
+ const i=ex&&data.items.find(x=>x.id===ex.dataset.i);if(!i)return;
  i[f]=el.value;persist('items',i,[f],500);
 });
 document.addEventListener('change',e=>{
@@ -760,9 +867,11 @@ document.addEventListener('click',e=>{
  firebase.auth().onAuthStateChanged(u=>{
   if(u){
    needLogin=false;
+   isTrainer=String(u.email||'').toLowerCase()===TRAINER_EMAIL;
+   if(!isTrainer&&role==='coach'){role='client';try{localStorage.setItem(LK+'.role','client')}catch(e){}}
    if(!started){started=true;db=firebase.firestore();startCloud()}
    render();
-  }else{needLogin=true;render()}
+  }else{isTrainer=false;needLogin=true;render()}
  });
 })();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
