@@ -43,7 +43,7 @@ button:hover{border-color:var(--cyan);box-shadow:0 0 7px #22e4ff44}
 .ring .txt{position:relative;text-align:center;line-height:1.15;padding:0 8px}
 .ring b{display:block;font-size:15px;color:var(--green)}
 .ring small{display:block;font-size:9px;color:var(--muted);white-space:nowrap}
-.card .ring{align-self:flex-start;margin-top:-16px;margin-bottom:10px}
+.card .ring{align-self:flex-start;margin-top:-6px;margin-bottom:10px}
 .bar{height:8px;background:#070b1a;border-radius:9px;margin:10px 0;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 10px var(--cyan);transition:width .25s}
 .ex{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start}
@@ -74,6 +74,9 @@ label input,label select{display:block;width:100%;margin-top:3px}
 .add .sstog{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:#c4b5ff;cursor:pointer}
 .add .sstog input{width:20px;height:20px;min-height:0;accent-color:var(--violet)}
 textarea{width:100%;margin-top:10px;resize:vertical;min-height:60px}
+.setlog{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;align-items:center;font-variant-numeric:tabular-nums}
+.setlog .sl{white-space:nowrap}
+.setlog input{width:3em;min-height:34px;padding:4px 6px;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
 .grid .card{margin:0}
 details summary{cursor:pointer;color:var(--cyan);padding:8px 0}
@@ -225,8 +228,7 @@ const LIB=[
 ];
 const LIBEN=[["Press your lower back and pelvis to the backrest|Choose your foot position|Lower the platform until your pelvis starts to lift|Breathe out and press up without locking your knees","When pressing the platform, the weight goes on your toes, not your heels|Your pelvis lifts off the machine backrest|Your knees turn inward",[["Feet high, wide, toes out","Targets the back and inner thigh"],["Feet high, narrow, toes forward","Targets the back of the thigh and a little the glutes"],["Feet low, wide, toes out","Targets the quads and the inner thigh"],["Feet low, narrow, toes forward","Targets the quads and the outer thigh"],["Feet in the middle, wide, toes out","In between: targets the quads, the back of the thigh and the inner thigh"],["Feet in the middle, centred, toes forward","Between the quads and the back of the thigh"]]],["Choose foot and stance position|Go under the bar and place it under the C7 vertebra “Atlas” and squeeze your shoulder blades to lock it|Squat until your pelvis is parallel to the floor|Stand up without letting your knees turn inward and without fully locking your knee joint|Always push up through your heels and the outer part of the foot","The bar is placed too high or on the vertebra|The shoulder blades are not squeezed|Squatting too low and tucking the pelvis|Knees turn inward on the way up",[["Feet shoulder-width apart, toes out","Targets the back, front and inner thigh, plus the glutes"],["Narrow stance, feet closer than shoulder-width, toes forward","Targets the front and outer thigh"]]],["Choose foot and stance position|Go under the bar and place it under the C7 vertebra “Atlas” and squeeze your shoulder blades to lock it|Squat until your pelvis is parallel to the floor|Stand up without letting your knees turn inward and without fully locking your knee joint|Always push up through your heels and the outer part of the foot","The bar is placed too high or on the vertebra|The shoulder blades are not squeezed|Squatting too low and tucking the pelvis|Knees turn inward on the way up",[["Feet shoulder-width apart, toes out","Targets the back, front and inner thigh, plus the glutes"],["Narrow stance, feet closer than shoulder-width, toes forward","Targets the front and outer thigh"]]],["Choose foot position|Press your back firmly to the backrest and your traps to the machine pads|Squat as low as you can|Always push up through your heels and the outer part of the foot","Knees turn inward on the way up|The back is not pressed to the backrest and the traps are not on the machine pads",[["Feet high, shoulder-width apart, toes out","Targets the front and inner thigh 80% and the back of the thigh 20% (strength method)"],["Feet high, narrow, toes forward","Targets the front and outer thigh (strength method)"],["Feet low, shoulder-width apart, toes out","Targets the front and inner thigh (technique and squeeze method)"],["Feet low, narrow, toes forward","Targets the front thigh (technique and squeeze method)"]]],["Adjust the backrest so there is no gap behind your lower back and your knee is level with the machine axis|Raise the roller so it sits between the foot and the shin (where the foot starts to bend)|Extend your legs to the top until the thigh muscle is fully contracted|Lower almost to the bottom until the weight plates touch each other|Extend powerfully at a medium speed, without jerking or rushing|Lower smoothly on the negative, not fast or sharp","The back is not pressed firmly to the backrest|The roller is too high or too low|Lifting and lowering are too fast and sharp|Lifting and lowering are not done in full range",[["Both legs: feet hip-width apart, toes forward","Targets the quads"],["One leg: leg hip-width, foot forward","Targets the quad of one leg"]]],["Your knees must be level with the axis|The roller must lie between the foot and the shin or a little closer to the shin|Curl smoothly, without jerky movements, to your glutes|Lower smoothly on the negative, a little below parallel","Knees are above or below the axis|The roller is too high or too low|Sharp movements when curling or lowering|Short range of motion",[["Both legs: feet hip-width apart, toes forward","Targets the back of the thigh"],["One leg: leg hip-width, foot forward","Targets the back of one thigh"]]],["Adjust the backrest so there is no gap behind your lower back|Set the roller between the foot and the shin|Put your legs on top of the cylindrical roller, and the other roller must be above your knees|Curl down powerfully but with control, and lift up smoothly on the negative","The machine backrest is set wrong|The roller is set wrong|Sharp movements when curling and lowering",[["Both legs: feet hip-width apart, toes forward","Targets the back of the thighs"],["One leg: leg hip-width, foot forward","Targets the back of the thigh"]]],["Sit with your back against the machine backrest, or if the seat is longer, move forward a little and sit leaning forward without touching the backrest|Bring your legs together powerfully but with control, until one leg fully touches the other|Move your legs apart smoothly, not sharply and without letting them fall","Jerking and sharply releasing the levers when bringing the legs in or apart|Sitting too far from the backrest or too close to the machine backrest","Targets the inner “adductor” thigh muscles"],["Sit with your lower back (not your upper back) against the machine backrest, or if the seat is longer, move forward a little and sit leaning forward without touching the backrest|Move your legs apart powerfully but with control until you feel a full contraction of the glutes|Bring your legs together smoothly, not sharply and without letting them fall","Jerking and sharply bringing the levers together with very light weight|Sitting too far from the backrest or too close to the machine backrest","Targets the outer small glute muscle"],["Lie on your back on the machine with your shoulder blades and head on the pad|Put your feet shoulder-width apart and turn your toes out|Fix the cylindrical roller or belt with a chain on your lower back|Lift your pelvis as high as you can, a little above parallel, pushing through your heels, not your toes|Lower your pelvis smoothly, feeling the glutes stretch, without touching the floor or the other weight plates","Weight on your toes, not your heels|Knees turn inward|Lying too high or too low",[["Feet shoulder-width apart, toes turned out, weight on the heels","Targets the main glute muscle"]]],["Place a flat bench perpendicular to the bar in advance|Put a cylindrical roller on the bar (in the centre) and place plates on the floor at the sides of the bench at the height of the bar plates, so the bar rises about 20 cm off the floor|Lie with only your shoulder blades on the bench and roll the bar close to you, rolling it onto the prepared plates|Put your feet shoulder-width apart, turn your toes out, weight on your heels|Lift your pelvis powerfully but not sharply to a little above parallel, do not let your knees turn inward, and lower smoothly almost to the bottom","Weight on your toes, not your heels|Knees turn inward|Lying too high or too low",[["Feet shoulder-width apart, toes turned out, weight on the heels","Targets the main glute muscle"]]],["Put the cuff on the lowest part of your shin, then attach it to the carabiner on the lower pulley|Take a small step back from the machine, hold the handles with both hands and lean forward a little|The support leg (the one not attached) stays still with the knee bent about 5–10°, and the working leg is bent from the start|Move the bent leg back, pushing back and sliding the toes along the floor, then try to straighten the leg fully, moving the heel back and up|After the muscle contracts at the peak, lower the leg smoothly on the way back, moving only the knee forward, not the foot, so the glute can stretch","The support leg joint is locked|No forward lean towards the machine|The working leg stays bent all the time|The torso rotates to the side",[["Feet hip-width apart, toes forward","Targets the main glute muscle"]]],["Take a barbell or dumbbells and set your leg and foot position correctly|When lowering the bar or dumbbells, slide them along your thighs and push your pelvis back a little|Bend your knees about 15–20° and keep your back straight, slightly arched in the lower back|Lower a little below the knees|When you fully return to the start, squeeze the glutes as hard as you can and do not lean your back backward","Too much bend in the knees|The back rounds|The head is constantly down|The back leans backward on the way up",[["Feet hip-width apart, toes forward or slightly turned out","Targets the back of the thigh and the main glute muscle"]]],["Stand with the balls of your feet on the curved part of the machine, rest your traps on the machine and stand up straight with your knees straight|Raise your heels as high as you can without bending your knees|Lower slowly as low as you can to stretch the calf muscle","Bending the knees during the exercise|Leaning too far forward or backward|Not raising the heels fully|Not lowering as low as possible",[["Feet forward, narrow","Targets the outer and inner calf muscle"],["Toes out, heels together","Targets more the inner calf muscle"],["Toes together, heels out","Targets more the outer calf muscle"]]],["Choose foot position|Place your feet on the lower edge of the platform|Press the platform up with your legs|Then do calf raises (without bending your knees), lower smoothly and stretch the calf muscles|After the set, lower the platform smoothly to the safety stops to lock it","The lift is sharp and jerky|The lowering is sharp|The knee joints bend|You press with your legs",[["Feet forward, narrow","Targets the outer and inner calf muscle"],["Toes out, heels together","Targets more the inner calf muscle"],["Toes together, heels out","Targets more the outer calf muscle"]]],["Sit and put your legs under the thigh pad, and adjust it to fit you|Place the balls of your feet on the curved part of the machine and choose your foot position|Lift the weight and move the safety latch aside|Raise powerfully, without jerking, then lower to the bottom to stretch the muscle|After the set, raise as high as you can and put the safety latch back","The lift is sharp and jerky|The lift and lowering are not done in full range|The thigh holder is fixed wrong",[["Feet forward, narrow","Targets the outer and inner soleus muscle"],["Toes out, heels together","Targets more the inner soleus muscle"],["Toes together, heels out","Targets more the outer soleus muscle"]]],["Handles at mid-chest level|Squeeze and lower your shoulder blades|Press forward|Return slowly","The shoulders move forward",null],["Shoulder blades squeezed, feet on the floor|Bar over the middle of the chest|Lower with control, elbows at an angle|Press up","Elbows out at 90°",null],["Set the bench under the bar|Lower to the upper chest|Keep the forearms vertical|Press up","The bench angle is too steep",null],["Handles at about chest level|Elbows slightly bent|Bring your hands together in front of you|Open to a comfortable stretch","Opening too far back",null],["Step forward, torso slightly leaned|Elbows softly bent|Bring your hands together in an arc|Return slowly","The movement turns into a press",null],["Choose the counterweight|Lean your torso forward a little|Lower without shoulder pain|Press up","Lowering too deep",null],["Fix your thighs with the roller|Lower your shoulder blades|Pull your elbows down, bar to the upper chest|Straighten your arms slowly","Pulling behind the head or swinging a lot",null],["Sit and lean back a little|Chest forward|Pull your elbows to your sides|Return fully but with control","Pulling with the biceps only",null],["Knees slightly bent, back neutral|Start the movement with your shoulder blades|Pull the handle to your stomach|Return slowly","Rounding and swinging the lower back",null],["Press your chest to the pad|Take the handles|Pull your elbows back|Straighten your arms smoothly","Shoulders raised to the ears",null],["Chest on the pad|Neck follows the back line|Pull the weight to your body|Lower with control","The chest lifts off the pad",null],["Lean forward a little|Elbows slightly bent|Move the handle in an arc to your thighs|Return up slowly","Bending the elbows during the movement",null],["Choose the counterweight|Start by lowering your shoulder blades|Pull up, leading with your elbows down|Lower slowly","Jerking and letting the shoulders hang",null],["The edge of the pad is a little below your hip bones|Lean forward with a straight back|Raise to a straight body line|Do not arch too far at the top","Overarching the lower back",null],["Handles at shoulder level|Tighten your core, back on the pad|Press up|Lower with control","Strong arch in the lower back",null],["Bar in front of your face|Elbows slightly forward|Press up|Lower to about chin level","Pressing from behind the head",null],["The axis is opposite the shoulder joint|Pads by your elbows|Raise your elbows to shoulder level|Lower slowly","Shrugging the shoulders to the ears",null],["Stand sideways to the machine|Elbow slightly bent|Raise your arm to the side to shoulder level|Return slowly","Jerking with the torso",null],["Chest against the pad|Arms at shoulder level|Open your arms back and out to the sides|Return slowly","Squeezing the shoulder blades too much",null],["Pulley at face level|Pull the rope to your forehead, elbows out to the sides|Turn your wrists back|Return smoothly","Too much weight and leaning back",null],["Armpits at the top of the pad|Elbows opposite the axis|Bend your arms|Lower slowly without locking sharply","Elbows lifting off the pad",null],["Stand straight, elbows by your sides|Bend your arms|Squeeze the biceps briefly|Lower slowly","Swinging the back",null],["Palms facing each other|Elbows still|Pull the rope up|Lower with control","Elbows move forward and back",null],["Press your elbows to your sides|Straighten your arms down|Squeeze the triceps|Return to a comfortable bend","Using body weight to help",null],["Stand with your back to the machine|Elbows forward and up|Straighten your arms|Bend slowly","Arching the lower back",null],["Adjust the seat|Fix your torso|Straighten your arms|Return slowly","Shoulders lift up",null],["Adjust the seat and weight|Breathe out and bring your ribs to your pelvis|Hold briefly|Straighten slowly","Pulling with the arms instead of the abs",null],["Kneel down, the rope by your head|Keep your pelvis still|Curl your torso down|Return slowly","Moving the pelvis instead of curling",null],["Forearms on the pads, back on the pad|Raise your knees|Tuck your pelvis a little|Lower slowly","Swinging the legs",null],["Stand sideways, handle by your chest|Tighten your core|Extend your arms without letting your torso turn|Return the handle","The pelvis turns",null],["Start with 5 min of walking|Attach the safety key|Add speed gradually|Finish with easy walking","Always holding the handrails",null],["Put your feet fully on the pedals|Keep your torso straight|Work with arms and legs|Slow down gradually","Leaning heavily on the handles",null],["At the bottom of the pedal stroke the knee is slightly bent|Warm up for 5 min|Keep a steady pace|Finish with light pedalling","Wrong seat height",null],["Start with a leg push|Then lean your torso back|Then pull with your arms|Return: arms, torso, legs","Pulling with the arms before the leg push",null],["Start at low speed|Put your foot down firmly|Keep your torso straight|Slow down before you stop","Hanging on the handrails",null]];
 // Вправи з вільною вагою (штанга, гантелі). Решта — вправи в тренажерах.
-const FREE=['Присідання зі Штангою','Сідничний Міст зі Штангою','Руминська Мертва Тяга'];
-const exType=e=>FREE.includes(e[1])?'f':'m';
+const exType=e=>/штан|гантел/i.test(e[2])?'f':'m';
 
 const I={
 uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navPlan:'📅 План на день',navTabs:'💪 Мої тренування',navProgress:'📈 Прогрес',navMeasure:'📏 Заміри',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Налаштування',toCoach:'🎽 Тренер',toClient:'👤 Клієнт',cGym:'🏋️ Тренування в залі',cHome:'🏠 Тренування на дому',subM:'Тренажери',subF:'Вільна вага',undo:'↩️ Скасувати',deleted:'Видалено',noProg:'Записів прогресу ще немає. Заповни підходи, повтори або вагу в тренуваннях.',records:'Записів',best:'Найкраща вага',newM:'+ Додати замір',noM:'Замірів ще немає.',delMQ:'Видалити цей замір?',mWeight:'Вага тіла, кг',mChest:'Груди, см',mWaist:'Талія, см',mHips:'Стегна, см',mArm:'Рука, см',
@@ -259,10 +261,11 @@ warn:'⚠️ The browser blocks saving data. Open the file in another browser or
 
 const KEY='trainingDiary.v2',OLD='trainingDiary.v1',LK='trainingDiary.lang';
 const $=s=>document.querySelector(s);
-let lang='uk';try{lang=localStorage.getItem(LK)==='en'?'en':'uk'}catch(e){}
 const TRAINER_EMAIL='ibraimhelden@gmail.com';let isTrainer=false;
 let role='client';try{if(localStorage.getItem(LK+'.role')==='coach')role='coach'}catch(e){}
 let csub='gym';try{if(localStorage.getItem(LK+'.csub')==='home')csub='home'}catch(e){}
+const langKey=()=>LK+(role==='coach'?'.coach':'');
+let lang='uk';try{lang=localStorage.getItem(langKey())==='en'?'en':'uk'}catch(e){}
 const dkey=()=>role==='coach'?KEY+'.coach':KEY;
 const colName=col=>role==='coach'?'coach_'+col:col;
 const t=(k,...a)=>{let s=I[lang][k]??I.uk[k]??k;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
@@ -287,6 +290,11 @@ const sortTabs=()=>data.tabs.sort((a,b)=>(a.order??0)-(b.order??0)||String(a.id)
 const W=id=>data.workouts.find(w=>w.id===id);
 const T=id=>data.tabs.find(x=>x.id===id);
 const itemsOf=wid=>data.items.filter(i=>i.wid===wid).sort((a,b)=>(a.created||0)-(b.created||0)||String(a.id).localeCompare(String(b.id)));
+const LOG_N=10;
+const logKey=x=>x==='2'?'log2':'log';
+const logOf=(i,x)=>Array.from({length:Math.max(1,Math.min(LOG_N,parseInt(i['sets'+x],10)||4))},(_,n)=>{const a=i[logKey(x)];return (a&&a[n])||{r:'',w:''}});
+const logW=(i,x)=>{const a=logOf(i,x).map(s=>s.w).filter(w=>/\d/.test(w));return a.length?a[a.length-1].replace(',','.'):''};
+const logHTML=(i,x)=>`<div class="setlog" data-x="${x}">${logOf(i,x).map((s,n)=>`<span class="sl"><b>${n+1}</b> <input data-f="log" data-x="${x}" data-n="${n}" data-k="r" inputmode="numeric" maxlength="3" value="${esc(s.r)}" aria-label="${esc(t('reps'))} ${n+1}"> <input data-f="log" data-x="${x}" data-n="${n}" data-k="w" inputmode="decimal" maxlength="6" value="${esc(s.w)}" aria-label="${esc(t('weight'))} ${n+1}"></span>`).join('')}</div>`;
 const newItem=(wid,name,name2)=>({id:uid(),wid,name,name2:name2||'',ss:!!name2,acc:'',acc2:'',sets:'',reps:'',weight:'',addw:'',sets2:'',reps2:'',weight2:'',addw2:'',note:'',done:false,created:Date.now(),doneAt:null});
 
 function fromAny(d){
@@ -409,7 +417,9 @@ const DRUM_REP=['1-4 super heavy','4-6 super heavy','6-8 heavy','8-10 heavy','8-
 const REP_UK={'1-4 super heavy':'1-4 дуже важко','4-6 super heavy':'4-6 дуже важко','6-8 heavy':'6-8 важко','8-10 heavy':'8-10 важко','8-12 middle':'8-12 середньо','10-12 middle':'10-12 середньо','12-15 pump':'12-15 памп','15+ super pump':'15+ супер памп'};
 const repLbl=v=>lang==='uk'?(REP_UK[v]||v):v;
 const DRUM_W=Array.from({length:20},(_,k)=>String((k+1)*5));
-const DRUM_ADD=['+1кг','+1.5кг','+2кг','+2,5кг','+5кг','+10кг','+15кг','+20кг'];
+const DRUM_FW=Array.from({length:35},(_,k)=>String(k<10?k+1:12+(k-10)*2));
+const DRUM_ADD_F=['+1кг','+1,5кг','+1/2кг','+2кг','+2/4кг','+2,5кг','+2,5/5кг','+5кг','+5/10кг','+10кг','+10/15кг','+15кг','+15/20кг','+20кг'];
+const DRUM_ADD_M=['+2кг','+2/5кг','+5кг','+5/10кг','+10кг','+10/15кг','+15кг','+15/20кг','+20кг','+20/25кг','+25кг','+25/30кг','+30кг','+30/35кг','+35кг','+35/40кг','+40кг','+40/45кг','+45кг','+45/50кг','+50кг'];
 const kgTxt=v=>lang==='en'?v.replace(/\s*кг/,' kg'):v;
 function drumHTML(f,cur,opts,label,fmt){
  const list=opts.slice();
@@ -424,7 +434,7 @@ function paintDrum(el){
  btns.forEach((b,k)=>{const d=k-c,a=Math.max(-90,Math.min(90,d*30));b.style.transform=`rotateX(${-a}deg)`;b.style.opacity=Math.max(.2,1-Math.abs(d)*.28)});
 }
 function setDrumOpen(el,open){
- if(open){el.classList.add('open');el._openIdx=el._idx||0;el.scrollTop=(el._idx||0)*36;paintDrum(el)}
+ if(open){el.classList.add('open');el.scrollTop=(el._idx||0)*36;paintDrum(el)}
  else{el.classList.remove('open');el.scrollTop=0;el.querySelectorAll('button').forEach(b=>{b.style.transform='';b.style.opacity=''})}
 }
 function setDrum(el,idx){
@@ -434,20 +444,28 @@ function setDrum(el,idx){
  const f=el.dataset.f,ex=el.closest('[data-i]');if(!f||!ex)return;
  const it=data.items.find(x=>x.id===ex.dataset.i);if(!it)return;
  it[f]=btns[idx].dataset.v||'';persist('items',it,[f],300);
+ if(f==='sets'||f==='sets2'){const x=f==='sets2'?'2':'',box=ex.querySelector(`.setlog[data-x="${x}"]`);if(box)box.outerHTML=logHTML(it,x)}
 }
 function drumPick(el,btn){const btns=[...el.querySelectorAll('button')],idx=btns.indexOf(btn);if(idx<0)return;setDrum(el,idx);setDrumOpen(el,false)}
+function commitDrum(el){
+ if(!el.isConnected||!el.classList.contains('open'))return;
+ setDrum(el,Math.round(el.scrollTop/36));setDrumOpen(el,false);el._closedAt=Date.now();
+}
 document.addEventListener('scroll',e=>{
  const el=e.target;if(!el||!el.classList||!el.classList.contains('drum')||!el.classList.contains('open'))return;
  paintDrum(el);
- clearTimeout(el._tm);el._tm=setTimeout(()=>{if(!el.isConnected||!el.classList.contains('open'))return;
-  const idx=Math.round(el.scrollTop/36);setDrum(el,idx);if(idx!==el._openIdx)setDrumOpen(el,false);
- },140);
 },true);
-const fieldsHTML=(i,x)=>`<div class="fields dr">
+document.addEventListener('pointerleave',e=>{const el=e.target;if(el&&el.classList&&el.classList.contains('drum'))commitDrum(el)},true);
+document.addEventListener('touchend',e=>{const el=e.target&&e.target.closest?e.target.closest('.drum.open'):null;if(el&&Math.round(el.scrollTop/36)!==el._idx)commitDrum(el)},true);
+const isFreeW=n=>{const e=libOf(n);return e?exType(e)==='f':/штан|гантел/i.test(String(n))};
+const fieldsHTML=(i,x)=>{
+ const free=isFreeW(x==='2'?i.name2:i.name),ws=free?DRUM_FW:DRUM_W,as=free?DRUM_ADD_F:DRUM_ADD_M;
+ return `<div class="fields dr">
  <label>${t('sets')}${drumHTML('sets'+x,i['sets'+x],DRUM_SET,t('sets'))}</label>
  <label>${t('reps')}${drumHTML('reps'+x,i['reps'+x],DRUM_REP,t('reps'),repLbl)}</label>
- <label>${t('weight')}${drumHTML('weight'+x,i['weight'+x],DRUM_W,t('weight'),v=>DRUM_W.includes(v)?kgTxt(v+' кг'):v)}</label>
- <label>${t('addW')}${drumHTML('addw'+x,i['addw'+x],DRUM_ADD,t('addW'),kgTxt)}</label></div>`;
+ <label>${t('weight')}${drumHTML('weight'+x,i['weight'+x],ws,t('weight'),v=>ws.includes(v)?kgTxt(v+' кг'):v)}</label>
+ <label>${t('addW')}${drumHTML('addw'+x,i['addw'+x],as,t('addW'),kgTxt)}</label></div>`;
+};
 
 const libOf=name=>LIB.find(e=>e[1]===name||exName(e)===name);
 const libPos=e=>{const en=lang==='en'&&LIBEN[LIB.indexOf(e)];return en&&en[2]!=null?en[2]:e[5]};
@@ -462,9 +480,9 @@ function itemHTML(i,n){
  const acc=(name,val,field)=>`<label class="accl">${esc(t('accent'))}${accCtl(name,val,field)}</label>`;
  const body=i.ss
   ?`<div class="name"><span class="num">${n}</span><span class="badge">${t('superset')}</span></div>${meta}
-    <div class="part"><div class="pname"><b>A</b>${esc(i.name)}</div>${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${prevHint(i.name,i.id)}</div>
-    <div class="part"><div class="pname"><b>B</b>${esc(i.name2)}</div>${acc(i.name2,i.acc2,'acc2')}${fieldsHTML(i,'2')}${prevHint(i.name2,i.id)}</div>`
-  :`<div class="name"><span class="num">${n}</span>${esc(i.name)}</div>${meta}${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${prevHint(i.name,i.id)}`;
+    <div class="part"><div class="pname"><b>A</b>${esc(i.name)}</div>${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${logHTML(i,'')}${prevHint(i.name,i.id)}</div>
+    <div class="part"><div class="pname"><b>B</b>${esc(i.name2)}</div>${acc(i.name2,i.acc2,'acc2')}${fieldsHTML(i,'2')}${logHTML(i,'2')}${prevHint(i.name2,i.id)}</div>`
+  :`<div class="name"><span class="num">${n}</span>${esc(i.name)}</div>${meta}${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${logHTML(i,'')}${prevHint(i.name,i.id)}`;
  return `<div class="ex ${i.done?'done':''} ${i.ss?'super':''}" data-i="${esc(i.id)}">
   <input type="checkbox" data-f="done" ${i.done?'checked':''} aria-label="${esc(t('doneAria',i.ss?i.name+' + '+i.name2:i.name))}">
   <div>${body}<textarea data-f="note" placeholder="${esc(t('notePh'))}">${esc(i.note)}</textarea></div>
@@ -578,6 +596,7 @@ document.addEventListener('focusout',()=>{
  setTimeout(()=>{const a=document.activeElement;if(!(a&&$('#main').contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName))){dirty=false;render()}},0);
 });
 const numOf=s=>{const m=String(s??'').replace(',','.').match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):null};
+const noteW=note=>{const g=String(note||'').match(/\[[^\]]*\d[^\]]*\]/g);if(!g)return '';const n=g[g.length-1].match(/\d+(?:[.,]\d+)?/g);return n?n[n.length-1].replace(',','.'):''};
 const dmy=d=>String(d||'').split('-').reverse().join('.');
 function allProg(){
  const map=new Map();
@@ -586,8 +605,8 @@ function allProg(){
   const a=map.get(n)||[];a.push({date:w.date,acc:acc||'',sets:s||'',reps:r||'',weight:wt||'',done:!!it.done,created:it.created||0});map.set(n,a);
  };
  for(const it of data.items){const w=W(it.wid);if(!w||!inSub(w))continue;
-  add(it.name,it.acc,it.sets,it.reps,it.weight,it,w);
-  if(it.ss)add(it.name2,it.acc2,it.sets2,it.reps2,it.weight2,it,w);
+  add(it.name,it.acc,it.sets,it.reps,logW(it,'')||noteW(it.note)||it.weight,it,w);
+  if(it.ss)add(it.name2,it.acc2,it.sets2,it.reps2,logW(it,'2')||it.weight2,it,w);
  }
  map.forEach(a=>a.sort((x,y)=>String(x.date).localeCompare(String(y.date))||x.created-y.created));
  return map;
@@ -695,6 +714,7 @@ function addItem(w,name,name2,acc){const it=newItem(w.id,name,name2);it.acc=acc|
 function setRole(r){
  if(r===role||(r==='coach'&&!isTrainer))return;
  role=r;try{localStorage.setItem(LK+'.role',r)}catch(e){}
+ try{lang=localStorage.getItem(langKey())==='en'?'en':'uk'}catch(e){}
  for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
  unsubs.forEach(f=>f());unsubs=[];
  seeded=false;data={tabs:[],workouts:[],items:[],measures:[]};tab='legs';view='tabs';group='all';sub='all';query='';progEx='';
@@ -706,16 +726,16 @@ function setRole(r){
 document.addEventListener('click',e=>{
  if(e.target.id==='scrim'){setDrawer(false);return}
  if(e.target.id==='modal'||e.target.closest('[data-close]'))return close();
- document.querySelectorAll('#main .drum.open').forEach(el=>{if(!el.contains(e.target))setDrumOpen(el,false)});
+ document.querySelectorAll('#main .drum.open').forEach(el=>{if(!el.contains(e.target))commitDrum(el)});
  const card=e.target.closest('[data-w]');
  if(card&&card.classList.contains('canfold')&&!e.target.closest('button,input,textarea,select,label,form,.ex')){const id=card.dataset.w;if(folded.has(id))folded.delete(id);else folded.add(id);card.classList.toggle('fold');return}
  const b=e.target.closest('button');if(!b)return;
- const drum=b.closest('.drum');if(drum){if(!drum.classList.contains('open'))setDrumOpen(drum,true);else drumPick(drum,b);return}
+ const drum=b.closest('.drum');if(drum){if(drum._closedAt&&Date.now()-drum._closedAt<300)return;if(!drum.classList.contains('open'))setDrumOpen(drum,true);else drumPick(drum,b);return}
  if(b.id==='bMenu'){setDrawer(!drawerOpen);return}
  if(b.id==='bSet'){setOpen=!setOpen;return render()}
  if(b.id==='bUndo'){const fn=undoFn;hideToast();if(fn)fn();return}
  const d=b.dataset;
- if(d.lang){lang=d.lang;try{localStorage.setItem(LK,lang)}catch(x){}return render()}
+ if(d.lang){lang=d.lang;try{localStorage.setItem(langKey(),lang)}catch(x){}return render()}
  if(d.view){view=d.view;setDrawer(false);return render()}
  if(d.csub){csub=d.csub;try{localStorage.setItem(LK+'.csub',csub)}catch(x){}return render()}
  if(d.tab){tab=d.tab;return render()}
@@ -780,6 +800,11 @@ document.addEventListener('input',e=>{
  if(el.dataset.free!==undefined){posFree[el.dataset.free]=el.value;return}
  if(el.closest('.add')){if(el.name==='n1')syncAddAcc(el);return}
  const f=el.dataset.f;if(!f||f==='done')return;
+ if(f==='log'){
+  const lie=el.closest('[data-i]'),li=lie&&data.items.find(x=>x.id===lie.dataset.i);if(!li)return;
+  const lx=el.dataset.x||'',lk=logKey(lx);li[lk]=logOf(li,lx);const ls=li[lk][+el.dataset.n];if(!ls)return;
+  ls[el.dataset.k]=el.value;persist('items',li,[lk],500);return;
+ }
  const ex=el.closest('[data-i]'),w=W(el.closest('[data-w]').dataset.w);if(!w)return;
  if(f==='note'&&!ex){w.note=el.value;persist('workouts',w,['note'],500);return}
  const i=ex&&data.items.find(x=>x.id===ex.dataset.i);if(!i)return;
