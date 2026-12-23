@@ -431,7 +431,7 @@ function progress(list){
  <div class="txt"><b>${s.done}/${s.all}</b><small>${esc(t('lShort',s.left))}</small></div></div>`;
 }
 const DRUM_SET=['1','2','3','4','5','6','7','8','9','10'];
-const DRUM_REP=['1-4 super heavy','4-6 super heavy','6-8 heavy','8-10 heavy','8-12 middle','10-12 middle','12-15 pump','15+ super pump'];
+const DRUM_REP=['1-4 super heavy','4-6 super heavy','6-8 heavy','8-10 heavy','8-12 middle','10-12 middle','12-15 pump','15+ super pump','20','25','30','35','40','45','50'];
 const REP_UK={'1-4 super heavy':'1-4 дуже важко','4-6 super heavy':'4-6 дуже важко','6-8 heavy':'6-8 важко','8-10 heavy':'8-10 важко','8-12 middle':'8-12 середньо','10-12 middle':'10-12 середньо','12-15 pump':'12-15 памп','15+ super pump':'15+ супер памп'};
 const repLbl=v=>lang==='uk'?(REP_UK[v]||v):v;
 const DRUM_W=Array.from({length:21},(_,k)=>String((k+1)*5));
