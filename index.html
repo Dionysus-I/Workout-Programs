@@ -82,15 +82,15 @@ label input,label select{display:block;width:100%;margin-top:3px}
 .add .sstog{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:#c4b5ff;cursor:pointer}
 .add .sstog input{width:20px;height:20px;min-height:0;accent-color:var(--violet)}
 textarea{width:100%;margin-top:10px;resize:vertical;min-height:60px}
-.setlog{margin-top:10px;padding:6px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;background:#0a1126;font-variant-numeric:tabular-nums}
+.setlog{margin-top:10px;padding:4px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;background:#0a1126;font-variant-numeric:tabular-nums}
 .setlog .sl-title{font-size:12px;font-weight:600;color:var(--cyan);margin-bottom:6px}
 .setlog .sl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 6px;align-items:flex-end}
 .setlog .sl{display:flex;align-items:flex-end;gap:2px;white-space:nowrap;min-width:0}
 .setlog .sl>b{display:inline-flex;align-items:center;justify-content:center;min-width:8px;height:32px;color:var(--muted);font-size:12px;flex:0 0 auto}
-.setlog .slc{display:flex;flex-direction:column;margin:0;font-size:9px;line-height:1.1;color:var(--muted);flex:0 0 21px;min-width:0}
-.setlog .slc:last-child{flex:1 1 0}
+.setlog .slc{display:flex;flex-direction:column;margin:0;font-size:10px;line-height:1.1;color:var(--muted);flex:0.8 1 0;min-width:0}
+.setlog .slc:last-child{flex:1.4 1 0}
 .setlog .slc .sll{margin-bottom:2px;text-align:center}
-.setlog input{width:100%;min-height:32px;padding:4px 0;text-align:center;margin-top:0;font-size:12px}
+.setlog input{width:100%;min-height:32px;padding:4px 0;text-align:center;margin-top:0;font-size:11px}
 .prevhint{margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
 .grid .card{margin:0}
@@ -313,7 +313,7 @@ const LOG_N=10;
 const logKey=x=>x==='2'?'log2':'log';
 const logOf=(i,x)=>Array.from({length:Math.max(1,Math.min(LOG_N,parseInt(i['sets'+x],10)||4))},(_,n)=>{const a=i[logKey(x)];return (a&&a[n])||{r:'',w:''}});
 const logW=(i,x)=>{const a=logOf(i,x).map(s=>s.w).filter(w=>/\d/.test(w));return a.length?a[a.length-1].replace(',','.'):''};
-const logHTML=(i,x)=>`<div class="setlog" data-x="${x}"><div class="sl-title">${esc(t('logTitle'))}</div><div class="sl-list">${logOf(i,x).map((s,n)=>`<span class="sl"><b>${n+1}</b><label class="slc"><span class="sll">${esc(t('reps'))}</span><input data-f="log" data-x="${x}" data-n="${n}" data-k="r" inputmode="text" maxlength="3" value="${esc(s.r)}" aria-label="${esc(t('reps'))} ${n+1}"></label><label class="slc"><span class="sll">${esc(t('weight'))}</span><input data-f="log" data-x="${x}" data-n="${n}" data-k="w" inputmode="text" maxlength="12" value="${esc(s.w)}" aria-label="${esc(t('weight'))} ${n+1}"></label></span>`).join('')}</div></div>`;
+const logHTML=(i,x)=>`<div class="setlog" data-x="${x}"><div class="sl-title">${esc(t('logTitle'))}</div><div class="sl-list">${logOf(i,x).map((s,n)=>`<span class="sl"><b>${n+1}</b><label class="slc"><span class="sll">${esc(t('reps'))}</span><input data-f="log" data-x="${x}" data-n="${n}" data-k="r" inputmode="text" maxlength="3" value="${esc(s.r)}" aria-label="${esc(t('reps'))} ${n+1}"></label><label class="slc"><span class="sll">${esc(t('weight'))}</span><input data-f="log" data-x="${x}" data-n="${n}" data-k="w" inputmode="text" maxlength="9" value="${esc(s.w)}" aria-label="${esc(t('weight'))} ${n+1}"></label></span>`).join('')}</div></div>`;
 const newItem=(wid,name,name2)=>({id:uid(),wid,name,name2:name2||'',ss:!!name2,acc:'',acc2:'',sets:'',reps:'',weight:'',addw:'',sets2:'',reps2:'',weight2:'',addw2:'',note:'',done:false,created:Date.now(),doneAt:null});
 
 function fromAny(d){
