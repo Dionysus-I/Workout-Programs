@@ -84,13 +84,14 @@ label input,label select{display:block;width:100%;margin-top:3px}
 textarea{width:100%;margin-top:10px;resize:vertical;min-height:60px}
 .setlog{margin-top:10px;padding:4px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;background:#0a1126;font-variant-numeric:tabular-nums}
 .setlog .sl-title{font-size:12px;font-weight:600;color:var(--cyan);margin-bottom:6px}
-.setlog .sl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 6px;align-items:flex-end}
-.setlog .sl{display:flex;align-items:flex-end;gap:2px;white-space:nowrap;min-width:0}
+.setlog .sl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 4px;align-items:flex-end}
+.setlog .sl{display:flex;align-items:flex-end;gap:1px;white-space:nowrap;min-width:0}
 .setlog .sl>b{display:inline-flex;align-items:center;justify-content:center;min-width:8px;height:32px;color:var(--muted);font-size:12px;flex:0 0 auto}
-.setlog .slc{display:flex;flex-direction:column;margin:0;font-size:10px;line-height:1.1;color:var(--muted);flex:0.8 1 0;min-width:0}
-.setlog .slc:last-child{flex:1.4 1 0}
+.setlog .slc{display:flex;flex-direction:column;margin:0;font-size:10px;line-height:1.1;color:var(--muted);flex:1 1 0;min-width:0}
+.setlog .slc:last-child{flex:2 1 0}
 .setlog .slc .sll{margin-bottom:2px;text-align:center}
 .setlog input{width:100%;min-height:32px;padding:4px 0;text-align:center;margin-top:0;font-size:11px}
+.setlog input:focus-visible{outline-offset:-2px}
 .prevhint{margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
 .grid .card{margin:0}
