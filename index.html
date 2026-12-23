@@ -84,12 +84,12 @@ label input,label select{display:block;width:100%;margin-top:3px}
 textarea{width:100%;margin-top:10px;resize:vertical;min-height:60px}
 .setlog{margin-top:10px;padding:10px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;background:#0a1126;font-variant-numeric:tabular-nums}
 .setlog .sl-title{font-size:12px;font-weight:600;color:var(--cyan);margin-bottom:6px}
-.setlog .sl-list{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end}
-.setlog .sl{display:flex;align-items:flex-end;gap:6px;white-space:nowrap}
-.setlog .sl>b{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:32px;color:var(--muted);font-size:12px}
-.setlog .slc{display:flex;flex-direction:column;margin:0;font-size:10px;line-height:1.1;color:var(--muted)}
+.setlog .sl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 8px;align-items:flex-end;max-width:270px}
+.setlog .sl{display:flex;align-items:flex-end;gap:3px;white-space:nowrap;min-width:0}
+.setlog .sl>b{display:inline-flex;align-items:center;justify-content:center;min-width:11px;height:32px;color:var(--muted);font-size:12px;flex:0 0 auto}
+.setlog .slc{display:flex;flex-direction:column;margin:0;font-size:10px;line-height:1.1;color:var(--muted);flex:1 1 0;min-width:0}
 .setlog .slc .sll{margin-bottom:2px;text-align:center}
-.setlog input{width:3.4em;min-height:32px;padding:4px 6px;text-align:center;margin-top:0;font-size:15px}
+.setlog input{width:100%;min-height:32px;padding:4px 1px;text-align:center;margin-top:0;font-size:15px}
 .prevhint{margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
 .grid .card{margin:0}
@@ -870,13 +870,14 @@ function dragHold(e){
  if(noDrag(e.target)||document.querySelector('.drum.open'))return;
  const ex=e.target.closest('.ex'),card=ex&&ex.closest('[data-w]');
  if(!ex||!card||card.classList.contains('fold'))return;
- drag={ex,card,id:ex.dataset.i,pid:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,active:false,tm:0};
- ex.classList.add('hold');
+ drag={ex,card,id:ex.dataset.i,pid:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,active:false,tm:0,ht:0};
+ drag.ht=setTimeout(()=>{if(drag&&!drag.active)drag.ex.classList.add('hold')},220);
  drag.tm=setTimeout(dragGo,DRAG_MS);
 }
 function dragGo(){
  if(!drag||drag.active)return;
  const d=drag,ex=d.ex,r=ex.getBoundingClientRect(),par=ex.parentNode;
+ clearTimeout(d.ht);
  d.active=true;ex.classList.remove('hold');ex.classList.add('dragging');
  const pad=document.createElement('div');pad.className='dragpad';pad.style.height=r.height+'px';
  const sibs=[...par.children].filter(x=>x.classList.contains('ex')&&x!==ex);
@@ -940,7 +941,7 @@ function dragFinish(d){
 }
 function dragCancel(){
  if(!drag)return;
- clearTimeout(drag.tm);
+ clearTimeout(drag.tm);clearTimeout(drag.ht);
  drag.ex.classList.remove('hold','dragging');
  drag=null;
 }
