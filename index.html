@@ -50,6 +50,14 @@ button:hover{border-color:var(--cyan);box-shadow:0 0 7px #22e4ff44}
 .ex input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:var(--green);cursor:pointer;margin-top:2px}
 .ex.done .name,.ex.done .pname{text-decoration:line-through;color:var(--green)}
 .ex.super{border-left:3px solid var(--violet);background:linear-gradient(90deg,#8b6cff22,transparent 70%);padding-left:10px;margin-left:-13px;padding-right:0}
+.ex{transition:transform .18s ease}
+.ex.hold,.ex.dragging{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.ex.hold{background:linear-gradient(90deg,#22e4ff14,transparent 70%);border-radius:10px}
+.ex.dragging{position:fixed;left:0;top:0;z-index:30;border-radius:12px;background:var(--card);box-shadow:0 16px 36px #000c,0 0 20px #22e4ff44;outline:1px solid var(--cyan);pointer-events:none;transition:none;will-change:transform}
+.dragpad{position:relative;border:1px dashed #22e4ff66;border-radius:12px;background:#22e4ff0a;transition:transform .18s ease;pointer-events:none}
+.dragpad::after{content:'';position:absolute;inset:0;border-radius:12px;border:2px solid var(--cyan);animation:ring .6s ease-out forwards;pointer-events:none}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.05);opacity:0}}
+body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .name,.pname{font-weight:600;overflow-wrap:anywhere}
 .num{display:inline-block;min-width:24px;height:24px;line-height:22px;text-align:center;border:1px solid var(--cyan);border-radius:50%;color:var(--cyan);font-size:13px;margin-right:8px}
 .badge{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--violet);color:#c4b5ff;border-radius:6px;padding:1px 7px}
@@ -74,9 +82,15 @@ label input,label select{display:block;width:100%;margin-top:3px}
 .add .sstog{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:#c4b5ff;cursor:pointer}
 .add .sstog input{width:20px;height:20px;min-height:0;accent-color:var(--violet)}
 textarea{width:100%;margin-top:10px;resize:vertical;min-height:60px}
-.setlog{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;align-items:center;font-variant-numeric:tabular-nums}
-.setlog .sl{white-space:nowrap}
-.setlog input{width:3em;min-height:34px;padding:4px 6px;text-align:center}
+.setlog{margin-top:10px;padding:10px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;background:#0a1126;font-variant-numeric:tabular-nums}
+.setlog .sl-title{font-size:12px;font-weight:600;color:var(--cyan);margin-bottom:6px}
+.setlog .sl-list{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end}
+.setlog .sl{display:flex;align-items:flex-end;gap:6px;white-space:nowrap}
+.setlog .sl>b{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:32px;color:var(--muted);font-size:12px}
+.setlog .slc{display:flex;flex-direction:column;margin:0;font-size:10px;line-height:1.1;color:var(--muted)}
+.setlog .slc .sll{margin-bottom:2px;text-align:center}
+.setlog input{width:3.4em;min-height:32px;padding:4px 6px;text-align:center;margin-top:0;font-size:15px}
+.prevhint{margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
 .grid .card{margin:0}
 details summary{cursor:pointer;color:var(--cyan);padding:8px 0}
@@ -234,7 +248,7 @@ const I={
 uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navPlan:'📅 План на день',navTabs:'💪 Мої тренування',navProgress:'📈 Прогрес',navMeasure:'📏 Заміри',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Налаштування',toCoach:'🎽 Тренер',toClient:'👤 Клієнт',cGym:'🏋️ Тренування в залі',cHome:'🏠 Тренування на дому',subM:'Тренажери',subF:'Вільна вага',undo:'↩️ Скасувати',deleted:'Видалено',noProg:'Записів прогресу ще немає. Заповни підходи, повтори або вагу в тренуваннях.',records:'Записів',best:'Найкраща вага',newM:'+ Додати замір',noM:'Замірів ще немає.',delMQ:'Видалити цей замір?',mWeight:'Вага тіла, кг',mChest:'Груди, см',mWaist:'Талія, см',mHips:'Стегна, см',mArm:'Рука, см',
 today:'Сьогодні',tomorrow:'Завтра',date:'Дата',newW:'Нова картка тренувань',noPlan:'На цей день плану ще немає. Натисни «+ Нове тренування».',noInTab:'У цій вкладці ще немає тренувань.',noTabs:'Вкладок ще немає. Натисни «Нова вкладка».',
 ownTab:'Нова вкладка',renTab:'✏️ Перейменувати вкладку',delTab:'🗑️ Видалити вкладку',done:'✅ Зроблено',left:'⏳ Залишилось',lShort:'Ще {0}',written:'📝 Записано',repeat:'📋 Повторити',
-editT:'Змінити назву, дату, вкладку',repT:'Повторити на іншу дату',delT:'Видалити тренування',added:'додано',doneAt:'виконано',sets:'Підходи',reps:'Повтори',weight:'Вага',addW:'+Вага',
+editT:'Змінити назву, дату, вкладку',repT:'Повторити на іншу дату',delT:'Видалити тренування',added:'додано',doneAt:'виконано',sets:'Підходи',reps:'Повтори',weight:'Вага',addW:'+Вага',logTitle:'Запис підходів: повтори й вага',
 addPh:'Впиши вправу…',add:'+ Додати',superset:'Суперсет',secondPh:'Друга вправа…',notePh:'Нотатки: самопочуття, техніка, що змінити…',doneAria:'Виконано: {0}',delEx:'Видалити вправу',
 newWT:'Нове тренування',create:'Створити',editWT:'Редагувати тренування',repWT:'Повторити тренування',copyBtn:'Створити копію',copied:'Скопійовано без позначок виконання',delWQ:'Видалити «{0}»?',delBtn:'Видалити',delExQ:'Видалити вправу?',
 newTabT:'Нова вкладка',tabNameL:'Назва, напр. «Спина та груди»',renTabT:'Перейменувати вкладку',newName:'Нова назва',delTabQ:'Видалити вкладку «{0}» і тренування в ній ({1})?',save:'Зберегти',cancel:'Скасувати',fillAll:'Заповни всі поля',
@@ -247,7 +261,7 @@ warn:'⚠️ Браузер не дає зберігати дані. Відкр�
 en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navPlan:'📅 Daily plan',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',toCoach:'🎽 Trainer',toClient:'👤 Client',cGym:'🏋️ Gym workout',cHome:'🏠 Home workout',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',newM:'+ Add measurement',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight, kg',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mArm:'Arm, cm',
 today:'Today',tomorrow:'Tomorrow',date:'Date',newW:'New workout card',noPlan:'Nothing planned for this day yet. Tap “+ New workout”.',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “New tab”.',
 ownTab:'New tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',lShort:'{0} left',written:'📝 Created',repeat:'📋 Repeat',
-editT:'Change name, date, tab',repT:'Repeat on another date',delT:'Delete workout',added:'added',doneAt:'done',sets:'Sets',reps:'Reps',weight:'Weight',addW:'+Weight',
+editT:'Change name, date, tab',repT:'Repeat on another date',delT:'Delete workout',added:'added',doneAt:'done',sets:'Sets',reps:'Reps',weight:'Weight',addW:'+Weight',logTitle:'Set log: reps and weight',
 addPh:'Type an exercise…',add:'+ Add',superset:'Superset',secondPh:'Second exercise…',notePh:'Notes: how you felt, technique, what to change…',doneAria:'Done: {0}',delEx:'Delete exercise',
 newWT:'New workout',create:'Create',editWT:'Edit workout',repWT:'Repeat workout',copyBtn:'Create copy',copied:'Copied without completion marks',delWQ:'Delete “{0}”?',delBtn:'Delete',delExQ:'Delete exercise?',
 newTabT:'New tab',tabNameL:'Name, e.g. “Back and chest”',renTabT:'Rename tab',newName:'New name',delTabQ:'Delete tab “{0}” and its workouts ({1})?',save:'Save',cancel:'Cancel',fillAll:'Fill in all fields',
@@ -286,15 +300,19 @@ const grpName=g=>lang==='en'?GN[g]:g;
 let data={tabs:[],workouts:[],items:[],measures:[]},db=null,status='local',readOnly=false;
 let view='tabs',day=iso(),tab='legs',group='all',sub='all',query='',progEx='';
 const folded=new Set();
+const foldKey=()=>dkey()+'.fold';
+function loadFolded(){folded.clear();try{const a=JSON.parse(localStorage.getItem(foldKey())||'[]');if(Array.isArray(a))a.forEach(x=>folded.add(String(x)))}catch(e){}}
+function saveFolded(){try{localStorage.setItem(foldKey(),JSON.stringify([...folded]))}catch(e){}}
+loadFolded();
 const sortTabs=()=>data.tabs.sort((a,b)=>(a.order??0)-(b.order??0)||String(a.id).localeCompare(String(b.id)));
 const W=id=>data.workouts.find(w=>w.id===id);
 const T=id=>data.tabs.find(x=>x.id===id);
-const itemsOf=wid=>data.items.filter(i=>i.wid===wid).sort((a,b)=>(a.created||0)-(b.created||0)||String(a.id).localeCompare(String(b.id)));
+const itemsOf=wid=>data.items.filter(i=>i.wid===wid).sort((a,b)=>((a.ord??a.created)||0)-((b.ord??b.created)||0)||String(a.id).localeCompare(String(b.id)));
 const LOG_N=10;
 const logKey=x=>x==='2'?'log2':'log';
 const logOf=(i,x)=>Array.from({length:Math.max(1,Math.min(LOG_N,parseInt(i['sets'+x],10)||4))},(_,n)=>{const a=i[logKey(x)];return (a&&a[n])||{r:'',w:''}});
 const logW=(i,x)=>{const a=logOf(i,x).map(s=>s.w).filter(w=>/\d/.test(w));return a.length?a[a.length-1].replace(',','.'):''};
-const logHTML=(i,x)=>`<div class="setlog" data-x="${x}">${logOf(i,x).map((s,n)=>`<span class="sl"><b>${n+1}</b> <input data-f="log" data-x="${x}" data-n="${n}" data-k="r" inputmode="numeric" maxlength="3" value="${esc(s.r)}" aria-label="${esc(t('reps'))} ${n+1}"> <input data-f="log" data-x="${x}" data-n="${n}" data-k="w" inputmode="decimal" maxlength="6" value="${esc(s.w)}" aria-label="${esc(t('weight'))} ${n+1}"></span>`).join('')}</div>`;
+const logHTML=(i,x)=>`<div class="setlog" data-x="${x}"><div class="sl-title">${esc(t('logTitle'))}</div><div class="sl-list">${logOf(i,x).map((s,n)=>`<span class="sl"><b>${n+1}</b><label class="slc"><span class="sll">${esc(t('reps'))}</span><input data-f="log" data-x="${x}" data-n="${n}" data-k="r" inputmode="numeric" maxlength="3" value="${esc(s.r)}" aria-label="${esc(t('reps'))} ${n+1}"></label><label class="slc"><span class="sll">${esc(t('weight'))}</span><input data-f="log" data-x="${x}" data-n="${n}" data-k="w" inputmode="decimal" maxlength="6" value="${esc(s.w)}" aria-label="${esc(t('weight'))} ${n+1}"></label></span>`).join('')}</div></div>`;
 const newItem=(wid,name,name2)=>({id:uid(),wid,name,name2:name2||'',ss:!!name2,acc:'',acc2:'',sets:'',reps:'',weight:'',addw:'',sets2:'',reps2:'',weight2:'',addw2:'',note:'',done:false,created:Date.now(),doneAt:null});
 
 function fromAny(d){
@@ -416,8 +434,9 @@ const DRUM_SET=['1','2','3','4','5','6','7','8','9','10'];
 const DRUM_REP=['1-4 super heavy','4-6 super heavy','6-8 heavy','8-10 heavy','8-12 middle','10-12 middle','12-15 pump','15+ super pump'];
 const REP_UK={'1-4 super heavy':'1-4 дуже важко','4-6 super heavy':'4-6 дуже важко','6-8 heavy':'6-8 важко','8-10 heavy':'8-10 важко','8-12 middle':'8-12 середньо','10-12 middle':'10-12 середньо','12-15 pump':'12-15 памп','15+ super pump':'15+ супер памп'};
 const repLbl=v=>lang==='uk'?(REP_UK[v]||v):v;
-const DRUM_W=Array.from({length:20},(_,k)=>String((k+1)*5));
-const DRUM_FW=Array.from({length:35},(_,k)=>String(k<10?k+1:12+(k-10)*2));
+const DRUM_W=Array.from({length:21},(_,k)=>String((k+1)*5));
+const DRUM_DB=Array.from({length:35},(_,k)=>String(k<10?k+1:12+(k-10)*2));
+const DRUM_BAR=['1','1,5','2','2,5','5','10','15','20','25'];
 const DRUM_ADD_F=['+1кг','+1,5кг','+1/2кг','+2кг','+2/4кг','+2,5кг','+2,5/5кг','+5кг','+5/10кг','+10кг','+10/15кг','+15кг','+15/20кг','+20кг'];
 const DRUM_ADD_M=['+2кг','+2/5кг','+5кг','+5/10кг','+10кг','+10/15кг','+15кг','+15/20кг','+20кг','+20/25кг','+25кг','+25/30кг','+30кг','+30/35кг','+35кг','+35/40кг','+40кг','+40/45кг','+45кг','+45/50кг','+50кг'];
 const kgTxt=v=>lang==='en'?v.replace(/\s*кг/,' kg'):v;
@@ -455,11 +474,16 @@ document.addEventListener('scroll',e=>{
  const el=e.target;if(!el||!el.classList||!el.classList.contains('drum')||!el.classList.contains('open'))return;
  paintDrum(el);
 },true);
-document.addEventListener('pointerleave',e=>{const el=e.target;if(el&&el.classList&&el.classList.contains('drum'))commitDrum(el)},true);
-document.addEventListener('touchend',e=>{const el=e.target&&e.target.closest?e.target.closest('.drum.open'):null;if(el&&Math.round(el.scrollTop/36)!==el._idx)commitDrum(el)},true);
-const isFreeW=n=>{const e=libOf(n);return e?exType(e)==='f':/штан|гантел/i.test(String(n))};
+const weightKind=n=>{
+ const e=libOf(n),txt=[n,e?e[1]:'',e?e[2]:''].join(' ');
+ const db=/гантел|dumbbell/i.test(txt),bar=/штан|платформ|гак|сміт|barbell|smith|\bbar\b|leg press|bulgarian squat with bar/i.test(txt);
+ if(db&&!bar)return 'db';
+ if(bar)return 'bar';
+ if(db)return 'db';
+ return 'cable';
+};
 const fieldsHTML=(i,x)=>{
- const free=isFreeW(x==='2'?i.name2:i.name),ws=free?DRUM_FW:DRUM_W,as=free?DRUM_ADD_F:DRUM_ADD_M;
+ const kind=weightKind(x==='2'?i.name2:i.name),free=kind!=='cable',ws=kind==='db'?DRUM_DB:kind==='bar'?DRUM_BAR:DRUM_W,as=free?DRUM_ADD_F:DRUM_ADD_M;
  return `<div class="fields dr">
  <label>${t('sets')}${drumHTML('sets'+x,i['sets'+x],DRUM_SET,t('sets'))}</label>
  <label>${t('reps')}${drumHTML('reps'+x,i['reps'+x],DRUM_REP,t('reps'),repLbl)}</label>
@@ -492,7 +516,7 @@ function workoutHTML(w){
  const s=stats([w]),id=esc(w.id),its=itemsOf(w.id),fold=!!its.length&&((s.all&&!s.left)||its.length===1);
  return `<article class="card ${s.all&&!s.left?'complete':''}${fold?' canfold':''}${fold&&folded.has(w.id)?' fold':''}" data-w="${id}">
  <div class="head"><div><h2>${esc(wTitle(w))}</h2><p class="muted">📂 ${esc(tabName(T(w.tab)))} · 📅 ${nice(w.date)}<br>${t('written')}: ${stamp(w.created)}</p></div>
- <div class="row"><button data-a="edit" title="${esc(t('editT'))}">✏️</button><button data-a="copy" title="${esc(t('repT'))}">${t('repeat')}</button><button class="danger" data-a="delw" title="${esc(t('delT'))}">🗑️</button>${progress([w])}</div></div>
+ <div class="row">${isTrainer?`<button data-a="edit" title="${esc(t('editT'))}">✏️</button>`:''}<button data-a="copy" title="${esc(t('repT'))}">${t('repeat')}</button>${isTrainer?`<button class="danger" data-a="delw" title="${esc(t('delT'))}">🗑️</button>`:''}${progress([w])}</div></div>
  ${its.map((i,n)=>itemHTML(i,n+1)).join('')}
  <form class="add" data-form="item">
   <input type="text" id="n1-${id}" name="n1" list="names" placeholder="${esc(t('addPh'))}" maxlength="100" autocomplete="off">
@@ -650,7 +674,7 @@ function prevHint(name,id){
  }
  if(!b)return '';
  const sr=[b.s,b.r].filter(Boolean).join(' × '),parts=[sr,b.wt].filter(Boolean);
- return parts.length?`<p class="muted">${t('lastTime')}: ${esc(parts.join(' · '))}</p>`:'';
+ return parts.length?`<p class="muted prevhint">${t('lastTime')}: ${esc(parts.join(' · '))}</p>`:'';
 }
 function progressCard(name,list){
  const pts=[];list.forEach(r=>{const v=numOf(r.weight);if(v!==null)pts.push({v})});
@@ -717,7 +741,7 @@ function setRole(r){
  try{lang=localStorage.getItem(langKey())==='en'?'en':'uk'}catch(e){}
  for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
  unsubs.forEach(f=>f());unsubs=[];
- seeded=false;data={tabs:[],workouts:[],items:[],measures:[]};tab='legs';view='tabs';group='all';sub='all';query='';progEx='';
+ seeded=false;data={tabs:[],workouts:[],items:[],measures:[]};tab='legs';view='tabs';group='all';sub='all';query=''; progEx='';loadFolded();
  document.body.classList.toggle('coach',role==='coach');
  if(db)startCloud();else{loadLocal();render()}
 }
@@ -726,11 +750,10 @@ function setRole(r){
 document.addEventListener('click',e=>{
  if(e.target.id==='scrim'){setDrawer(false);return}
  if(e.target.id==='modal'||e.target.closest('[data-close]'))return close();
- document.querySelectorAll('#main .drum.open').forEach(el=>{if(!el.contains(e.target))commitDrum(el)});
  const card=e.target.closest('[data-w]');
- if(card&&card.classList.contains('canfold')&&!e.target.closest('button,input,textarea,select,label,form,.ex')){const id=card.dataset.w;if(folded.has(id))folded.delete(id);else folded.add(id);card.classList.toggle('fold');return}
+ if(card&&card.classList.contains('canfold')&&!e.target.closest('button,input,textarea,select,label,form,.ex')){const id=card.dataset.w;if(folded.has(id))folded.delete(id);else folded.add(id);card.classList.toggle('fold');saveFolded();return}
  const b=e.target.closest('button');if(!b)return;
- const drum=b.closest('.drum');if(drum){if(drum._closedAt&&Date.now()-drum._closedAt<300)return;if(!drum.classList.contains('open'))setDrumOpen(drum,true);else drumPick(drum,b);return}
+ const drum=b.closest('.drum');if(drum){if(drum._closedAt&&Date.now()-drum._closedAt<300)return;if(!drum.classList.contains('open')){document.querySelectorAll('#main .drum.open').forEach(o=>{if(o!==drum)commitDrum(o)});setDrumOpen(drum,true)}else drumPick(drum,b);return}
  if(b.id==='bMenu'){setDrawer(!drawerOpen);return}
  if(b.id==='bSet'){setOpen=!setOpen;return render()}
  if(b.id==='bUndo'){const fn=undoFn;hideToast();if(fn)fn();return}
@@ -746,11 +769,11 @@ document.addEventListener('click',e=>{
  switch(d.a){
   case 'new':{const tid=tab;if(!T(tid)){toast(t('noTabs'));break}
    modal(t('newWT'),workoutFields({tab:tid,date:iso()}),v=>createW(v),t('create'));break}
-  case 'edit':modal(t('editWT'),workoutFields(w),v=>{w.tab=v.tab;w.title=tabName(T(v.tab));w.date=v.date;day=w.date;tab=w.tab;persist('workouts',w,['title','tab','date'])});break;
+  case 'edit':if(!isTrainer)break;modal(t('editWT'),workoutFields(w),v=>{w.tab=v.tab;w.title=tabName(T(v.tab));w.date=v.date;day=w.date;tab=w.tab;persist('workouts',w,['title','tab','date'])});break;
   case 'copy':modal(t('repWT'),workoutFields({...w,date:iso(1)}),v=>{createW(v,itemsOf(w.id));toast(t('copied'))},t('copyBtn'));break;
   case 'prog':progEx=d.n;return render();
   case 'delm':{const id=b.closest('[data-m]').dataset.m,m=data.measures.find(x=>x.id===id);modal(t('delMQ'),[],()=>m&&deleteWithUndo([['measures',m]]),t('delBtn'));break}
-  case 'delw':modal(t('delWQ',wTitle(w)),[],()=>deleteWithUndo([['workouts',w],...itemsOf(w.id).map(i=>['items',i])]),t('delBtn'));break;
+  case 'delw':if(!isTrainer)break;modal(t('delWQ',wTitle(w)),[],()=>deleteWithUndo([['workouts',w],...itemsOf(w.id).map(i=>['items',i])]),t('delBtn'));break;
   case 'deli':{const id=b.closest('[data-i]').dataset.i,it=data.items.find(x=>x.id===id);modal(t('delExQ'),[],()=>it&&deleteWithUndo([['items',it]]),t('delBtn'));break}
   case 'newtab':modal(t('newTabT'),[{n:'name',l:t('tabNameL')}],v=>{const x={id:uid(),name:v.name.trim(),custom:true,order:Date.now()};data.tabs.push(x);sortTabs();persist('tabs',x);tab=x.id},t('create'));break;
   case 'rentab':{const x=T(tab);modal(t('renTabT'),[{n:'name',l:t('newName'),v:x.name}],v=>{x.name=v.name.trim();persist('tabs',x,['name'])});break}
@@ -837,6 +860,106 @@ async function restore(d){
   toast(t('restored'));
  }catch(e){writeFail(e)}
 }
+/* ---------- Перетягування вправ ---------- */
+const DRAG_MS=1000;
+let drag=null,dragRaf=0,lastDrop=0;
+const noDrag=t=>!!t.closest('input,textarea,select,button,label,a');
+const baseTop=el=>{const p=el.offsetParent;return el.offsetTop+(p?p.getBoundingClientRect().top:0)};
+function dragHold(e){
+ if(drag||e.isPrimary===false||(e.button!==undefined&&e.button!==0))return;
+ if(noDrag(e.target)||document.querySelector('.drum.open'))return;
+ const ex=e.target.closest('.ex'),card=ex&&ex.closest('[data-w]');
+ if(!ex||!card||card.classList.contains('fold'))return;
+ drag={ex,card,id:ex.dataset.i,pid:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,active:false,tm:0};
+ ex.classList.add('hold');
+ drag.tm=setTimeout(dragGo,DRAG_MS);
+}
+function dragGo(){
+ if(!drag||drag.active)return;
+ const d=drag,ex=d.ex,r=ex.getBoundingClientRect(),par=ex.parentNode;
+ d.active=true;ex.classList.remove('hold');ex.classList.add('dragging');
+ const pad=document.createElement('div');pad.className='dragpad';pad.style.height=r.height+'px';
+ const sibs=[...par.children].filter(x=>x.classList.contains('ex')&&x!==ex);
+ d.sibs=sibs;d.p=sibs.filter(s=>s.compareDocumentPosition(ex)&Node.DOCUMENT_POSITION_FOLLOWING).length;d.q=d.p;
+ par.insertBefore(pad,ex);
+ d.pad=pad;d.offX=d.x-r.left;d.offY=d.y-r.top;d.h=r.height;
+ ex.style.width=r.width+'px';ex.style.height=r.height+'px';
+ ex.style.transform=`translate(${r.left}px,${r.top}px) scale(1.015)`;
+ document.body.classList.add('dragging');
+ try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
+ dragRaf=requestAnimationFrame(dragLoop);
+}
+function dragFollow(){
+ const d=drag;if(!d||!d.active)return;
+ const top=d.y-d.offY,left=d.x-d.offX,cy=top+d.h/2;
+ d.ex.style.transform=`translate(${left}px,${top}px) scale(1.015)`;
+ let q=d.sibs.length;
+ for(let k=0;k<d.sibs.length;k++){const s=d.sibs[k];if(cy<baseTop(s)+s.offsetHeight/2){q=k;break}}
+ if(q!==d.q){d.q=q;dragLayout()}
+}
+function dragLayout(){
+ const d=drag,{sibs,p,q,pad,h}=d;
+ sibs.forEach((s,k)=>{
+  let dy=0;
+  if(q>p&&k>=p&&k<q)dy=-h;else if(q<p&&k>=q&&k<p)dy=h;
+  s.style.transform=dy?`translateY(${dy}px)`:'';
+ });
+ let top=pad.offsetTop;
+ if(q>p){const s=sibs[q-1];top=s.offsetTop+s.offsetHeight-h}
+ else if(q<p)top=sibs[q].offsetTop;
+ pad.style.transform=top!==pad.offsetTop?`translateY(${top-pad.offsetTop}px)`:'';
+}
+function dragLoop(){
+ const d=drag;if(!d||!d.active)return;
+ dragRaf=requestAnimationFrame(dragLoop);
+ const y=d.y,vh=window.innerHeight;let dy=0;
+ if(y<96)dy=-Math.min(16,(96-y)/3.5);
+ else if(y>vh-96)dy=Math.min(16,(y-(vh-96))/3.5);
+ if(dy){window.scrollBy(0,dy);dragFollow()}
+}
+function dragDrop(){
+ const d=drag;if(!d||!d.active)return;
+ drag=null;cancelAnimationFrame(dragRaf);lastDrop=Date.now();
+ const pr=d.pad.getBoundingClientRect();
+ d.ex.style.transition='transform .2s cubic-bezier(.2,.7,.3,1)';
+ d.ex.style.transform=`translate(${pr.left}px,${pr.top}px)`;
+ setTimeout(()=>dragFinish(d),210);
+}
+function dragFinish(d){
+ document.body.classList.remove('dragging');
+ d.ex.classList.remove('dragging','hold');
+ d.ex.style.cssText='';
+ d.sibs.forEach(s=>{s.style.transform=''});
+ d.pad.remove();
+ lastDrop=Date.now();
+ if(d.q===d.p)return;
+ const ids=d.sibs.map(s=>s.dataset.i);ids.splice(d.q,0,d.id);
+ const wid=d.card.dataset.w;
+ ids.forEach((id,n)=>{const it=data.items.find(x=>x.id===id&&x.wid===wid);if(it&&it.ord!==n){it.ord=n;persist('items',it,['ord'])}});
+ render();
+}
+function dragCancel(){
+ if(!drag)return;
+ clearTimeout(drag.tm);
+ drag.ex.classList.remove('hold','dragging');
+ drag=null;
+}
+if(window.PointerEvent){
+ document.addEventListener('pointerdown',dragHold);
+ document.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.pid)return;
+  drag.x=e.clientX;drag.y=e.clientY;
+  if(!drag.active){if(Math.hypot(drag.x-drag.sx,drag.y-drag.sy)>10)dragCancel();return}
+  if(e.pointerType==='mouse'&&!e.buttons){dragDrop();return}
+  if(e.cancelable)e.preventDefault();
+  dragFollow();
+ });
+ document.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.pid)return;if(drag.active)dragDrop();else dragCancel()});
+ document.addEventListener('pointercancel',e=>{if(!drag||e.pointerId!==drag.pid)return;if(drag.active)dragDrop();else dragCancel()});
+ document.addEventListener('touchmove',e=>{if(drag&&drag.active)e.preventDefault()},{passive:false});
+ document.addEventListener('contextmenu',e=>{if(drag)e.preventDefault()});
+ document.addEventListener('click',e=>{if(Date.now()-lastDrop<350){e.stopPropagation();e.preventDefault()}},true);
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();setDrawer(false)}});
 window.addEventListener('storage',e=>{if(!db&&e.key===dkey()&&e.newValue){const d=fromAny(JSON.parse(e.newValue));if(d){data=d;sortTabs();softRender()}}});
 
@@ -899,7 +1022,11 @@ document.addEventListener('click',e=>{
   }else{isTrainer=false;needLogin=true;render()}
  });
 })();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{
+ const had=!!navigator.serviceWorker.controller;let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;reloaded=true;location.reload()});
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update().catch(()=>{})).catch(()=>{});
+});
 
 </script>
 
