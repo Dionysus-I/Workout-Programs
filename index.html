@@ -151,8 +151,9 @@ body.lock{overflow:hidden}
 #drawer .pill{font-size:13px;align-self:flex-start}
 @media (max-width:640px){
  .top{position:sticky;top:0;z-index:4;background:transparent;padding:8px 0;margin:-8px 0 6px}
- .top.sc{background:var(--bg)}
- body.coach .top.sc{background:#0c0903}
+ .top::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(0px - max(16px,env(safe-area-inset-left,0px)));right:calc(0px - max(16px,env(safe-area-inset-right,0px)));background:transparent;pointer-events:none}
+ .top.sc::before{background:var(--bg)}
+ body.coach .top.sc::before{background:#0c0903}
  .top .muted{display:none}
  .top h1{font-size:18px}
  input,select,textarea{font-size:16px}
@@ -435,7 +436,25 @@ let unsubs=[];
 function startCloud(){
  status='connecting';renderStatus();
  const got={};
- const timer=setTimeout(()=>{if(status==='connecting'){status='slow';renderStatus()}},10000);
+ let timer;
+ const wait=()=>{
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+   if(status!=='connecting')return;
+   if(navigator.onLine===false){status='slow';renderStatus();return}
+   try{db.enableNetwork()}catch(e){}
+   timer=setTimeout(()=>{if(status==='connecting'){status='slow';renderStatus()}},10000);
+  },10000);
+ };
+ wait();
+ const wake=()=>{
+  if(status==='live'||status==='ro'||status==='error')return;
+  try{db.enableNetwork()}catch(e){}
+  if(status==='slow'){status='connecting';renderStatus()}
+  wait();
+ };
+ window.addEventListener('online',wake);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
  COLS.forEach(col=>{
   unsubs.push(db.collection(colName(col)).onSnapshot(snap=>{
    const pm=new Map(data[col].map(x=>[x.id,x]));
