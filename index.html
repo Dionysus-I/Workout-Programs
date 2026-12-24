@@ -432,29 +432,41 @@ function deleteWithUndo(list){
  });
 }
 
-let unsubs=[];
-function startCloud(){
- status='connecting';renderStatus();
- const got={};
- let timer;
- const wait=()=>{
-  clearTimeout(timer);
-  timer=setTimeout(()=>{
-   if(status!=='connecting')return;
-   if(navigator.onLine===false){status='slow';renderStatus();return}
-   try{db.enableNetwork()}catch(e){}
-   timer=setTimeout(()=>{if(status==='connecting'){status='slow';renderStatus()}},10000);
-  },10000);
- };
- wait();
- const wake=()=>{
-  if(status==='live'||status==='ro'||status==='error')return;
+let unsubs=[],cloudTimer=null,retryTimer=null,retryStep=0,cloudHooks=false;
+function cloudStop(){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
+function cloudWait(){
+ clearTimeout(cloudTimer);
+ cloudTimer=setTimeout(()=>{
+  if(status!=='connecting')return;
+  if(navigator.onLine===false){status='slow';renderStatus();return}
   try{db.enableNetwork()}catch(e){}
-  if(status==='slow'){status='connecting';renderStatus()}
-  wait();
- };
- window.addEventListener('online',wake);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+  cloudWait();
+ },10000);
+}
+function cloudWake(){
+ if(!db||status==='live'||status==='ro'||status==='error')return;
+ try{db.enableNetwork()}catch(e){}
+ if(status==='slow'){status='connecting';renderStatus()}
+ cloudWait();
+}
+function cloudRetry(){
+ cloudStop();clearTimeout(retryTimer);
+ const d=Math.min(15000*Math.pow(2,retryStep),180000);retryStep++;
+ retryTimer=setTimeout(cloudReconnect,d);
+}
+function cloudReconnect(){
+ if(!db)return;
+ cloudStop();
+ const u=firebase.auth().currentUser;
+ Promise.resolve(u?u.getIdToken(true):null).catch(()=>{}).then(()=>startCloud());
+}
+function startCloud(){
+ clearTimeout(retryTimer);
+ status='connecting';renderStatus();
+ cloudStop();
+ cloudWait();
+ if(!cloudHooks){cloudHooks=true;window.addEventListener('online',cloudWake);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloudWake()})}
+ const got={};
  COLS.forEach(col=>{
   unsubs.push(db.collection(colName(col)).onSnapshot(snap=>{
    const pm=new Map(data[col].map(x=>[x.id,x]));
@@ -467,9 +479,9 @@ function startCloud(){
    Object.keys(pend).forEach(k=>{const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);if(c===colName(col)&&pend[k].full&&!have.has(id)&&pm.has(id))next.push(pm.get(id))});
    data[col]=next;
    if(col==='tabs')sortTabs();
-   if(!snap.metadata.fromCache){got[col]=true;if(got.tabs&&got.workouts&&got.items){clearTimeout(timer);if(status==='connecting'||status==='slow')status=readOnly?'ro':'live';seedTabs()}}
+   if(!snap.metadata.fromCache){got[col]=true;if(got.tabs&&got.workouts&&got.items){clearTimeout(cloudTimer);retryStep=0;if(status==='connecting'||status==='slow')status=readOnly?'ro':'live';seedTabs()}}
    softRender();
-  },()=>{if(col==='measures')return;status='error';renderStatus()}));
+  },e=>{if(col==='measures')return;console.warn('firestore listener failed',colName(col),e&&e.code);status='error';renderStatus();cloudRetry()}));
  });
 }
 
