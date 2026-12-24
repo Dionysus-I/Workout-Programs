@@ -59,8 +59,7 @@ button:hover{border-color:var(--cyan)}
 .exr{display:flex;flex-direction:column;gap:6px;align-items:center}
 .grip{min-height:32px;height:32px;width:32px;padding:0;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;color:var(--muted);background:transparent;border-color:transparent;cursor:grab;touch-action:none}
 .grip:hover{border-color:var(--cyan);color:var(--cyan)}
-.ex.hold,.ex.dragging{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.ex.hold{background:linear-gradient(90deg,#22e4ff14,transparent 70%);border-radius:10px}
+.ex.dragging{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .ex.dragging{position:fixed;left:0;top:0;z-index:30;border-radius:12px;background:var(--card);box-shadow:0 16px 36px #000c,0 0 20px #22e4ff44;outline:1px solid var(--cyan);pointer-events:none;transition:none;will-change:transform}
 .dragpad{position:relative;border:1px dashed #22e4ff66;border-radius:12px;background:#22e4ff0a;transition:transform .18s ease;pointer-events:none}
 .dragpad::after{content:'';position:absolute;inset:0;border-radius:12px;border:2px solid var(--cyan);animation:ring .6s ease-out forwards;pointer-events:none}
@@ -83,7 +82,7 @@ body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .drum button.on{color:var(--cyan);font-weight:700}
 .card.fold .ex,.card.fold .add{display:none}
 label{font-size:12px;color:var(--muted);display:block}
-label input,label select{display:block;width:100%;margin-top:3px}
+label input,label select{display:block;width:100%;margin-top:3px;min-width:0}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
 .add input[type=text]{width:100%;min-width:0}
 .add .second{grid-column:1/-1}
@@ -143,10 +142,11 @@ body.lock{overflow:hidden}
 .dsub{padding-left:10px;margin-left:4px;border-left:2px solid var(--line)}
 .ditem{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;min-height:48px;font-size:16px;padding:10px 14px;background:var(--card2)}
 .dsep{border-top:1px solid var(--line);margin:2px 0}
+.dout{margin-top:auto}
 #drawer .pill{font-size:13px;align-self:flex-start}
 @media (max-width:640px){
- .top{position:sticky;top:0;z-index:4;background:#070b1acc;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:8px 0;margin:-8px 0 6px}
- body.coach .top{background:#0c0903cc}
+ .top{position:sticky;top:0;z-index:4;background:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent),var(--bg);background-attachment:fixed;padding:8px 0;margin:-8px 0 6px}
+ body.coach .top{background:radial-gradient(900px 500px at 10% -10%,#7a4b1666,transparent),radial-gradient(700px 500px at 100% 0,#6e2f1d55,transparent),#0c0903;background-attachment:fixed}
  .top .muted{display:none}
  .top h1{font-size:18px}
  input,select,textarea{font-size:16px}
@@ -157,7 +157,8 @@ body.lock{overflow:hidden}
  .head .row{width:100%;justify-content:flex-end}
 }
 @media (max-width:480px){
- .fields.dr{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%}
+ .fields.dr,form[data-form="measure"] .fields{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%}
+ form[data-form="measure"] .fields label:first-child{grid-column:1/-1}
 }
 @media (max-width:400px){
  .head .row{gap:8px}
@@ -318,7 +319,7 @@ const grpName=g=>lang==='en'?GN[g]:g;
 
 /* ---------- Дані ---------- */
 let data={tabs:[],workouts:[],items:[],measures:[]},db=null,status='local',readOnly=false;
-let view='tabs',day=iso(),tab='legs',group='all',sub='all',query='',progEx='';
+let view='tabs',day=iso(),tab='legs',group='all',sub='all',query='',progEx='',progSel={};
 const folded=new Set();
 const foldKey=()=>dkey()+'.fold';
 function loadFolded(){folded.clear();try{const a=JSON.parse(localStorage.getItem(foldKey())||'[]');if(Array.isArray(a))a.forEach(x=>folded.add(String(x)))}catch(e){}}
@@ -524,13 +525,13 @@ function itemHTML(i,n){
  const acc=(name,val,field)=>`<label class="accl">${esc(t('accent'))}${accCtl(name,val,field)}</label>`;
  const body=i.ss
   ?`<div class="name"><span class="num">${n}</span><span class="badge">${t('superset')}</span></div>${meta}
-    <div class="part"><div class="pname"><b>A</b>${esc(i.name)}</div>${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${logHTML(i,'')}${prevHint(i.name,i.id)}</div>
-    <div class="part"><div class="pname"><b>B</b>${esc(i.name2)}</div>${acc(i.name2,i.acc2,'acc2')}${fieldsHTML(i,'2')}${logHTML(i,'2')}${prevHint(i.name2,i.id)}</div>`
+    <div class="part"><div class="pname"><b>A</b>${esc(i.name)}</div>${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${logHTML(i,'')} ${prevHint(i.name,i.id,i.wid)}</div>
+    <div class="part"><div class="pname"><b>B</b>${esc(i.name2)}</div>${acc(i.name2,i.acc2,'acc2')}${fieldsHTML(i,'2')}${logHTML(i,'2')}${prevHint(i.name2,i.id,i.wid)}</div>`
   :`<div class="name"><span class="num">${n}</span>${esc(i.name)}</div>${meta}${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${logHTML(i,'')}${prevHint(i.name,i.id)}`;
  return `<div class="ex ${i.done?'done':''} ${i.ss?'super':''}" data-i="${esc(i.id)}">
   <input type="checkbox" data-f="done" ${i.done?'checked':''} aria-label="${esc(t('doneAria',i.ss?i.name+' + '+i.name2:i.name))}">
   <div>${body}<textarea data-f="note" placeholder="${esc(t('notePh'))}">${esc(i.note)}</textarea></div>
-  <div class="exr">${isTrainer?`<button class="grip" data-a="grip" aria-label="${esc(t('gripA'))}" title="${esc(t('gripA'))}">⠿</button>`:''}<button class="danger" data-a="deli" aria-label="${esc(t('delEx'))}">✕</button></div></div>`;
+  <div class="exr"><button class="danger" data-a="deli" aria-label="${esc(t('delEx'))}">✕</button>${isTrainer?`<button class="grip" data-a="grip" aria-label="${esc(t('gripA'))}" title="${esc(t('gripA'))}">⠿</button>`:''}</div></div>`;
 }
 function workoutHTML(w){
  const s=stats([w]),id=esc(w.id),its=itemsOf(w.id),fold=!!its.length&&((s.all&&!s.left)||its.length===1);
@@ -557,8 +558,9 @@ const drawerHTML=()=>`
  <div class="dsep"></div>
  ${isTrainer?`<button class="ditem" data-role="${role==='coach'?'client':'coach'}">${t(role==='coach'?'toClient':'toCoach')}</button><div class="dsep"></div>`:''}
  <button class="ditem" id="bSet" aria-expanded="${setOpen}">${t('navMenu')}<span>${setOpen?'▾':'▸'}</span></button>
- ${setOpen?`<div class="dsub"><button class="ditem" data-a="export">${t('exp')}</button><button class="ditem" data-a="import">${t('imp')}</button>${db?`<button class="ditem danger" id="bOut">${t('signOut')}</button>`:''}</div>`:''}
- <input type="file" id="file" accept=".json" hidden>`;
+ ${setOpen?`<div class="dsub"><button class="ditem" data-a="export">${t('exp')}</button><button class="ditem" data-a="import">${t('imp')}</button></div>`:''}
+ <input type="file" id="file" accept=".json" hidden>
+ ${db?`<button class="ditem danger dout" id="bOut">${t('signOut')}</button>`:''}`;
 let drawerOpen=false,setOpen=false;
 function setDrawer(open){
  drawerOpen=open;
@@ -602,24 +604,29 @@ function render(){
    h+=list.map(workoutHTML).join('')||empty(t('noInTab'));
   }else h+=empty(t('noTabs'));
  }else if(view==='progress'){
-  const map=allProg();
   h+=weekCard();
-  if(!map.size)h+=empty(t('noProg'));
-  else{
+  const groups=role==='coach'?[['gym',allProg('gym')],['home',allProg('home')]]:[['',allProg()]];
+  let shown=false;
+  for(const [sb,map] of groups){
+   if(role==='coach')h+=`<h2 style="margin:14px 0 8px">${t(sb==='gym'?'cGym':'cHome')}</h2>`;
+   if(!map.size){if(role==='coach')h+=empty(t('noProg'));continue}
+   shown=true;
    const names=[...map.entries()].sort((a,b)=>String(b[1][b[1].length-1].date).localeCompare(String(a[1][a[1].length-1].date)));
-   if(!progEx||!map.has(progEx))progEx=names[0][0];
-   h=`<div class="card"><div class="row">${names.map(([n,a])=>`<button data-a="prog" data-n="${esc(n)}" class="${n===progEx?'on':''}">${esc(n)} <span class="muted">${a.length}</span></button>`).join('')}</div></div>`;
-   h+=progressCard(progEx,map.get(progEx));
+   const pick=progSel[sb]&&map.has(progSel[sb])?progSel[sb]:names[0][0];
+   progSel[sb]=pick;
+   h+=`<div class="card"><div class="row">${names.map(([n,a])=>`<button data-a="prog" data-n="${esc(n)}" data-sb="${sb}" class="${n===pick?'on':''}">${esc(n)} <span class="muted">${a.length}</span></button>`).join('')}</div></div>`;
+   h+=progressCard(pick,map.get(pick));
   }
+  if(!shown&&role!=='coach')h+=empty(t('noProg'));
  }else if(view==='measure'){
   const list=[...data.measures].sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
   h=`<form class="card" data-form="measure"><h2>${t('navMeasure')}</h2><div class="fields" style="max-width:100%">
    <label>${t('date')}<input name="date" type="date" value="${iso()}" required></label>
-   <label>${t('mWeight')}<input name="weight" inputmode="decimal"></label>
-   <label>${t('mChest')}<input name="chest" inputmode="decimal"></label>
-   <label>${t('mWaist')}<input name="waist" inputmode="decimal"></label>
-   <label>${t('mHips')}<input name="hips" inputmode="decimal"></label>
-   <label>${t('mArm')}<input name="arm" inputmode="decimal"></label></div>
+   <label>${t('mWeight')}<input name="weight" inputmode="text"></label>
+   <label>${t('mChest')}<input name="chest" inputmode="text"></label>
+   <label>${t('mWaist')}<input name="waist" inputmode="text"></label>
+   <label>${t('mHips')}<input name="hips" inputmode="text"></label>
+   <label>${t('mArm')}<input name="arm" inputmode="text"></label></div>
    <div class="row" style="margin-top:10px"><button class="primary">${t('add')}</button></div></form>`;
   const ms=[...data.measures].filter(m=>m&&m.date).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.created||0)-(b.created||0));
   const mCh=measureChart(ms);
@@ -644,13 +651,14 @@ document.addEventListener('focusout',()=>{
 const numOf=s=>{const m=String(s??'').replace(',','.').match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):null};
 const noteW=note=>{const g=String(note||'').match(/\[[^\]]*\d[^\]]*\]/g);if(!g)return '';const n=g[g.length-1].match(/\d+(?:[.,]\d+)?/g);return n?n[n.length-1].replace(',','.'):''};
 const dmy=d=>String(d||'').split('-').reverse().join('.');
-function allProg(){
+function allProg(sb){
  const map=new Map();
  const add=(n,acc,s,r,wt,it,w)=>{
   if(!n||!(it.done||String(s||'').trim()||String(r||'').trim()||String(wt||'').trim()))return;
   const a=map.get(n)||[];a.push({date:w.date,acc:acc||'',sets:s||'',reps:r||'',weight:wt||'',done:!!it.done,created:it.created||0});map.set(n,a);
  };
- for(const it of data.items){const w=W(it.wid);if(!w||!inSub(w))continue;
+ for(const it of data.items){const w=W(it.wid);if(!w)continue;
+  if(sb){if((w.sub||'gym')!==sb)continue}else if(!inSub(w))continue;
   add(it.name,it.acc,it.sets,it.reps,logW(it,'')||noteW(it.note)||it.weight,it,w);
   if(it.ss)add(it.name2,it.acc2,it.sets2,it.reps2,logW(it,'2')||it.weight2,it,w);
  }
@@ -690,16 +698,19 @@ function weekCard(){
   <div><span class="muted">${t('wkE')}</span><br>${done}</div>
   <div><span class="muted">${t('wkM')}</span><br>${days.length-active}</div></div></div>`;
 }
-function prevHint(name,id){
+function prevHint(name,id,wid){
+ const cur=W(wid),cd=String(cur?cur.date:'');
  let b=null;
  for(const it of data.items){
-  if(it.id===id)continue;
+  if(it.id===id||it.wid===wid)continue;
   const w=W(it.wid);if(!w||!inSub(w))continue;
+  const wd=String(w.date);
+  if(cd&&wd>=cd)continue;
   const chk=(n,s,r,wt)=>{
    if(n!==name)return;
    if(!(String(s||'').trim()||String(r||'').trim()||String(wt||'').trim()))return;
-   const d=String(w.date),c=it.created||0;
-   if(!b||d>b.d||(d===b.d&&c>=b.c))b={d,c,s:String(s||'').trim(),r:String(r||'').trim(),wt:String(wt||'').trim()};
+   const c=it.created||0;
+   if(!b||wd>b.d||(wd===b.d&&c>=b.c))b={d:wd,c,s:String(s||'').trim(),r:String(r||'').trim(),wt:String(wt||'').trim()};
   };
   chk(it.name,it.sets,it.reps,it.weight);
   if(it.ss)chk(it.name2,it.sets2,it.reps2,it.weight2);
@@ -775,7 +786,7 @@ function setRole(r){
  try{lang=localStorage.getItem(langKey())==='en'?'en':'uk'}catch(e){}
  for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
  unsubs.forEach(f=>f());unsubs=[];
- seeded=false;data={tabs:[],workouts:[],items:[],measures:[]};tab='legs';view='tabs';group='all';sub='all';query=''; progEx='';loadFolded();
+   seeded=false;data={tabs:[],workouts:[],items:[],measures:[]};tab='legs';view='tabs';group='all';sub='all';query=''; progEx='';progSel={};loadFolded();
  document.body.classList.toggle('coach',role==='coach');
  if(db)startCloud();else{loadLocal();render()}
 }
@@ -805,7 +816,7 @@ document.addEventListener('click',e=>{
    modal(t('newWT'),workoutFields({tab:tid,date:iso()}),v=>createW(v),t('create'));break}
   case 'edit':if(!isTrainer)break;modal(t('editWT'),workoutFields(w),v=>{w.tab=v.tab;w.title=tabName(T(v.tab));w.date=v.date;day=w.date;tab=w.tab;persist('workouts',w,['title','tab','date'])});break;
   case 'copy':modal(t('repWT'),workoutFields({...w,date:iso(1)}),v=>{createW(v,itemsOf(w.id));toast(t('copied'))},t('copyBtn'));break;
-  case 'prog':progEx=d.n;return render();
+  case 'prog':if(d.sb)progSel[d.sb]=d.n;else progEx=d.n;return render();
   case 'delm':{const id=b.closest('[data-m]').dataset.m,m=data.measures.find(x=>x.id===id);modal(t('delMQ'),[],()=>m&&deleteWithUndo([['measures',m]]),t('delBtn'));break}
   case 'delw':if(!isTrainer)break;modal(t('delWQ',wTitle(w)),[],()=>deleteWithUndo([['workouts',w],...itemsOf(w.id).map(i=>['items',i])]),t('delBtn'));break;
   case 'deli':{const id=b.closest('[data-i]').dataset.i,it=data.items.find(x=>x.id===id);modal(t('delExQ'),[],()=>it&&deleteWithUndo([['items',it]]),t('delBtn'));break}
@@ -895,26 +906,22 @@ async function restore(d){
  }catch(e){writeFail(e)}
 }
 /* ---------- Перетягування вправ ---------- */
-const DRAG_MS=1000;
 let drag=null,dragRaf=0,lastDrop=0;
-const noDrag=t=>!!t.closest('input,textarea,select,button,label,a');
 const baseTop=el=>{const p=el.offsetParent;return el.offsetTop+(p?p.getBoundingClientRect().top:0)};
 function dragHold(e){
  if(drag||e.isPrimary===false||(e.button!==undefined&&e.button!==0))return;
  const grip=e.target.closest('.grip');
- if((!grip&&noDrag(e.target))||document.querySelector('.drum.open'))return;
+ if(!grip||document.querySelector('.drum.open'))return;
  const ex=e.target.closest('.ex'),card=ex&&ex.closest('[data-w]');
  if(!ex||!card||card.classList.contains('fold'))return;
- drag={ex,card,id:ex.dataset.i,pid:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,active:false,tm:0,ht:0};
- if(grip){if(e.cancelable)e.preventDefault();dragGo();return}
- drag.ht=setTimeout(()=>{if(drag&&!drag.active)drag.ex.classList.add('hold')},220);
- drag.tm=setTimeout(dragGo,DRAG_MS);
+ drag={ex,card,id:ex.dataset.i,pid:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,active:false};
+ if(e.cancelable)e.preventDefault();
+ dragGo();
 }
 function dragGo(){
  if(!drag||drag.active)return;
  const d=drag,ex=d.ex,r=ex.getBoundingClientRect(),par=ex.parentNode;
- clearTimeout(d.ht);
- d.active=true;ex.classList.remove('hold');ex.classList.add('dragging');
+ d.active=true;ex.classList.add('dragging');
  const pad=document.createElement('div');pad.className='dragpad';pad.style.height=r.height+'px';
  const sibs=[...par.children].filter(x=>x.classList.contains('ex')&&x!==ex);
  d.sibs=sibs;d.p=sibs.filter(s=>s.compareDocumentPosition(ex)&Node.DOCUMENT_POSITION_FOLLOWING).length;d.q=d.p;
@@ -964,7 +971,7 @@ function dragDrop(){
 }
 function dragFinish(d){
  document.body.classList.remove('dragging');
- d.ex.classList.remove('dragging','hold');
+ d.ex.classList.remove('dragging');
  d.ex.style.cssText='';
  d.sibs.forEach(s=>{s.style.transform=''});
  d.pad.remove();
@@ -977,8 +984,7 @@ function dragFinish(d){
 }
 function dragCancel(){
  if(!drag)return;
- clearTimeout(drag.tm);clearTimeout(drag.ht);
- drag.ex.classList.remove('hold','dragging');
+ drag.ex.classList.remove('dragging');
  drag=null;
 }
 if(window.PointerEvent){
