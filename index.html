@@ -450,11 +450,14 @@ function cloudWake(){
  cloudWait();
 }
 function cloudRetry(){
- cloudStop();clearTimeout(retryTimer);
+ if(retryTimer)return;
+ cloudStop();
+ if(retryStep>=3){firebase.auth().signOut().catch(()=>{}).then(()=>location.reload());return}
  const d=Math.min(15000*Math.pow(2,retryStep),180000);retryStep++;
  retryTimer=setTimeout(cloudReconnect,d);
 }
 function cloudReconnect(){
+ retryTimer=null;
  if(!db)return;
  cloudStop();
  const u=firebase.auth().currentUser;
