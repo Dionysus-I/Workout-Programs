@@ -35,6 +35,7 @@ button:hover{border-color:var(--cyan)}
 .pill.bad{border-color:var(--red);color:var(--red)}
 .on{border-color:var(--cyan);box-shadow:0 0 6px #22e4ff55;color:var(--cyan)}
 .card{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card),#0a0f1e);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card[data-w]{scroll-margin-top:110px}
 .card::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));pointer-events:none}
 .card.complete{border-color:var(--green)}
 .card.complete::before{background:var(--green)}
@@ -94,9 +95,11 @@ textarea{width:100%;margin-top:10px;resize:vertical;min-height:60px}
 .setlog .sl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 4px;align-items:flex-end}
 .setlog .sl{display:flex;align-items:flex-end;gap:1px;white-space:nowrap;min-width:0}
 .setlog .sl>b{display:inline-flex;align-items:center;justify-content:center;min-width:8px;height:32px;color:var(--muted);font-size:12px;flex:0 0 auto}
-.setlog .slc{display:flex;flex-direction:column;margin:0;font-size:10px;line-height:1.1;color:var(--muted);flex:1 1 0;min-width:0}
+.setlog .slc{display:flex;flex-direction:column;margin:0;font-size:10px;line-height:1.1;color:var(--muted);flex:1 1 0}
 .setlog .slc:last-child{flex:2 1 0}
-.setlog .slc .sll{margin-bottom:2px;text-align:center}
+.setlog .slc .sll{margin-bottom:2px;text-align:center;white-space:nowrap}
+.setlog input::placeholder{color:var(--muted);opacity:.55}
+@media (max-width:340px){.setlog .sl-list{grid-template-columns:minmax(0,1fr)}}
 .setlog input{width:100%;min-height:32px;padding:4px 0;text-align:center;margin-top:0;font-size:11px;font-weight:600}
 .setlog input:focus-visible{outline-offset:-2px}
 .prevhint{margin-top:8px}
@@ -113,6 +116,8 @@ ol{padding-left:20px;margin-bottom:8px}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--card2);border:1px solid var(--green);border-radius:10px;padding:10px 16px;display:none;z-index:9;width:max-content;max-width:92vw}
 #toast button{min-height:0;padding:5px 10px;font-size:13px;margin-left:8px}
 .hist{display:flex;flex-direction:column;margin-top:10px}
+.hdates{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hdates button{min-height:36px;padding:4px 10px;font-size:13px;font-variant-numeric:tabular-nums}
 .chartx{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-4px}
 .hrow{display:grid;grid-template-columns:minmax(110px,1fr) minmax(70px,1fr) minmax(70px,1fr);gap:8px;border-top:1px solid var(--line);padding:6px 0;font-size:14px}
 .hrow span:last-child{text-align:right}
@@ -145,8 +150,8 @@ body.lock{overflow:hidden}
 .dout{margin-top:auto}
 #drawer .pill{font-size:13px;align-self:flex-start}
 @media (max-width:640px){
- .top{position:sticky;top:0;z-index:4;background:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent),var(--bg);background-attachment:fixed;padding:8px 0;margin:-8px 0 6px}
- body.coach .top{background:radial-gradient(900px 500px at 10% -10%,#7a4b1666,transparent),radial-gradient(700px 500px at 100% 0,#6e2f1d55,transparent),#0c0903;background-attachment:fixed}
+ .top{position:static;background:none;padding:8px 0;margin:-8px 0 6px}
+ body.coach .top{background:none}
  .top .muted{display:none}
  .top h1{font-size:18px}
  input,select,textarea{font-size:16px}
@@ -333,7 +338,19 @@ const LOG_N=10;
 const logKey=x=>x==='2'?'log2':'log';
 const logOf=(i,x)=>Array.from({length:Math.max(1,Math.min(LOG_N,parseInt(i['sets'+x],10)||4))},(_,n)=>{const a=i[logKey(x)];return (a&&a[n])||{r:'',w:''}});
 const logW=(i,x)=>{const a=logOf(i,x).map(s=>s.w).filter(w=>/\d/.test(w));return a.length?a[a.length-1].replace(',','.'):''};
-const logHTML=(i,x)=>`<div class="setlog" data-x="${x}"><div class="sl-title">${esc(t('logTitle'))}</div><div class="sl-list">${logOf(i,x).map((s,n)=>`<span class="sl"><b>${n+1}</b><label class="slc"><span class="sll">${esc(t('reps'))}</span><input data-f="log" data-x="${x}" data-n="${n}" data-k="r" inputmode="text" maxlength="3" value="${esc(s.r)}" aria-label="${esc(t('reps'))} ${n+1}"></label><label class="slc"><span class="sll">${esc(t('weight'))}</span><input data-f="log" data-x="${x}" data-n="${n}" data-k="w" inputmode="text" maxlength="9" value="${esc(s.w)}" aria-label="${esc(t('weight'))} ${n+1}"></label></span>`).join('')}</div></div>`;
+function lastSets(name,id,wid){
+ const cur=W(wid),cd=String(cur?cur.date:''),nm=normName(name);let b=null;
+ if(!nm)return null;
+ for(const it of data.items){
+  if(it.id===id||it.wid===wid)continue;
+  const w=W(it.wid);if(!w||!inSub(w))continue;
+  const wd=String(w.date);if(cd&&wd>=cd)continue;
+  const chk=(n,x)=>{if(normName(n)!==nm)return;const a=logOf(it,x);if(!a.some(s=>String(s.r||'').trim()||String(s.w||'').trim()))return;const c=it.created||0;if(!b||wd>b.d||(wd===b.d&&c>=b.c))b={d:wd,c,a}};
+  chk(it.name,'');if(it.ss)chk(it.name2,'2');
+ }
+ return b?b.a:null;
+}
+const logHTML=(i,x)=>{const last=lastSets(x==='2'?i.name2:i.name,i.id,i.wid);return `<div class="setlog" data-x="${x}"><div class="sl-title">${esc(t('logTitle'))}</div><div class="sl-list">${logOf(i,x).map((s,n)=>{const p=(last&&last[n])||{};return `<span class="sl"><b>${n+1}</b><label class="slc"><span class="sll">${esc(t('reps'))}</span><input data-f="log" data-x="${x}" data-n="${n}" data-k="r" inputmode="text" maxlength="3" value="${esc(s.r)}" placeholder="${esc(String(p.r||'').slice(0,3))}" aria-label="${esc(t('reps'))} ${n+1}"></label><label class="slc"><span class="sll">${esc(t('weight'))}</span><input data-f="log" data-x="${x}" data-n="${n}" data-k="w" inputmode="text" maxlength="9" value="${esc(s.w)}" placeholder="${esc(String(p.w||'').slice(0,9))}" aria-label="${esc(t('weight'))} ${n+1}"></label></span>`}).join('')}</div></div>`};
 const newItem=(wid,name,name2)=>({id:uid(),wid,name,name2:name2||'',ss:!!name2,acc:'',acc2:'',sets:'',reps:'',weight:'',addw:'',sets2:'',reps2:'',weight2:'',addw2:'',note:'',done:false,created:Date.now(),doneAt:null});
 
 function fromAny(d){
@@ -512,7 +529,8 @@ const fieldsHTML=(i,x)=>{
  <label>${t('addW')}${drumHTML('addw'+x,i['addw'+x],as,t('addW'),kgTxt)}</label></div>`;
 };
 
-const libOf=name=>LIB.find(e=>e[1]===name||exName(e)===name);
+const normName=s=>String(s??'').trim().replace(/\s+/g,' ').toLowerCase();
+const libOf=name=>{const n=normName(name);return n?LIB.find(e=>normName(e[1])===n||normName(exName(e))===n):undefined};
 const libPos=e=>{const en=lang==='en'&&LIBEN[LIB.indexOf(e)];return en&&en[2]!=null?en[2]:e[5]};
 const accOpts=(e,val)=>{const ep=libPos(e);return `<option value="">—</option>`+e[5].map((p,n)=>`<option value="${esc(p[0])}" ${p[0]===val?'selected':''}>${esc(ep[n]?ep[n][0]:p[0])}</option>`).join('')};
 function accCtl(name,val,field){
@@ -527,17 +545,17 @@ function itemHTML(i,n){
   ?`<div class="name"><span class="num">${n}</span><span class="badge">${t('superset')}</span></div>${meta}
     <div class="part"><div class="pname"><b>A</b>${esc(i.name)}</div>${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${logHTML(i,'')} ${prevHint(i.name,i.id,i.wid)}</div>
     <div class="part"><div class="pname"><b>B</b>${esc(i.name2)}</div>${acc(i.name2,i.acc2,'acc2')}${fieldsHTML(i,'2')}${logHTML(i,'2')}${prevHint(i.name2,i.id,i.wid)}</div>`
-  :`<div class="name"><span class="num">${n}</span>${esc(i.name)}</div>${meta}${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${logHTML(i,'')}${prevHint(i.name,i.id)}`;
+  :`<div class="name"><span class="num">${n}</span>${esc(i.name)}</div>${meta}${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${logHTML(i,'')}${prevHint(i.name,i.id,i.wid)}`;
  return `<div class="ex ${i.done?'done':''} ${i.ss?'super':''}" data-i="${esc(i.id)}">
   <input type="checkbox" data-f="done" ${i.done?'checked':''} aria-label="${esc(t('doneAria',i.ss?i.name+' + '+i.name2:i.name))}">
   <div>${body}<textarea data-f="note" placeholder="${esc(t('notePh'))}">${esc(i.note)}</textarea></div>
-  <div class="exr"><button class="danger" data-a="deli" aria-label="${esc(t('delEx'))}">✕</button>${isTrainer?`<button class="grip" data-a="grip" aria-label="${esc(t('gripA'))}" title="${esc(t('gripA'))}">⠿</button>`:''}</div></div>`;
+  <div class="exr">${isTrainer?`<button data-a="reni" aria-label="${esc(t('renEx'))}" title="${esc(t('renEx'))}">✏️</button>`:''}<button class="danger" data-a="deli" aria-label="${esc(t('delEx'))}" title="${esc(t('delEx'))}">✕</button>${isTrainer?`<button class="grip" data-a="grip" aria-label="${esc(t('gripA'))}" title="${esc(t('gripA'))}">⠿</button>`:''}</div></div>`;
 }
 function workoutHTML(w){
  const s=stats([w]),id=esc(w.id),its=itemsOf(w.id),fold=!!its.length&&((s.all&&!s.left)||its.length===1);
  return `<article class="card ${s.all&&!s.left?'complete':''}${fold?' canfold':''}${fold&&folded.has(w.id)?' fold':''}" data-w="${id}">
  <div class="head"><div><h2>${esc(wTitle(w))}</h2><p class="muted">📂 ${esc(tabName(T(w.tab)))} · 📅 ${nice(w.date)}<br>${t('written')}: ${stamp(w.created)}</p></div>
- <div class="row">${isTrainer?`<button data-a="edit" title="${esc(t('editT'))}">✏️</button>`:''}<button data-a="copy" title="${esc(t('repT'))}">${t('repeat')}</button>${isTrainer?`<button class="danger" data-a="delw" title="${esc(t('delT'))}">🗑️</button>`:''}${progress([w])}</div></div>
+ <div class="row">${isTrainer?`<button data-a="edit" title="${esc(t('editT'))}" aria-label="${esc(t('editT'))}">✏️</button>`:''}<button data-a="copy" title="${esc(t('repT'))}" aria-label="${esc(t('repT'))}">${t('repeat')}</button>${isTrainer?`<button class="danger" data-a="delw" title="${esc(t('delT'))}" aria-label="${esc(t('delT'))}">🗑️</button>`:''}${progress([w])}</div></div>
  ${its.map((i,n)=>itemHTML(i,n+1)).join('')}
  <form class="add" data-form="item">
   <input type="text" id="n1-${id}" name="n1" list="names" placeholder="${esc(t('addPh'))}" maxlength="100" autocomplete="off">
@@ -561,14 +579,20 @@ const drawerHTML=()=>`
  ${setOpen?`<div class="dsub"><button class="ditem" data-a="export">${t('exp')}</button><button class="ditem" data-a="import">${t('imp')}</button></div>`:''}
  <input type="file" id="file" accept=".json" hidden>
  ${db?`<button class="ditem danger dout" id="bOut">${t('signOut')}</button>`:''}`;
-let drawerOpen=false,setOpen=false;
+let drawerOpen=false,setOpen=false,drawerPrev=null;
 function setDrawer(open){
- drawerOpen=open;
+ const was=drawerOpen;drawerOpen=open;
  const d=$('#drawer'),s=$('#scrim'),m=$('#bMenu');
- if(d)d.classList.toggle('open',open);
+ if(d){
+  d.classList.toggle('open',open);
+  if(open){d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',lang==='en'?'Menu':'Меню')}
+  else{d.removeAttribute('role');d.removeAttribute('aria-modal');d.removeAttribute('aria-label')}
+ }
  if(s)s.classList.toggle('open',open);
  if(m)m.setAttribute('aria-expanded',open?'true':'false');
  document.body.classList.toggle('lock',open);
+ if(open&&!was){drawerPrev=document.activeElement;const f=d&&d.querySelector('button');if(f)try{f.focus({preventScroll:true})}catch(e){}}
+ else if(!open&&was&&drawerPrev&&drawerPrev.isConnected)try{drawerPrev.focus({preventScroll:true})}catch(e){}
 }
 
 function renderStatus(){
@@ -605,6 +629,7 @@ function render(){
   }else h+=empty(t('noTabs'));
  }else if(view==='progress'){
   h+=weekCard();
+  h+=histCard();
   const groups=role==='coach'?[['gym',allProg('gym')],['home',allProg('home')]]:[['',allProg()]];
   let shown=false;
   for(const [sb,map] of groups){
@@ -614,8 +639,8 @@ function render(){
    const names=[...map.entries()].sort((a,b)=>String(b[1][b[1].length-1].date).localeCompare(String(a[1][a[1].length-1].date)));
    const pick=progSel[sb]&&map.has(progSel[sb])?progSel[sb]:names[0][0];
    progSel[sb]=pick;
-   h+=`<div class="card"><div class="row">${names.map(([n,a])=>`<button data-a="prog" data-n="${esc(n)}" data-sb="${sb}" class="${n===pick?'on':''}">${esc(n)} <span class="muted">${a.length}</span></button>`).join('')}</div></div>`;
-   h+=progressCard(pick,map.get(pick));
+   h+=`<div class="card"><div class="row">${names.map(([n,a])=>`<button data-a="prog" data-n="${esc(n)}" data-sb="${sb}" class="${n===pick?'on':''}">${esc(a.name||n)} <span class="muted">${a.length}</span></button>`).join('')}</div></div>`;
+   h+=progressCard((map.get(pick)||{}).name||pick,map.get(pick));
   }
   if(!shown&&role!=='coach')h+=empty(t('noProg'));
  }else if(view==='measure'){
@@ -631,7 +656,7 @@ function render(){
   const ms=[...data.measures].filter(m=>m&&m.date).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.created||0)-(b.created||0));
   const mCh=measureChart(ms);
   if(mCh)h+=`<div class="card">${mCh}</div>`;
-  h+=list.map(m=>`<article class="card" data-m="${esc(m.id)}"><div class="head"><h2>${nice(m.date)}</h2><button class="danger" data-a="delm" title="${esc(t('delT'))}">🗑️</button></div><div class="fields" style="max-width:100%">${[['weight','mWeight'],['chest','mChest'],['waist','mWaist'],['hips','mHips'],['arm','mArm']].filter(([k])=>String(m[k]||'').trim()).map(([k,l])=>`<div><span class="muted">${esc(t(l))}</span><br>${esc(m[k])}</div>`).join('')||`<span class="muted">—</span>`}</div></article>`).join('')||empty(t('noM'));
+  h+=list.map(m=>`<article class="card" data-m="${esc(m.id)}"><div class="head"><h2>${nice(m.date)}</h2><div class="row"><button data-a="editm" title="${esc(t('editT'))}" aria-label="${esc(t('editMT'))}">✏️</button><button class="danger" data-a="delm" title="${esc(t('delMQ'))}" aria-label="${esc(t('delMQ'))}">🗑️</button></div></div><div class="fields" style="max-width:100%">${[['weight','mWeight'],['chest','mChest'],['waist','mWaist'],['hips','mHips'],['arm','mArm']].filter(([k])=>String(m[k]||'').trim()).map(([k,l])=>`<div><span class="muted">${esc(t(l))}</span><br>${esc(m[k])}</div>`).join('')||`<span class="muted">—</span>`}</div></article>`).join('')||empty(t('noM'));
  }else if(view==='lib'){
   h=`<div class="card"><input id="q" style="width:100%" placeholder="${esc(t('search'))}" value="${esc(query)}"><div class="row" style="margin-top:10px">${['all',...GROUPS].map(g=>`<button data-group="${esc(g)}" class="${g===group?'on':''}">${g==='all'?t('all'):grpName(g)}</button>`).join('')}</div><div class="row" style="margin-top:8px">${[['all','all'],['m','subM'],['f','subF']].map(([v,k])=>`<button data-sub="${v}" class="${sub===v?'on':''}">${t(k)}</button>`).join('')}</div><p class="muted" style="margin-top:10px">${t('safe')}</p></div><div class="grid" id="lib">${libHTML()}</div>`;
  }
@@ -654,8 +679,9 @@ const dmy=d=>String(d||'').split('-').reverse().join('.');
 function allProg(sb){
  const map=new Map();
  const add=(n,acc,s,r,wt,it,w)=>{
-  if(!n||!(it.done||String(s||'').trim()||String(r||'').trim()||String(wt||'').trim()))return;
-  const a=map.get(n)||[];a.push({date:w.date,acc:acc||'',sets:s||'',reps:r||'',weight:wt||'',done:!!it.done,created:it.created||0});map.set(n,a);
+  const key=normName(n);
+  if(!key||!(it.done||String(s||'').trim()||String(r||'').trim()||String(wt||'').trim()))return;
+  const a=map.get(key)||[];if(!a.name)a.name=String(n).trim();a.push({date:w.date,acc:acc||'',sets:s||'',reps:r||'',weight:wt||'',done:!!it.done,created:it.created||0});map.set(key,a);
  };
  for(const it of data.items){const w=W(it.wid);if(!w)continue;
   if(sb){if((w.sub||'gym')!==sb)continue}else if(!inSub(w))continue;
@@ -679,6 +705,24 @@ function measureChart(ms){
   return `<div style="margin-top:10px"><p class="muted">${esc(t(l))}: ${vals[vals.length-1]}</p>${lineChart(vals)}</div>`;
  }).join('');
 }
+function itemFilled(it){
+ if(it.done)return true;
+ for(const k of ['sets','reps','weight','sets2','reps2','weight2'])if(String(it[k]||'').trim())return true;
+ return logOf(it,'').concat(it.ss?logOf(it,'2'):[]).some(s=>String(s.r||'').trim()||String(s.w||'').trim());
+}
+function setTon(it,x){
+ const a=logOf(it,x);let t=0,has=false;
+ a.forEach(s=>{const w=numOf(s.w),r=numOf(s.r);if(w!==null&&r!==null){t+=w*r;has=true}});
+ if(has)return t;
+ const wt=numOf(x==='2'?it.weight2:it.weight);if(wt===null)return 0;
+ return wt*(numOf(x==='2'?it.sets2:it.sets)||1)*(numOf(x==='2'?it.reps2:it.reps)||1);
+}
+function histCard(){
+ const ws=data.workouts.filter(inSub).map(w=>({w,n:itemsOf(w.id).length})).filter(x=>x.n).sort((a,b)=>String(b.w.date).localeCompare(String(a.w.date))||b.w.created-a.w.created).slice(0,30);
+ if(!ws.length)return '';
+ const y=String(new Date().getFullYear());
+ return `<div class="card"><h2>${t('histT')}</h2><div class="hdates">${ws.map(x=>{const p=dmy(x.w.date).split('.'),lbl=wTitle(x.w)+' · '+dmy(x.w.date);return `<button data-a="gohist" data-wid="${esc(x.w.id)}" title="${esc(lbl)}" aria-label="${esc(lbl)}">${esc(p[0]+'.'+p[1]+(p[2]===y?'':'.'+p[2].slice(2)))}</button>`}).join('')}</div></div>`;
+}
 function weekCard(){
  const days=[];for(let k=6;k>=0;k--)days.push(iso(-k));
  const set=new Set(days),ws=data.workouts.filter(w=>inSub(w)&&set.has(w.date)),ids=new Set(ws.map(w=>w.id));
@@ -686,10 +730,11 @@ function weekCard(){
  let ton=0;
  for(const i of data.items){
   if(!ids.has(i.wid)||!i.done)continue;
-  const wt=numOf(logW(i,'')||noteW(i.note)||i.weight);if(wt===null)continue;
-  ton+=wt*(numOf(i.sets)||1)*(numOf(i.reps)||1);
+  ton+=setTon(i,'');if(i.ss)ton+=setTon(i,'2');
  }
- const allDates=new Set(data.workouts.filter(inSub).map(w=>w.date));
+ const wids=new Set(data.workouts.filter(inSub).map(w=>w.id));
+ const allDates=new Set();
+ for(const i of data.items){if(!wids.has(i.wid)||!itemFilled(i))continue;const w=W(i.wid);if(w)allDates.add(w.date)}
  let streak=0;for(let k=allDates.has(iso())?0:1;k<3660&&allDates.has(iso(-k));k++)streak++;
  return `<div class="card"><h2>${t('wkTitle')}</h2><div class="fields" style="max-width:100%">
   <div><span class="muted">${t('wkW')}</span><br>${ws.length}</div>
@@ -699,7 +744,7 @@ function weekCard(){
   <div><span class="muted">${t('wkM')}</span><br>${days.length-active}</div></div></div>`;
 }
 function prevHint(name,id,wid){
- const cur=W(wid),cd=String(cur?cur.date:'');
+ const cur=W(wid),cd=String(cur?cur.date:''),nm=normName(name);
  let b=null;
  for(const it of data.items){
   if(it.id===id||it.wid===wid)continue;
@@ -707,7 +752,7 @@ function prevHint(name,id,wid){
   const wd=String(w.date);
   if(cd&&wd>=cd)continue;
   const chk=(n,s,r,wt)=>{
-   if(n!==name)return;
+   if(normName(n)!==nm)return;
    if(!(String(s||'').trim()||String(r||'').trim()||String(wt||'').trim()))return;
    const c=it.created||0;
    if(!b||wd>b.d||(wd===b.d&&c>=b.c))b={d:wd,c,s:String(s||'').trim(),r:String(r||'').trim(),wt:String(wt||'').trim()};
@@ -760,15 +805,17 @@ function syncAddAcc(inp){
 }
 
 /* ---------- Вікно ---------- */
-function modal(title,fields,ok,okText){
+let modalPrev=null;
+function modal(title,fields,ok,okText,opt){
  const m=$('#modal');
- m.innerHTML=`<form role="dialog" aria-modal="true"><h2>${esc(title)}</h2>${fields.map(f=>`<label>${esc(f.l)}${f.type==='select'?`<select name="${f.n}">${f.options.map(([v,l])=>`<option value="${esc(v)}" ${v===f.v?'selected':''}>${esc(l)}</option>`).join('')}</select>`:`<input name="${f.n}" type="${f.type||'text'}" value="${esc(f.v)}" required maxlength="80">`}</label>`).join('')}
+ m.innerHTML=`<form role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2>${fields.map(f=>`<label>${esc(f.l)}${f.type==='select'?`<select name="${f.n}">${f.options.map(([v,l])=>`<option value="${esc(v)}" ${v===f.v?'selected':''}>${esc(l)}</option>`).join('')}</select>`:`<input name="${f.n}" type="${f.type||'text'}" value="${esc(f.v)}"${(f.req!==undefined?f.req:!(opt&&opt.any))?' required':''} maxlength="80">`}</label>`).join('')}
  <div class="row" style="margin-top:14px"><button class="primary">${esc(okText||t('save'))}</button><button type="button" data-close>${t('cancel')}</button></div></form>`;
+ modalPrev=document.activeElement;
  m.classList.add('open');
- m.querySelector('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(Object.values(v).some(x=>!String(x).trim()))return toast(t('fillAll'));close();ok(v);save();render()};
+ m.querySelector('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(fields.some(f=>(f.req!==undefined?f.req:!(opt&&opt.any))&&!String(v[f.n]??'').trim()))return toast(t('fillAll'));if(opt&&opt.check&&opt.check(v)===false)return;close();ok(v);save();render()};
  m.querySelector('input,select,button').focus();
 }
-const close=()=>$('#modal').classList.remove('open');
+const close=()=>{const m=$('#modal'),was=m.classList.contains('open');m.classList.remove('open');if(was&&modalPrev&&modalPrev.isConnected)try{modalPrev.focus({preventScroll:true})}catch(e){}};
 const tabOptions=()=>visibleTabs().map(x=>[x.id,tabName(x)]);
 function workoutFields(w){return[{n:'tab',l:t('wTab'),type:'select',v:w.tab,options:tabOptions()},{n:'date',l:t('wDate'),type:'date',v:w.date}]}
 function createW(v,src=[]){
@@ -817,9 +864,24 @@ document.addEventListener('click',e=>{
   case 'edit':if(!isTrainer)break;modal(t('editWT'),workoutFields(w),v=>{w.tab=v.tab;w.title=tabName(T(v.tab));w.date=v.date;day=w.date;tab=w.tab;persist('workouts',w,['title','tab','date'])});break;
   case 'copy':modal(t('repWT'),workoutFields({...w,date:iso(1)}),v=>{createW(v,itemsOf(w.id));toast(t('copied'))},t('copyBtn'));break;
   case 'prog':if(d.sb)progSel[d.sb]=d.n;else progEx=d.n;return render();
+  case 'gohist':{const x=W(d.wid);if(!x)break;
+   view='tabs';tab=x.tab;
+   if(role==='coach'){csub=x.sub||'gym';try{localStorage.setItem(LK+'.csub',csub)}catch(e){}}
+   if(folded.has(x.id)){folded.delete(x.id);saveFolded()}
+   render();
+   const el=[...document.querySelectorAll('#main [data-w]')].find(n=>n.dataset.w===x.id);
+   if(el)try{el.scrollIntoView({block:'start'})}catch(e){}
+   break}
   case 'delm':{const id=b.closest('[data-m]').dataset.m,m=data.measures.find(x=>x.id===id);modal(t('delMQ'),[],()=>m&&deleteWithUndo([['measures',m]]),t('delBtn'));break}
+  case 'editm':{const id=b.closest('[data-m]').dataset.m,m=data.measures.find(x=>x.id===id);if(!m)break;
+   modal(t('editMT'),[{n:'date',l:t('date'),type:'date',v:m.date||iso(),req:true},{n:'weight',l:t('mWeight'),v:m.weight||''},{n:'chest',l:t('mChest'),v:m.chest||''},{n:'waist',l:t('mWaist'),v:m.waist||''},{n:'hips',l:t('mHips'),v:m.hips||''},{n:'arm',l:t('mArm'),v:m.arm||''}],v=>{
+    m.date=String(v.date).trim();['weight','chest','waist','hips','arm'].forEach(k=>m[k]=String(v[k]||'').trim());persist('measures',m,['date','weight','chest','waist','hips','arm']);
+   },t('save'),{any:true,check:v=>{if(!['weight','chest','waist','hips','arm'].some(k=>String(v[k]||'').trim())){toast(t('fillAll'));return false}}});break}
   case 'delw':if(!isTrainer)break;modal(t('delWQ',wTitle(w)),[],()=>deleteWithUndo([['workouts',w],...itemsOf(w.id).map(i=>['items',i])]),t('delBtn'));break;
   case 'deli':{const id=b.closest('[data-i]').dataset.i,it=data.items.find(x=>x.id===id);modal(t('delExQ'),[],()=>it&&deleteWithUndo([['items',it]]),t('delBtn'));break}
+  case 'reni':{if(!isTrainer)break;const id=b.closest('[data-i]').dataset.i,it=data.items.find(x=>x.id===id);if(!it)break;
+   const fs=[{n:'name',l:t('exNameL'),v:it.name}];if(it.ss)fs.push({n:'name2',l:t('exName2L'),v:it.name2||''});
+   modal(t('renEx'),fs,v=>{it.name=v.name.trim();if(it.ss)it.name2=v.name2.trim();persist('items',it,it.ss?['name','name2']:['name'])});break}
   case 'newtab':modal(t('newTabT'),[{n:'name',l:t('tabNameL')}],v=>{const x={id:uid(),name:v.name.trim(),custom:true,order:Date.now()};data.tabs.push(x);sortTabs();persist('tabs',x);tab=x.id},t('create'));break;
   case 'rentab':{const x=T(tab);modal(t('renTabT'),[{n:'name',l:t('newName'),v:x.name}],v=>{x.name=v.name.trim();persist('tabs',x,['name'])});break}
   case 'deltab':{const x=T(tab),ws=data.workouts.filter(q=>q.tab===tab);
@@ -1003,14 +1065,24 @@ if(window.PointerEvent){
  document.addEventListener('contextmenu',e=>{if(drag)e.preventDefault()});
  document.addEventListener('click',e=>{if(Date.now()-lastDrop<350){e.stopPropagation();e.preventDefault()}},true);
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();setDrawer(false)}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){close();setDrawer(false);return}
+ if(e.key!=='Tab')return;
+ const box=$('#modal').classList.contains('open')?$('#modal form'):(drawerOpen?$('#drawer'):null);
+ if(!box)return;
+ const f=[...box.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&!x.hidden&&x.offsetParent!==null);
+ if(!f.length)return;
+ const first=f[0],last=f[f.length-1],a=document.activeElement;
+ if(e.shiftKey&&(a===first||!box.contains(a))){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&(a===last||!box.contains(a))){e.preventDefault();first.focus()}
+});
 window.addEventListener('storage',e=>{if(!db&&e.key===dkey()&&e.newValue){const d=fromAny(JSON.parse(e.newValue));if(d){data=d;sortTabs();softRender()}}});
 
 /* ---------- Запуск (Firebase) ---------- */
 // Встав сюди налаштування свого проєкту Firebase (Project settings → Your apps → Web).
 const FIREBASE_CONFIG={apiKey:'AIzaSyAHVWpKEeZxjIX98wlQTTD1JlFjuCCWM9c',authDomain:'training-programs-5602e.firebaseapp.com',projectId:'training-programs-5602e',storageBucket:'training-programs-5602e.firebasestorage.app',messagingSenderId:'913752877272',appId:'1:913752877272:web:83a44a72417559dde14fad'};
-Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.',gripA:'Перетягнути вправу',wkTn:'Тоннаж, кг',wkS:'Серія днів'});
-Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days'});
+Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.',gripA:'Перетягнути вправу',wkTn:'Тоннаж, кг',wkS:'Серія днів',forgot:'Забув пароль',resetNeedEmail:'Впиши пошту, щоб відновити пароль',resetSent:'Лист для відновлення пароля надіслано на {0}',resetFail:'Не вдалося надіслати лист. Спробуй пізніше.',renEx:'Перейменувати вправу',exNameL:'Назва вправи',exName2L:'Назва другої вправи',editMT:'Редагувати замір',histT:'Історія тренувань'});
+Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days',forgot:'Forgot password',resetNeedEmail:'Enter your email to reset the password',resetSent:'Password reset email sent to {0}',resetFail:'Could not send the email. Try later.',renEx:'Rename exercise',exNameL:'Exercise name',exName2L:'Second exercise name',editMT:'Edit measurement',histT:'Workout history'});
 let needLogin=false,started=false,seeded=false;
 const _render=render;
 render=function(){
@@ -1024,7 +1096,7 @@ render=function(){
  $('#main').innerHTML=`<form id="login" class="card"><h2>${t('loginT')}</h2>
   <label>${t('email')}<input id="em" type="email" autocomplete="username" required></label>
   <label style="margin-top:10px">${t('pass')}<input id="pw" type="password" autocomplete="current-password" required></label>
-  <p id="lerr" class="muted" style="margin:10px 0"></p><button class="primary">${t('signIn')}</button></form>`;
+  <p id="lerr" class="muted" style="margin:10px 0"></p><div class="row"><button class="primary">${t('signIn')}</button><button type="button" id="bForgot">${t('forgot')}</button></div></form>`;
 };
 function seedTabs(){
  if(seeded)return;seeded=true;
@@ -1044,6 +1116,12 @@ document.addEventListener('submit',e=>{
   .catch(()=>{$('#lerr').textContent=t('loginFail')});
 });
 document.addEventListener('click',e=>{
+ if(e.target.closest('#bForgot')){
+  const em=$('#em').value.trim(),err=$('#lerr');
+  if(!em){err.textContent=t('resetNeedEmail');$('#em').focus();return}
+  firebase.auth().sendPasswordResetEmail(em).then(()=>{err.textContent=t('resetSent',em)}).catch(()=>{err.textContent=t('resetFail')});
+  return;
+ }
  if(e.target.closest('#bOut'))firebase.auth().signOut().then(()=>location.reload());
 });
 (async()=>{
@@ -1060,7 +1138,10 @@ document.addEventListener('click',e=>{
    needLogin=false;
    isTrainer=String(u.email||'').toLowerCase()===TRAINER_EMAIL;
    if(!isTrainer&&role==='coach'){role='client';try{localStorage.setItem(LK+'.role','client')}catch(e){}}
-   if(!started){started=true;db=firebase.firestore();startCloud()}
+   if(!started){started=true;db=firebase.firestore();
+    const p=db.enablePersistence?db.enablePersistence({synchronizeTabs:true}):Promise.resolve();
+    Promise.resolve(p).catch(()=>{}).then(()=>startCloud());
+   }
    render();
   }else{isTrainer=false;needLogin=true;render()}
  });
