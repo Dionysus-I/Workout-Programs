@@ -440,6 +440,7 @@ function cloudWait(){
   if(status!=='connecting')return;
   if(navigator.onLine===false){status='slow';renderStatus();return}
   try{db.enableNetwork()}catch(e){}
+  if(status==='connecting'){status='slow';renderStatus();return}
   cloudWait();
  },10000);
 }
@@ -463,7 +464,7 @@ function cloudReconnect(){
  Promise.resolve(u?u.getIdToken(true):null).catch(()=>{}).then(()=>startCloud());
 }
 function startCloud(){
- clearTimeout(retryTimer);
+ clearTimeout(retryTimer);retryTimer=null;
  errCode='';
  status='connecting';renderStatus();
  cloudStop();
@@ -471,7 +472,7 @@ function startCloud(){
  if(!cloudHooks){cloudHooks=true;window.addEventListener('online',cloudWake);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloudWake()})}
  const got={};
  COLS.forEach(col=>{
-  unsubs.push(db.collection(colName(col)).onSnapshot(snap=>{
+  unsubs.push(db.collection(colName(col)).onSnapshot({includeMetadataChanges:true},snap=>{
    const pm=new Map(data[col].map(x=>[x.id,x]));
    const next=snap.docs.map(d=>{
     const o={...d.data(),id:d.id},p=pend[colName(col)+'/'+d.id],old=pm.get(d.id);
