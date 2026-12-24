@@ -150,8 +150,9 @@ body.lock{overflow:hidden}
 .dout{margin-top:auto}
 #drawer .pill{font-size:13px;align-self:flex-start}
 @media (max-width:640px){
- .top{position:static;background:none;padding:8px 0;margin:-8px 0 6px}
- body.coach .top{background:none}
+ .top{position:sticky;top:0;z-index:4;background:transparent;padding:8px 0;margin:-8px 0 6px}
+ .top.sc{background:var(--bg)}
+ body.coach .top.sc{background:#0c0903}
  .top .muted{display:none}
  .top h1{font-size:18px}
  input,select,textarea{font-size:16px}
@@ -512,6 +513,9 @@ document.addEventListener('scroll',e=>{
  const el=e.target;if(!el||!el.classList||!el.classList.contains('drum')||!el.classList.contains('open'))return;
  paintDrum(el);
 },true);
+const topH=document.querySelector('.top');
+const topSc=()=>{if(topH)topH.classList.toggle('sc',window.scrollY>0)};
+window.addEventListener('scroll',topSc,{passive:true});topSc();
 const weightKind=n=>{
  const e=libOf(n),txt=[n,e?e[1]:'',e?e[2]:''].join(' ');
  const db=/гантел|dumbbell/i.test(txt),bar=/штан|платформ|гак|сміт|barbell|smith|\bbar\b|leg press|bulgarian squat with bar/i.test(txt);
