@@ -432,7 +432,7 @@ function deleteWithUndo(list){
  });
 }
 
-let unsubs=[],cloudTimer=null,retryTimer=null,retryStep=0,cloudHooks=false;
+let unsubs=[],cloudTimer=null,retryTimer=null,retryStep=0,cloudHooks=false,errCode='';
 function cloudStop(){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
 function cloudWait(){
  clearTimeout(cloudTimer);
@@ -452,7 +452,6 @@ function cloudWake(){
 function cloudRetry(){
  if(retryTimer)return;
  cloudStop();
- if(retryStep>=3){firebase.auth().signOut().catch(()=>{}).then(()=>location.reload());return}
  const d=Math.min(15000*Math.pow(2,retryStep),180000);retryStep++;
  retryTimer=setTimeout(cloudReconnect,d);
 }
@@ -465,6 +464,7 @@ function cloudReconnect(){
 }
 function startCloud(){
  clearTimeout(retryTimer);
+ errCode='';
  status='connecting';renderStatus();
  cloudStop();
  cloudWait();
@@ -484,7 +484,7 @@ function startCloud(){
    if(col==='tabs')sortTabs();
    if(!snap.metadata.fromCache){got[col]=true;if(got.tabs&&got.workouts&&got.items){clearTimeout(cloudTimer);retryStep=0;if(status==='connecting'||status==='slow')status=readOnly?'ro':'live';seedTabs()}}
    softRender();
-  },e=>{if(col==='measures')return;console.warn('firestore listener failed',colName(col),e&&e.code);status='error';renderStatus();cloudRetry()}));
+  },e=>{if(col==='measures')return;console.warn('firestore listener failed',colName(col),e&&e.code);status='error';errCode=(e&&(e.code||e.message))||'';renderStatus();cloudRetry()}));
  });
 }
 
@@ -637,7 +637,7 @@ function renderStatus(){
  const el=$('#status');
  const map={local:['stLocal',''],connecting:['stConn',''],live:['stLive','live'],slow:['stSlow','bad'],error:['stErr','bad'],ro:['stRO','']};
  const [k,c]=map[status]||map.local;
- if(el){el.textContent=t(k);el.className='pill '+c}
+ if(el){el.textContent=t(k)+(status==='error'&&errCode?` (${errCode})`:'');el.className='pill '+c}
  const dot=$('#conn');
  if(dot){dot.className='conn '+(c==='live'?'live':c==='bad'?'bad':'');dot.title=t(k);dot.setAttribute('aria-label',t(k))}
 }
