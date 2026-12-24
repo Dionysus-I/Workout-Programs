@@ -3,9 +3,9 @@
 <title>Щоденник тренувань</title>
 <meta name="description" content="Темний неоновий щоденник тренувань: план на день, вкладки груп м'язів, довідник вправ на тренажерах, суперсети, нумерація вправ. Тренер і клієнт редагують разом наживо. Українська та англійська мови. Workout log, gym tracker, training planner.">
 <style>
-:root{--bg:#070b1a;--card:#0f1730;--card2:#152041;--line:#26376b;--text:#e8eeff;--muted:#8f9fce;--cyan:#22e4ff;--violet:#8b6cff;--green:#38f5a4;--red:#ff5c8a;color-scheme:dark}
+:root{--bg:#070b1a;--card:#0d1428;--card2:#152041;--line:#1e2a52;--text:#e8eeff;--muted:#8f9fce;--cyan:#22e4ff;--violet:#8b6cff;--green:#38f5a4;--red:#ff5c8a;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--text);line-height:1.45;min-height:100vh;background:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent),var(--bg);background-color:var(--bg);background-attachment:fixed}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--text);line-height:1.45;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;background:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent),var(--bg);background-color:var(--bg);background-attachment:fixed}
 .wrap{max-width:1000px;margin:auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 16px;align-items:start;margin-bottom:16px}
 .burger{width:44px;height:44px;min-height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
@@ -16,14 +16,17 @@ h1{font-size:clamp(20px,4.6vw,32px);display:flex;align-items:center;gap:8px;line
 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;min-width:0;overflow-wrap:anywhere}
 h2{font-size:18px;overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:13px}
-button,input,select,textarea{font:inherit;color:var(--text);border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:9px 12px;min-height:42px;max-width:100%}
-button{cursor:pointer;transition:.15s}
-button:hover{border-color:var(--cyan);box-shadow:0 0 7px #22e4ff44}
+button,input,select,textarea{font:inherit;color:var(--text);border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:9px 12px;min-height:42px;max-width:100%;touch-action:manipulation}
+button{cursor:pointer;transition:.15s;background:transparent}
+button:hover{border-color:var(--cyan)}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .primary{background:linear-gradient(90deg,#1291c9,#6a4be0);border-color:transparent;font-weight:600}
 .danger:hover{border-color:var(--red);box-shadow:0 0 12px #ff5c8a55}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .seg{display:flex;gap:0;flex:none;justify-self:end}
+.conn{position:absolute;left:35px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--line);border:2px solid var(--bg);flex:none}
+.conn.live{background:var(--green);box-shadow:0 0 8px var(--green)}
+.conn.bad{background:var(--red);box-shadow:0 0 8px var(--red)}
 .seg button{border-radius:0;min-height:36px;padding:6px 12px}
 .seg button:first-child{border-radius:10px 0 0 10px}
 .seg button:last-child{border-radius:0 10px 10px 0;border-left:0}
@@ -31,15 +34,17 @@ button:hover{border-color:var(--cyan);box-shadow:0 0 7px #22e4ff44}
 .pill.live{border-color:var(--green);color:var(--green)}
 .pill.bad{border-color:var(--red);color:var(--red)}
 .on{border-color:var(--cyan);box-shadow:0 0 6px #22e4ff55;color:var(--cyan)}
-.card{background:linear-gradient(160deg,var(--card),#0c1228);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 8px 30px #0006}
-.card.complete{border-color:var(--green);box-shadow:0 0 18px #38f5a433}
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card),#0a0f1e);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));pointer-events:none}
+.card.complete{border-color:var(--green)}
+.card.complete::before{background:var(--green)}
 .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #main{margin-top:14px}
 .ring{position:relative;width:78px;height:78px;flex:none;display:grid;place-items:center;margin-left:auto}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ring circle{fill:none;stroke-width:5}
-.ring .tr{stroke:var(--line)}
-.ring .pr{stroke:var(--green);stroke-linecap:round;filter:drop-shadow(0 0 3px #38f5a488);transition:stroke-dashoffset .25s}
+.ring .tr{stroke:#141d3a}
+.ring .pr{stroke:var(--cyan);stroke-linecap:round;transition:stroke-dashoffset .25s}
 .ring .txt{position:relative;text-align:center;line-height:1.15;padding:0 8px}
 .ring b{display:block;font-size:15px;color:var(--green)}
 .ring small{display:block;font-size:9px;color:var(--muted);white-space:nowrap}
@@ -51,6 +56,9 @@ button:hover{border-color:var(--cyan);box-shadow:0 0 7px #22e4ff44}
 .ex.done .name,.ex.done .pname{text-decoration:line-through;color:var(--green)}
 .ex.super{border-left:3px solid var(--violet);background:linear-gradient(90deg,#8b6cff22,transparent 70%);padding-left:10px;margin-left:-13px;padding-right:0}
 .ex{transition:transform .18s ease}
+.exr{display:flex;flex-direction:column;gap:6px;align-items:center}
+.grip{min-height:32px;height:32px;width:32px;padding:0;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;color:var(--muted);background:transparent;border-color:transparent;cursor:grab;touch-action:none}
+.grip:hover{border-color:var(--cyan);color:var(--cyan)}
 .ex.hold,.ex.dragging{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .ex.hold{background:linear-gradient(90deg,#22e4ff14,transparent 70%);border-radius:10px}
 .ex.dragging{position:fixed;left:0;top:0;z-index:30;border-radius:12px;background:var(--card);box-shadow:0 16px 36px #000c,0 0 20px #22e4ff44;outline:1px solid var(--cyan);pointer-events:none;transition:none;will-change:transform}
@@ -60,7 +68,7 @@ button:hover{border-color:var(--cyan);box-shadow:0 0 7px #22e4ff44}
 body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .name,.pname{font-weight:600;overflow-wrap:anywhere}
 .num{display:inline-block;min-width:24px;height:24px;line-height:22px;text-align:center;border:1px solid var(--cyan);border-radius:50%;color:var(--cyan);font-size:13px;margin-right:8px}
-.badge{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--violet);color:#c4b5ff;border-radius:6px;padding:1px 7px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--violet);color:var(--violet);border-radius:6px;padding:1px 7px}
 .part{margin-top:8px}
 .part b{color:var(--violet);margin-right:6px}
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;max-width:360px}
@@ -79,7 +87,7 @@ label input,label select{display:block;width:100%;margin-top:3px}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
 .add input[type=text]{width:100%;min-width:0}
 .add .second{grid-column:1/-1}
-.add .sstog{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:#c4b5ff;cursor:pointer}
+.add .sstog{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--violet);cursor:pointer}
 .add .sstog input{width:20px;height:20px;min-height:0;accent-color:var(--violet)}
 textarea{width:100%;margin-top:10px;resize:vertical;min-height:60px}
 .setlog{margin-top:10px;padding:4px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;background:#0a1126;font-variant-numeric:tabular-nums}
@@ -90,14 +98,14 @@ textarea{width:100%;margin-top:10px;resize:vertical;min-height:60px}
 .setlog .slc{display:flex;flex-direction:column;margin:0;font-size:10px;line-height:1.1;color:var(--muted);flex:1 1 0;min-width:0}
 .setlog .slc:last-child{flex:2 1 0}
 .setlog .slc .sll{margin-bottom:2px;text-align:center}
-.setlog input{width:100%;min-height:32px;padding:4px 0;text-align:center;margin-top:0;font-size:11px}
+.setlog input{width:100%;min-height:32px;padding:4px 0;text-align:center;margin-top:0;font-size:11px;font-weight:600}
 .setlog input:focus-visible{outline-offset:-2px}
 .prevhint{margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
 .grid .card{margin:0}
 details summary{cursor:pointer;color:var(--cyan);padding:8px 0}
 ol{padding-left:20px;margin-bottom:8px}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--violet);border-radius:20px;padding:1px 9px;margin:6px 4px 0 0;color:#c4b5ff}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:1px 9px;margin:6px 4px 0 0;color:var(--muted)}
 .empty{text-align:center;padding:34px 16px;color:var(--muted)}
 #modal{position:fixed;inset:0;background:#02040cd9;display:none;place-items:center;padding:14px;z-index:5}
 #modal.open{display:grid}
@@ -106,20 +114,21 @@ ol{padding-left:20px;margin-bottom:8px}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--card2);border:1px solid var(--green);border-radius:10px;padding:10px 16px;display:none;z-index:9;width:max-content;max-width:92vw}
 #toast button{min-height:0;padding:5px 10px;font-size:13px;margin-left:8px}
 .hist{display:flex;flex-direction:column;margin-top:10px}
+.chartx{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-4px}
 .hrow{display:grid;grid-template-columns:minmax(110px,1fr) minmax(70px,1fr) minmax(70px,1fr);gap:8px;border-top:1px solid var(--line);padding:6px 0;font-size:14px}
 .hrow span:last-child{text-align:right}
 #warn{display:none;border-color:var(--red)}
 .foot{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0a1126}
 .foot label{margin-bottom:8px}
-.foot .accent{font-size:13px;color:#c4b5ff;overflow-wrap:anywhere}
+.foot .accent{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .mistakes b{display:block;color:var(--red);font-size:13px}
 .mistakes ul{padding-left:20px;color:var(--muted);font-size:13px}
 .accl{max-width:360px;margin-top:6px}
 body.coach{--cyan:#ffb347;--violet:#ff8a3d;--line:#5c4420;--card:#191306;--card2:#241b0a;--text:#fff1dc;--muted:#c9ac83}
 body.coach{background-color:#0c0903;background-image:radial-gradient(900px 500px at 10% -10%,#7a4b1666,transparent),radial-gradient(700px 500px at 100% 0,#6e2f1d55,transparent)}
 body.coach .primary{background:linear-gradient(90deg,#c9821b,#a84a1e)}
-body.coach .tag,body.coach .badge,body.coach .foot .accent,body.coach .part b,body.coach .add .sstog{color:#ffc98a}
-body.coach .tag,body.coach .badge{border-color:#b97a3d}
+body.coach .badge,body.coach .part b,body.coach .add .sstog{color:var(--violet)}
+body.coach .badge{border-color:#b97a3d}
 #scrim{position:fixed;inset:0;background:#02040cb3;opacity:0;pointer-events:none;transition:opacity .2s;z-index:19}
 #scrim.open{opacity:1;pointer-events:auto}
 #drawer{position:fixed;top:0;left:0;bottom:0;width:min(340px,86vw);background:linear-gradient(160deg,var(--card),#0a0f22);border-right:1px solid var(--line);box-shadow:0 0 40px #000a;transform:translateX(-105%);transition:transform .22s ease;z-index:20;display:flex;flex-direction:column;gap:10px;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
@@ -136,6 +145,11 @@ body.lock{overflow:hidden}
 .dsep{border-top:1px solid var(--line);margin:2px 0}
 #drawer .pill{font-size:13px;align-self:flex-start}
 @media (max-width:640px){
+ .top{position:sticky;top:0;z-index:4;background:#070b1acc;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:8px 0;margin:-8px 0 6px}
+ body.coach .top{background:#0c0903cc}
+ .top .muted{display:none}
+ .top h1{font-size:18px}
+ input,select,textarea{font-size:16px}
  button,input,select,textarea{min-height:44px}
  .seg button{min-height:40px;padding:6px 14px}
  .row>button{min-height:44px}
@@ -153,9 +167,13 @@ body.lock{overflow:hidden}
  .ring b{font-size:13px}
  .ring small{font-size:8.5px}
 }
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 <div class="wrap">
   <header class="top">
+    <span id="conn" class="conn" role="status"></span>
     <button id="bMenu" class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="ttl"><h1 id="h1"></h1><p class="muted" id="sub"></p></div>
     <div class="seg"><button data-lang="uk">UA</button><button data-lang="en">EN</button></div>
@@ -430,7 +448,7 @@ function progress(list){
  const s=stats(list),r=32,c=2*Math.PI*r,off=c*(1-(s.all?s.done/s.all:0));
  return `<div class="ring" role="img" aria-label="${esc(t('done'))}: ${s.done}. ${esc(t('left'))}: ${s.left}">
  <svg viewBox="0 0 76 76" aria-hidden="true"><circle class="tr" cx="38" cy="38" r="${r}"/><circle class="pr" cx="38" cy="38" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 38 38)"/></svg>
- <div class="txt"><b>${s.done}/${s.all}</b><small>${esc(t('lShort',s.left))}</small></div></div>`;
+ <div class="txt"><b>${s.pct}%</b><small>${s.done}/${s.all}</small></div></div>`;
 }
 const DRUM_SET=['1','2','3','4','5','6','7','8','9','10'];
 const DRUM_REP=['1-4 super heavy','4-6 super heavy','6-8 heavy','8-10 heavy','8-12 middle','10-12 middle','12-15 pump','15+ super pump','20','25','30','35','40','45','50'];
@@ -512,7 +530,7 @@ function itemHTML(i,n){
  return `<div class="ex ${i.done?'done':''} ${i.ss?'super':''}" data-i="${esc(i.id)}">
   <input type="checkbox" data-f="done" ${i.done?'checked':''} aria-label="${esc(t('doneAria',i.ss?i.name+' + '+i.name2:i.name))}">
   <div>${body}<textarea data-f="note" placeholder="${esc(t('notePh'))}">${esc(i.note)}</textarea></div>
-  <button class="danger" data-a="deli" aria-label="${esc(t('delEx'))}">✕</button></div>`;
+  <div class="exr">${isTrainer?`<button class="grip" data-a="grip" aria-label="${esc(t('gripA'))}" title="${esc(t('gripA'))}">⠿</button>`:''}<button class="danger" data-a="deli" aria-label="${esc(t('delEx'))}">✕</button></div></div>`;
 }
 function workoutHTML(w){
  const s=stats([w]),id=esc(w.id),its=itemsOf(w.id),fold=!!its.length&&((s.all&&!s.left)||its.length===1);
@@ -552,10 +570,12 @@ function setDrawer(open){
 }
 
 function renderStatus(){
- const el=$('#status');if(!el)return;
+ const el=$('#status');
  const map={local:['stLocal',''],connecting:['stConn',''],live:['stLive','live'],slow:['stSlow','bad'],error:['stErr','bad'],ro:['stRO','']};
  const [k,c]=map[status]||map.local;
- el.textContent=t(k);el.className='pill '+c;
+ if(el){el.textContent=t(k);el.className='pill '+c}
+ const dot=$('#conn');
+ if(dot){dot.className='conn '+(c==='live'?'live':c==='bad'?'bad':'');dot.title=t(k);dot.setAttribute('aria-label',t(k))}
 }
 const wTitle=w=>role==='coach'?(tabName(T(w.tab))||w.title):w.title;
 function render(){
@@ -655,8 +675,18 @@ function weekCard(){
  const days=[];for(let k=6;k>=0;k--)days.push(iso(-k));
  const set=new Set(days),ws=data.workouts.filter(w=>inSub(w)&&set.has(w.date)),ids=new Set(ws.map(w=>w.id));
  const done=data.items.filter(i=>ids.has(i.wid)&&i.done).length,active=new Set(ws.map(w=>w.date)).size;
+ let ton=0;
+ for(const i of data.items){
+  if(!ids.has(i.wid)||!i.done)continue;
+  const wt=numOf(logW(i,'')||noteW(i.note)||i.weight);if(wt===null)continue;
+  ton+=wt*(numOf(i.sets)||1)*(numOf(i.reps)||1);
+ }
+ const allDates=new Set(data.workouts.filter(inSub).map(w=>w.date));
+ let streak=0;for(let k=allDates.has(iso())?0:1;k<3660&&allDates.has(iso(-k));k++)streak++;
  return `<div class="card"><h2>${t('wkTitle')}</h2><div class="fields" style="max-width:100%">
   <div><span class="muted">${t('wkW')}</span><br>${ws.length}</div>
+  <div><span class="muted">${t('wkTn')}</span><br>${Math.round(ton).toLocaleString(lang==='uk'?'uk-UA':'en-US')}</div>
+  <div><span class="muted">${t('wkS')}</span><br>${streak}</div>
   <div><span class="muted">${t('wkE')}</span><br>${done}</div>
   <div><span class="muted">${t('wkM')}</span><br>${days.length-active}</div></div></div>`;
 }
@@ -679,10 +709,12 @@ function prevHint(name,id){
  return parts.length?`<p class="muted prevhint">${t('lastTime')}: ${esc(parts.join(' · '))}</p>`:'';
 }
 function progressCard(name,list){
- const pts=[];list.forEach(r=>{const v=numOf(r.weight);if(v!==null)pts.push({v})});
+ const pts=[];list.forEach(r=>{const v=numOf(r.weight);if(v!==null)pts.push({v,d:dmy(r.date)})});
  const best=pts.length?Math.max(...pts.map(p=>p.v)):null;
- const chart=lineChart(pts.slice(-10).map(p=>p.v));
- return `<div class="card"><h2>${esc(name)}</h2><p class="muted">${t('records')}: ${list.length}${best!==null?' · '+t('best')+': '+best:''}</p>${chart}<div class="hist">${[...list].reverse().map(r=>`<div class="hrow"><span>${dmy(r.date)}</span><span>${esc([r.sets,r.reps].filter(Boolean).join(' × '))||'—'}</span><span>${esc(r.weight)||'—'}</span></div>`).join('')}</div></div>`;
+ const last=pts.slice(-10);
+ const chart=lineChart(last.map(p=>p.v));
+ const axis=chart?`<div class="chartx"><span>${esc(last[0].d)}</span><span>${esc(last[last.length-1].d)}</span></div>`:'';
+ return `<div class="card"><h2>${esc(name)}</h2><p class="muted">${t('records')}: ${list.length}${best!==null?' · '+t('best')+': '+best:''}</p>${chart}${axis}<div class="hist">${[...list].reverse().map(r=>`<div class="hrow"><span>${dmy(r.date)}</span><span>${esc([r.sets,r.reps].filter(Boolean).join(' × '))||'—'}</span><span>${esc(r.weight)||'—'}</span></div>`).join('')}</div></div>`;
 }
 let posSel={},posFree={};
 function libHTML(){
@@ -869,10 +901,12 @@ const noDrag=t=>!!t.closest('input,textarea,select,button,label,a');
 const baseTop=el=>{const p=el.offsetParent;return el.offsetTop+(p?p.getBoundingClientRect().top:0)};
 function dragHold(e){
  if(drag||e.isPrimary===false||(e.button!==undefined&&e.button!==0))return;
- if(noDrag(e.target)||document.querySelector('.drum.open'))return;
+ const grip=e.target.closest('.grip');
+ if((!grip&&noDrag(e.target))||document.querySelector('.drum.open'))return;
  const ex=e.target.closest('.ex'),card=ex&&ex.closest('[data-w]');
  if(!ex||!card||card.classList.contains('fold'))return;
  drag={ex,card,id:ex.dataset.i,pid:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,active:false,tm:0,ht:0};
+ if(grip){if(e.cancelable)e.preventDefault();dragGo();return}
  drag.ht=setTimeout(()=>{if(drag&&!drag.active)drag.ex.classList.add('hold')},220);
  drag.tm=setTimeout(dragGo,DRAG_MS);
 }
@@ -969,8 +1003,8 @@ window.addEventListener('storage',e=>{if(!db&&e.key===dkey()&&e.newValue){const 
 /* ---------- Запуск (Firebase) ---------- */
 // Встав сюди налаштування свого проєкту Firebase (Project settings → Your apps → Web).
 const FIREBASE_CONFIG={apiKey:'AIzaSyAHVWpKEeZxjIX98wlQTTD1JlFjuCCWM9c',authDomain:'training-programs-5602e.firebaseapp.com',projectId:'training-programs-5602e',storageBucket:'training-programs-5602e.firebasestorage.app',messagingSenderId:'913752877272',appId:'1:913752877272:web:83a44a72417559dde14fad'};
-Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.'});
-Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password',loadFail:'Could not load the service. Check your internet.'});
+Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.',gripA:'Перетягнути вправу',wkTn:'Тоннаж, кг',wkS:'Серія днів'});
+Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days'});
 let needLogin=false,started=false,seeded=false;
 const _render=render;
 render=function(){
