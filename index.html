@@ -125,7 +125,25 @@ ol{padding-left:20px;margin-bottom:8px}
 .hrow span:last-child{text-align:right}
 #warn{display:none;border-color:var(--red)}
 .nutrow{display:grid;grid-template-columns:minmax(110px,170px) auto;gap:8px;align-items:end;margin-top:8px}
-.nuthead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.nuthead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;padding-bottom:10px}
+.nutacts{display:flex;align-items:flex-start;gap:8px;flex:none}
+.nutcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.nutplain{margin:10px 0 4px;padding:0 2px}
+.nutact{min-height:34px;padding:4px 12px;font-size:13px;border-color:var(--cyan);color:var(--cyan);border-radius:20px;box-shadow:0 0 8px #22e4ff33}
+.nutdrums{grid-template-columns:repeat(2,minmax(0,1fr));max-width:260px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:16px;border-color:#22e4ff66;color:var(--text)}
+.perkg{font-style:normal;color:var(--green);font-size:11px;opacity:.9;white-space:nowrap}
+.nutsum .c-prot{color:var(--green)}
+.nutsum .c-fat{color:#ffcf5c}
+.nutsum .c-carb{color:var(--violet)}
+.ntab .nr.c-prot span:first-child{color:var(--green)}
+.ntab .nr.c-fat span:first-child{color:#ffcf5c}
+.ntab .nr.c-carb span:first-child{color:var(--violet)}
+.nutwater{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px}
+.nutwater b{font-variant-numeric:tabular-nums}
+.nutwater .row{margin-left:auto;gap:6px;flex-wrap:nowrap}
+.nutwater button{min-height:32px;height:32px;width:34px;padding:0;font-size:16px;line-height:1;border-radius:50%}
 .nuttl{font-size:18px;font-weight:700;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .nuthead .row{flex-wrap:nowrap;gap:6px}
 .nuthead .row button{min-height:34px;padding:4px 10px}
@@ -141,7 +159,10 @@ ol{padding-left:20px;margin-bottom:8px}
 .nutst .fl{font-size:15px;line-height:1}
 .nutst b{color:var(--text)}
 .nutemj{font-size:17px;line-height:1;margin-right:4px}
-.nutplus{min-height:32px;height:32px;width:32px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;font-weight:600}
+.nutplus{min-height:38px;height:38px;width:38px;padding:0 0 3px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;font-weight:600;border:1.5px solid var(--cyan);color:var(--cyan);background:radial-gradient(circle at 35% 30%,#22e4ff26,#0d1428);box-shadow:0 0 0 3px #22e4ff14,0 0 12px #22e4ff55;transition:.18s}
+.nutplus:hover{box-shadow:0 0 0 3px #22e4ff26,0 0 16px #22e4ffaa}
+.nutfold{min-height:30px;height:30px;width:30px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;border:1.5px solid #8b6cff88;color:var(--violet);background:#8b6cff14;box-shadow:0 0 8px #8b6cff33}
+.nutfold:hover{border-color:var(--violet);box-shadow:0 0 12px #8b6cff88}
 .mealn{border-top:1px solid var(--line);padding:6px 0 0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .nutend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}
 .nutring{display:flex;flex-direction:column;align-items:center;gap:5px}
@@ -164,11 +185,15 @@ ol{padding-left:20px;margin-bottom:8px}
 .meal .mname{font-weight:600;overflow-wrap:anywhere;min-width:0}
 .meal .mnut{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;margin-left:auto;text-align:right}
 .meal button{min-height:34px;padding:4px 10px}
-.mealrow{position:relative;padding-right:44px}
+.mealrow{position:relative;padding-right:84px;touch-action:pan-y;transition:transform .18s ease;background:transparent}
+.mealrow.swiping{transition:none}
+.mealrow.swipe-del{background:linear-gradient(90deg,transparent 50%,#ff5c8a33)}
 .mealrow .mnut{flex:1 1 100%;margin-left:0;text-align:left}
 .mealrow>button{position:absolute;right:0;top:6px;min-height:32px;padding:4px 8px}
+.mealrow>button[data-a="editmeal"]{right:44px}
 @media (max-width:480px){.nutrow{grid-template-columns:minmax(0,1fr) auto}.nutsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:400px){.nutweek .nar{width:20px}.nutday b{width:28px;height:28px;font-size:12px}}
+.nutsect.nutfold .mealrow{display:none}
 .foot{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0a1126}
 .foot label{margin-bottom:8px}
 .foot .accent{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
@@ -335,7 +360,7 @@ footLocal:'Дані зберігаються тільки в цьому брау
 exp:'⬇️ Зберегти копію',imp:'⬆️ Відновити з копії',replaceQ:'Замінити поточні записи даними з копії?',replaceBtn:'Замінити',restored:'Відновлено',badFile:'Це не файл копії щоденника',
 stLocal:'💾 Лише цей пристрій',stConn:'Підключення…',stLive:'🟢 Наживо',stSlow:'Немає зв’язку, зміни можуть не зберегтися',stErr:'Спільні дані недоступні',stRO:'👁 Лише перегляд',saveFail:'Не вдалося зберегти зміну',
 warn:'⚠️ Браузер не дає зберігати дані. Відкрий файл в іншому браузері або зроби резервну копію.',noDl:'Не вдалося зберегти файл',lastTime:'Минулого разу',wkTitle:'Останні 7 днів',wkW:'Тренувань',wkE:'Вправ виконано',wkM:'Днів без тренування',
-navNutr:'🍎 Харчування',food:'Продукт',foodPh:'Почни вводити назву…',grams:'Грами',dayTotal:'За день',kcal:'Калорії',prot:'Білки',fat:'Жири',carb:'Вуглеводи',g:'г',kcalShort:'ккал',ownFood:'+ Свій продукт',ownFoodT:'Свій продукт',fNameL:'Назва продукту',kcal100:'Калорії на 100 г',p100:'Білки на 100 г',f100:'Жири на 100 г',c100:'Вуглеводи на 100 г',noMeals:'За цей день ще немає записів.',pickFood:'Обери продукт зі списку',badNum:'Впиши число більше нуля',foodHint:'На 100 г: {0} ккал · Б {1} · Ж {2} · В {3}',delMealQ:'Видалити цей запис?',ownFoodsT:'Мої продукти',editFoodT:'Редагувати продукт',delFoodQ:'Видалити продукт «{0}»?',mealBreakfast:'Сніданок',mealLunch:'Обід',mealDinner:'Вечеря',snack:'Перекус',gripSn:'Перетягнути перекус',prevWeek:'Попередній тиждень',nextWeek:'Наступний тиждень',delSnackQ:'Видалити перекус і його страви?',streakL:'Серія записування їжі',daysRow:'днів поспіль',daysRow1:'день поспіль',daysRow2:'дні поспіль',rda:'РДНС',addMeal:'Додати продукт',mealAddT:'Додати до «{0}»',normT:'Добова норма',normKcal:'Калорії, ккал',normProt:'Білки, г',normFat:'Жири, г',normCarb:'Вуглеводи, г',saved:'Збережено',fiber:'Клітковина',sugar:'Цукор',na:'Натрій',mg:'Магній',k:'Калій',ca:'Кальцій',fe:'Залізо',mgU:'мг',fiber100:'Клітковина на 100 г, г',sugar100:'Цукор на 100 г, г',na100:'Натрій на 100 г, мг',mg100:'Магній на 100 г, мг',k100:'Калій на 100 г, мг',ca100:'Кальцій на 100 г, мг',fe100:'Залізо на 100 г, мг'},
+navNutr:'🍎 Харчування',food:'Продукт',foodPh:'Почни вводити назву…',grams:'Грами',dayTotal:'За день',kcal:'Калорії',prot:'Білки',fat:'Жири',carb:'Вуглеводи',g:'г',kcalShort:'ккал',ownFood:'+ Свій продукт',ownFoodT:'Свій продукт',fNameL:'Назва продукту',kcal100:'Калорії на 100 г',p100:'Білки на 100 г',f100:'Жири на 100 г',c100:'Вуглеводи на 100 г',noMeals:'За цей день ще немає записів.',pickFood:'Обери продукт зі списку',badNum:'Впиши число більше нуля',foodHint:'На 100 г: {0} ккал · Б {1} · Ж {2} · В {3}',delMealQ:'Видалити цей запис?',ownFoodsT:'Мої продукти',editFoodT:'Редагувати продукт',delFoodQ:'Видалити продукт «{0}»?',mealBreakfast:'Сніданок',mealLunch:'Обід',mealDinner:'Вечеря',snack:'Перекус',gripSn:'Перетягнути перекус',prevWeek:'Попередній тиждень',nextWeek:'Наступний тиждень',delSnackQ:'Видалити перекус і його страви?',streakL:'Серія записування їжі',daysRow:'днів поспіль',daysRow1:'день поспіль',daysRow2:'дні поспіль',rda:'РДНС',addMeal:'Додати продукт',mealAddT:'Додати до «{0}»',normT:'Добова норма',normKcal:'Калорії, ккал',normProt:'Білки, г',normFat:'Жири, г',normCarb:'Вуглеводи, г',saved:'Збережено',fiber:'Клітковина',sugar:'Цукор',na:'Натрій',mg:'Магній',k:'Калій',ca:'Кальцій',fe:'Залізо',mgU:'мг',fiber100:'Клітковина на 100 г, г',sugar100:'Цукор на 100 г, г',na100:'Натрій на 100 г, мг',mg100:'Магній на 100 г, мг',k100:'Калій на 100 г, мг',ca100:'Кальцій на 100 г, мг',fe100:'Залізо на 100 г, мг',likeYest:'Як учора',yestNone:'За попередній день немає записів',recent:'Останні продукти',editMealT:'Редагувати запис',amount:'Кількість',unit:'Одиниці',ml:'мл',perKg:'г/кг',water:'Вода',wkSumT:'Тижневий підсумок',wkLog:'Днів із записами',wkNorm:'Днів у нормі',avgD:'Середнє за день',setsT:'Мої набори страв',saveSet:'Зберегти набір',setNameL:'Назва набору',setSaved:'Набір збережено',delSetQ:'Видалити набір «{0}»?',setDel:'Набір видалено',foldList:'Згорнути список',openList:'Розгорнути список'},
 en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navPlan:'📅 Daily plan',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',toCoach:'🎽 Trainer',toClient:'👤 Client',cGym:'🏋️ Gym workout',cHome:'🏠 Home workout',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',newM:'+ Add measurement',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight, kg',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mArm:'Arm, cm',
 today:'Today',tomorrow:'Tomorrow',date:'Date',newW:'New workout card',noPlan:'Nothing planned for this day yet. Tap “+ New workout”.',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “New tab”.',
 ownTab:'New tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',lShort:'{0} left',written:'📝 Created',repeat:'📋 Repeat',
@@ -349,7 +374,7 @@ footLocal:'Data is stored only in this browser. Make a backup from time to time.
 exp:'⬇️ Save backup',imp:'⬆️ Restore from backup',replaceQ:'Replace current records with the backup?',replaceBtn:'Replace',restored:'Restored',badFile:'This is not a diary backup file',
 stLocal:'💾 This device only',stConn:'Connecting…',stLive:'🟢 Live',stSlow:'Can’t reach shared data, changes may not save',stErr:'Shared data unavailable',stRO:'👁 View only',saveFail:'Could not save the change',
 warn:'⚠️ The browser blocks saving data. Open the file in another browser or make a backup.',noDl:'Could not save the file',lastTime:'Last time',wkTitle:'Last 7 days',wkW:'Workouts',wkE:'Exercises done',wkM:'Days without a workout',
-navNutr:'🍎 Nutrition',food:'Food',foodPh:'Start typing a name…',grams:'Grams',dayTotal:'Day total',kcal:'Calories',prot:'Protein',fat:'Fat',carb:'Carbs',g:'g',kcalShort:'kcal',ownFood:'+ Own food',ownFoodT:'Own food',fNameL:'Food name',kcal100:'Calories per 100 g',p100:'Protein per 100 g',f100:'Fat per 100 g',c100:'Carbs per 100 g',noMeals:'No entries for this day yet.',pickFood:'Pick a food from the list',badNum:'Enter a number above zero',foodHint:'Per 100 g: {0} kcal · P {1} · F {2} · C {3}',delMealQ:'Delete this entry?',ownFoodsT:'My foods',editFoodT:'Edit food',delFoodQ:'Delete food “{0}”?',mealBreakfast:'Breakfast',mealLunch:'Lunch',mealDinner:'Dinner',snack:'Snack',gripSn:'Drag snack',prevWeek:'Previous week',nextWeek:'Next week',delSnackQ:'Delete the snack and its foods?',streakL:'Food logging streak',daysRow:'days in a row',rda:'RDI',addMeal:'Add food',mealAddT:'Add to “{0}”',normT:'Daily target',normKcal:'Calories, kcal',normProt:'Protein, g',normFat:'Fat, g',normCarb:'Carbs, g',saved:'Saved',fiber:'Fiber',sugar:'Sugar',na:'Sodium',mg:'Magnesium',k:'Potassium',ca:'Calcium',fe:'Iron',mgU:'mg',fiber100:'Fiber per 100 g, g',sugar100:'Sugar per 100 g, g',na100:'Sodium per 100 g, mg',mg100:'Magnesium per 100 g, mg',k100:'Potassium per 100 g, mg',ca100:'Calcium per 100 g, mg',fe100:'Iron per 100 g, mg'}
+navNutr:'🍎 Nutrition',food:'Food',foodPh:'Start typing a name…',grams:'Grams',dayTotal:'Day total',kcal:'Calories',prot:'Protein',fat:'Fat',carb:'Carbs',g:'g',kcalShort:'kcal',ownFood:'+ Own food',ownFoodT:'Own food',fNameL:'Food name',kcal100:'Calories per 100 g',p100:'Protein per 100 g',f100:'Fat per 100 g',c100:'Carbs per 100 g',noMeals:'No entries for this day yet.',pickFood:'Pick a food from the list',badNum:'Enter a number above zero',foodHint:'Per 100 g: {0} kcal · P {1} · F {2} · C {3}',delMealQ:'Delete this entry?',ownFoodsT:'My foods',editFoodT:'Edit food',delFoodQ:'Delete food “{0}”?',mealBreakfast:'Breakfast',mealLunch:'Lunch',mealDinner:'Dinner',snack:'Snack',gripSn:'Drag snack',prevWeek:'Previous week',nextWeek:'Next week',delSnackQ:'Delete the snack and its foods?',streakL:'Food logging streak',daysRow:'days in a row',rda:'RDI',addMeal:'Add food',mealAddT:'Add to “{0}”',normT:'Daily target',normKcal:'Calories, kcal',normProt:'Protein, g',normFat:'Fat, g',normCarb:'Carbs, g',saved:'Saved',fiber:'Fiber',sugar:'Sugar',na:'Sodium',mg:'Magnesium',k:'Potassium',ca:'Calcium',fe:'Iron',mgU:'mg',fiber100:'Fiber per 100 g, g',sugar100:'Sugar per 100 g, g',na100:'Sodium per 100 g, mg',mg100:'Magnesium per 100 g, mg',k100:'Potassium per 100 g, mg',ca100:'Calcium per 100 g, mg',fe100:'Iron per 100 g, mg',likeYest:'Like yesterday',yestNone:'No entries for the previous day',recent:'Recent foods',editMealT:'Edit entry',amount:'Amount',unit:'Unit',ml:'ml',perKg:'g/kg',water:'Water',wkSumT:'Weekly summary',wkLog:'Days logged',wkNorm:'Days on target',avgD:'Daily average',setsT:'My meal sets',saveSet:'Save set',setNameL:'Set name',setSaved:'Set saved',delSetQ:'Delete set “{0}”?',setDel:'Set deleted',foldList:'Collapse list',openList:'Expand list'}
 };
 
 // на 100 г: [укр. назва, англ. назва, ккал, білки, жири, вуглеводи, клітковина, цукор, натрій (мг), магній (мг), калій (мг), кальцій (мг), залізо (мг)]
@@ -654,7 +679,7 @@ function drumHTML(f,cur,opts,label,fmt){
  const idx=Math.max(0,list.indexOf(cur));
  return `<div class="drum" data-f="${f}" data-k="${idx}" role="listbox" aria-label="${esc(label)}">${list.map(v=>`<button type="button" data-v="${esc(v)}" class="${v===(cur||'')?'on':''}">${esc(v?(fmt?fmt(v):v):'—')}</button>`).join('')}</div>`;
 }
-function initDrums(){document.querySelectorAll('#main .drum').forEach(el=>{el.classList.remove('open');el._idx=+el.dataset.k||0;el.scrollTop=0;el.querySelectorAll('button').forEach(b=>{b.style.transform='';b.style.opacity=''})})}
+function initDrums(){document.querySelectorAll('.drum').forEach(el=>{el.classList.remove('open');el._idx=+el.dataset.k||0;el.scrollTop=0;el.querySelectorAll('button').forEach(b=>{b.style.transform='';b.style.opacity=''})})}
 function paintDrum(el){
  const btns=[...el.querySelectorAll('button')],c=el.scrollTop/36;
  btns.forEach((b,k)=>{const d=k-c,a=Math.max(-90,Math.min(90,d*30));b.style.transform=`rotateX(${-a}deg)`;b.style.opacity=Math.max(.2,1-Math.abs(d)*.28)});
@@ -668,7 +693,9 @@ function setDrum(el,idx){
  if(el._idx===idx)return;
  el._idx=idx;btns.forEach((b,k)=>b.classList.toggle('on',k===idx));
  const f=el.dataset.f;
- const ex=el.closest('[data-i]');if(!f||!ex)return;
+ const ex=el.closest('[data-i]');
+ if(!ex){const mf=el.closest('#modal form');if(mf&&f==='qty'||mf&&f==='unit')nutHint(mf);return}
+ if(!f)return;
  const it=data.items.find(x=>x.id===ex.dataset.i);if(!it)return;
  it[f]=btns[idx].dataset.v||'';persist('items',it,[f],300);
  if(f==='sets'||f==='sets2'){const x=f==='sets2'?'2':'',box=ex.querySelector(`.setlog[data-x="${x}"]`);if(box)box.outerHTML=logHTML(it,x)}
@@ -1003,8 +1030,10 @@ function mealName(m){
 }
 function nutHint(form){
  const el=form.querySelector('.nuthint');if(!el)return;
- const f=findFood(form.elements.food.value);
- el.textContent=f?t('foodHint',f.kcal,f.prot,f.fat,f.carb):'';
+ const f=findFood(form.elements.food.value);if(!f){el.textContent='';return}
+ const qEl=form.querySelector('.drum[data-f="qty"] button.on'),uEl=form.querySelector('.drum[data-f="unit"] button.on');
+ const q=Math.max(1,Math.round(numOf(qEl?qEl.dataset.v:'')||100)),u=uEl&&uEl.dataset.v==='ml'?'ml':'g';
+ el.textContent=t('foodHint',f.kcal,f.prot,f.fat,f.carb)+' · '+nutLine(foodNut(f,q))+' / '+q+' '+t(u);
 }
 const snackGap=s=>Math.max(0,Math.min(3,s.gap??3));
 const snackCmp=(a,b)=>snackGap(a)-snackGap(b)||((a.ord??0)-(b.ord??0))||((a.created||0)-(b.created||0));
@@ -1015,6 +1044,48 @@ function loadNorm(){
  return {...NORM};
 }
 let norm=loadNorm();
+const wKey=()=>KEY+'.water.'+role;
+function loadWater(){try{const o=JSON.parse(localStorage.getItem(wKey())||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+let water=loadWater();
+const setsKey=()=>KEY+'.msets.'+role;
+function loadSets(){try{const a=JSON.parse(localStorage.getItem(setsKey())||'[]');return Array.isArray(a)?a.filter(x=>x&&x.id&&Array.isArray(x.items)):[]}catch(e){return []}}
+let msets=loadSets(),nutFold={};
+function saveSets(){try{localStorage.setItem(setsKey(),JSON.stringify(msets))}catch(e){}}
+const DRUM_GR=[...Array.from({length:20},(_,k)=>String((k+1)*5)),'110','120','125','150','175','200','250','300','350','400','450','500','600','700','800','900','1000'];
+function bodyWeight(){
+ const ws=data.measures.filter(m=>m&&numOf(m.weight));
+ if(!ws.length)return null;
+ const before=ws.filter(m=>!nutDay||String(m.date||'')<=nutDay);
+ const src=(before.length?before:ws).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
+ return numOf(src[0].weight);
+}
+function addLikeYest(){
+ const src=nutShift(nutDay,-1),list=data.meals.filter(m=>m.date===src);
+ if(!list.length)return toast(t('yestNone'));
+ const known=new Set(nutSections().map(s=>s.key)),map={};let n=0;
+ list.sort((a,b)=>(a.created||0)-(b.created||0)).forEach(m=>{
+  let key=m.sec;
+  if(!known.has(key)){
+   if(!map[m.sec]){const s={id:uid(),date:nutDay,gap:3,ord:1,created:Date.now()};data.snacks.push(s);persist('snacks',s);map[m.sec]=s.id}
+   key=map[m.sec];
+  }
+  const c={...clean(m),id:uid(),date:nutDay,sec:key,unit:m.unit||'g',created:Date.now()+n++};
+  data.meals.push(c);persist('meals',c);
+ });
+ render();
+}
+function addSetTo(setId,key){
+ const set=msets.find(x=>x.id===setId);if(!set)return;
+ let sk=key;
+ if(sk==='__snack'){const s={id:uid(),date:nutDay,gap:3,ord:1,created:Date.now()};data.snacks.push(s);persist('snacks',s);sk=s.id}
+ const now=Date.now();
+ set.items.forEach((it,n)=>{
+  const m={id:uid(),date:nutDay,sec:sk,name:it.name,fid:it.fid||'',bi:it.bi??-1,grams:Math.max(1,+it.grams||100),unit:it.unit==='ml'?'ml':'g',created:now+n};
+  FOOD_KEYS.forEach(k=>m[k]=+it[k]||0);
+  data.meals.push(m);persist('meals',m);
+ });
+ close();render();
+}
 const EMO={breakfast:['🌅','🥇'],lunch:['☀️','🍗'],dinner:['🌙','🥩'],snack:['🥨','🥜']};
 const emoI=k=>(EMO[k]||EMO.snack)[role==='coach'?1:0];
 function nutSections(){
@@ -1041,7 +1112,7 @@ function macroRing(pctOf){
  const arcs=[['prot',34,'var(--green)'],['fat',25.5,'#ffcf5c'],['carb',17,'var(--violet)']];
  const seg=([k,r,c])=>{const C=2*Math.PI*r,p=Math.max(0,Math.min(100,+pctOf(k)||0));
   return `<circle class="tr" cx="40" cy="40" r="${r}" style="stroke-width:3.5"/><circle class="pr" cx="40" cy="40" r="${r}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p/100)).toFixed(1)}" style="stroke:${c};stroke-width:3.5"/>`};
- return `<div class="ring mring"><svg viewBox="0 0 80 80" aria-hidden="true"><g transform="rotate(-90 40 40)">${arcs.map(seg).join('')}</g></svg><div class="txt"><b>${Math.round(+pctOf('kcal')||0)}%</b><small>${esc(t('kcal'))}</small></div></div>`;
+ return `<div class="ring mring"><svg viewBox="0 0 80 80" aria-hidden="true"><g transform="rotate(-90 40 40)">${arcs.map(seg).join('')}</g></svg></div>`;
 }
 function ringHTML(pct,label){
  const C=2*Math.PI*34,p=Math.max(0,Math.min(100,+pct||0));
@@ -1051,35 +1122,50 @@ const nutIso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${
 const nutMonday=d=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
 const nutShift=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return nutIso(x)};
 const nutLine=m=>`${Math.round(+m.kcal||0)} ${t('kcalShort')} · ${t('prot')} ${rnd1(+m.prot||0)} · ${t('fat')} ${rnd1(+m.fat||0)} · ${t('carb')} ${rnd1(+m.carb||0)}`;
+function weekSumHTML(){
+ const mon=nutMonday(nutDay),ids=Array.from({length:7},(_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return nutIso(x)});
+ const by={};ids.forEach(d=>by[d]={meals:0,kcal:0,prot:0,fat:0,carb:0});
+ data.meals.forEach(m=>{const o=by[m.date];if(!o)return;o.meals++;['kcal','prot','fat','carb'].forEach(k=>o[k]+=+m[k]||0)});
+ const logged=ids.map(d=>by[d]).filter(o=>o.meals>0),n=logged.length||1;
+ const av=k=>Math.round(logged.reduce((s,o)=>s+o[k],0)/n);
+ const inNorm=logged.filter(o=>o.kcal<=norm.kcal*1.1).length;
+ const box=(l,v)=>`<div><span class="muted">${l}</span><br><b>${v}</b></div>`;
+ return `<div class="card"><h2>${t('wkSumT')}</h2><div class="nutsum">${box(t('wkLog'),logged.length+'/7')}${box(t('wkNorm'),inNorm+'/'+logged.length)}${box(t('avgD')+' · '+t('kcal'),av('kcal'))}${box(t('avgD')+' · '+t('prot'),rnd1(av('prot'))+' '+t('g'))}${box(t('avgD')+' · '+t('fat'),rnd1(av('fat'))+' '+t('g'))}${box(t('avgD')+' · '+t('carb'),rnd1(av('carb'))+' '+t('g'))}</div></div>`;
+}
 function nutritionHTML(){
  const secs=nutSections(),known=new Set(secs.map(s=>s.key));
  const meals=data.meals.filter(m=>m.date===nutDay).sort((a,b)=>(a.created||0)-(b.created||0));
  const secOf=m=>known.has(m.sec)?m.sec:'breakfast';
  const sum={};FOOD_KEYS.forEach(k=>sum[k]=0);
  meals.forEach(m=>FOOD_KEYS.forEach(k=>sum[k]+=+m[k]||0));
- const tot=(k,v,u)=>`<div><span class="muted">${t(k)}</span><br><b>${v}${u?' '+t(u):''}</b></div>`;
+ const tot=(k,v,u,cl)=>`<div><span class="muted ${cl||''}">${t(k)}</span><br><b>${v}${u?' '+t(u):''}</b></div>`;
  const mon=nutMonday(nutDay),days=Array.from({length:7},(_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return nutIso(x)});
- let h=`<div class="card"><h2>${t('navNutr')}</h2>
+ let h=`<div class="nutplain">
  <div class="nutweek"><button type="button" class="nar" data-a="nutmw" aria-label="${esc(t('prevWeek'))}">‹</button>${days.map(d=>`<button type="button" class="nutday${d===nutDay?' sel':''}${d===iso()?' today':''}" data-a="nutd" data-d="${d}" aria-label="${esc(nice(d))}"><b>${+d.slice(8)}</b><span>${esc(new Date(d+'T12:00').toLocaleDateString(loc(),{weekday:'short'}))}</span></button>`).join('')}<button type="button" class="nar" data-a="nutpw" aria-label="${esc(t('nextWeek'))}">›</button></div>
  <p class="nutst"><span class="fl">🔥</span>${esc(t('streakL'))}: <b>${nutStreak()}</b> ${esc(daysWord(nutStreak()))}</p>
- <div class="nutsum nutmain">${tot('prot',rnd1(sum.prot),'g')}${tot('fat',rnd1(sum.fat),'g')}${tot('carb',rnd1(sum.carb),'g')}${tot('kcal',Math.round(sum.kcal))}</div>
+ <div class="row" style="margin-top:8px"><button type="button" class="nutact" data-a="likeyest">${esc(t('likeYest'))}</button></div>
+ <div class="nutsum nutmain">${tot('prot',rnd1(sum.prot),'g','c-prot')}${tot('fat',rnd1(sum.fat),'g','c-fat')}${tot('carb',rnd1(sum.carb),'g','c-carb')}${tot('kcal',Math.round(sum.kcal))}</div>
  <datalist id="dl-food">${foodNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div><div id="nutsecs">`;
  for(const sec of secs){
   const list=meals.filter(m=>secOf(m)===sec.key);
   const mk={};FOOD_KEYS.forEach(k=>mk[k]=0);list.forEach(m=>FOOD_KEYS.forEach(k=>mk[k]+=+m[k]||0));
-  const kc=Math.round(mk.kcal),go=Math.round(mk.kcal/norm.kcal*100);
+  const kc=Math.round(mk.kcal),go=Math.round(mk.kcal/norm.kcal*100),fold=!!nutFold[sec.key];
   const grip=sec.snack?`<button type="button" class="grip sgrip" data-a="grip" title="${esc(t('gripSn'))}" aria-label="${esc(t('gripSn'))}">⠿</button>`:'';
-  h+=`<article class="card nutsect" data-sec="${esc(sec.key)}" data-kind="${esc(sec.kind)}"><div class="nuthead"><span class="nuttl"><span class="nutemj">${emoI(sec.kind)}</span>${esc(sec.label)} <span class="muted">${kc} ${t('kcalShort')}</span></span><span class="row">${grip}<button type="button" class="nutplus" data-a="mealadd" data-sec="${esc(sec.key)}" data-label="${esc(sec.label)}" title="${esc(t('addMeal'))}" aria-label="${esc(t('addMeal'))}">+</button></span></div>
-  ${list.map(m=>`<div class="meal mealrow" data-meal="${esc(m.id)}"><span class="mname">${esc(mealName(m))} · ${esc(m.grams)} ${t('g')}</span><span class="mnut">${nutLine(m)}</span><button type="button" class="danger" data-a="delmeal" data-id="${esc(m.id)}" aria-label="${esc(t('delMealQ'))}">🗑️</button></div>`).join('')}
-  <div class="mealn">${t('prot')} ${rnd1(mk.prot)} · ${t('fat')} ${rnd1(mk.fat)} · ${t('carb')} ${rnd1(mk.carb)} ${t('g')} · ${t('rda')} ${go}%</div></article>`;
+  const foldBtn=list.length?`<button type="button" class="nutfold" data-a="nutfold" data-sec="${esc(sec.key)}" title="${esc(t(fold?'openList':'foldList'))}" aria-label="${esc(t(fold?'openList':'foldList'))}" aria-expanded="${fold?'false':'true'}">${fold?'▸':'▾'}</button>`:'';
+  h+=`<article class="card nutsect${fold?' nutfold':''}" data-sec="${esc(sec.key)}" data-kind="${esc(sec.kind)}"><div class="nuthead"><span class="nuttl"><span class="nutemj">${emoI(sec.kind)}</span>${esc(sec.label)} <span class="muted">${kc} ${t('kcalShort')}</span></span><span class="nutacts">${grip}<span class="nutcol"><button type="button" class="nutplus" data-a="mealadd" data-sec="${esc(sec.key)}" data-label="${esc(sec.label)}" title="${esc(t('addMeal'))}" aria-label="${esc(t('addMeal'))}">+</button>${foldBtn}</span></span></div>
+  ${list.map(m=>`<div class="meal mealrow" data-meal="${esc(m.id)}"><span class="mname">${esc(mealName(m))} · ${esc(m.grams)} ${t(m.unit==='ml'?'ml':'g')}</span><span class="mnut">${nutLine(m)}</span><button type="button" data-a="editmeal" title="${esc(t('editMealT'))}" aria-label="${esc(t('editMealT'))}">✏️</button><button type="button" class="danger" data-a="delmeal" data-id="${esc(m.id)}" aria-label="${esc(t('delMealQ'))}">🗑️</button></div>`).join('')}
+  <div class="mealn">${t('prot')} ${rnd1(mk.prot)} · ${t('fat')} ${rnd1(mk.fat)} · ${t('carb')} ${rnd1(mk.carb)} ${t('g')} · ${t('rda')} ${go}%${list.length?` <button type="button" class="nutact" data-a="saveset" data-sec="${esc(sec.key)}">💾 ${esc(t('saveSet'))}</button>`:''}</div></article>`;
  }
  h+='</div>';
  if(data.foods.length)h+=`<div class="card"><h2>${t('ownFoodsT')}</h2>${data.foods.map(x=>`<div class="meal"><span class="mname">${esc(x.name)}</span><span class="mnut">${t('foodHint',+x.kcal||0,+x.prot||0,+x.fat||0,+x.carb||0)}</span><button data-a="editfood" data-id="${esc(x.id)}" title="${esc(t('editFoodT'))}" aria-label="${esc(t('editFoodT'))}">✏️</button><button class="danger" data-a="delfood" data-id="${esc(x.id)}" title="${esc(t('delFoodQ',x.name))}" aria-label="${esc(t('delFoodQ',x.name))}">🗑️</button></div>`).join('')}</div>`;
  const pctOf=k=>(k==='kcal'?sum.kcal/norm.kcal*100:(sum[k]||0)/(norm[k]||1)*100);
+ const bw=bodyWeight(),wml=Math.max(0,+water[nutDay]||0);
  h+=`<div class="card"><h2 class="nutdd">${t('dayTotal')} · ${nice(nutDay)}<button type="button" class="nutedit" data-a="normedit" title="${esc(t('normT'))}" aria-label="${esc(t('normT'))}">✏️</button></h2>
-  <div class="nutend"><div class="nutring">${macroRing(pctOf)}<div class="nutpct">${t('prot')} ${Math.round(pctOf('prot'))}% · ${t('fat')} ${Math.round(pctOf('fat'))}% · ${t('carb')} ${Math.round(pctOf('carb'))}%</div></div>
-  <div class="ntab">${['prot','fat','carb','kcal'].map(k=>`<div class="nr"><span>${t(k)}</span><span>${k==='kcal'?Math.round(sum.kcal)+' / '+norm.kcal+' '+t('kcalShort'):rnd1(sum[k])+' / '+norm[k]+' '+t('g')}</span><span>${Math.round(pctOf(k))}%</span></div>`).join('')}</div></div>
-  <div class="nutsum">${tot('fiber',rnd1(sum.fiber),'g')}${tot('sugar',rnd1(sum.sugar),'g')}${tot('na',Math.round(sum.na),'mgU')}${tot('mg',Math.round(sum.mg),'mgU')}${tot('k',Math.round(sum.k),'mgU')}${tot('ca',Math.round(sum.ca),'mgU')}${tot('fe',rnd1(sum.fe),'mgU')}</div></div>`;
+  <div class="nutend"><div class="nutring">${macroRing(pctOf)}</div>
+  <div class="ntab">${['prot','fat','carb','kcal'].map(k=>`<div class="nr c-${k}"><span>${t(k)}${k==='prot'&&bw?` <i class="perkg">${rnd1(sum.prot/bw)} ${esc(t('perKg'))}</i>`:''}</span><span>${k==='kcal'?Math.round(sum.kcal)+' / '+norm.kcal+' '+t('kcalShort'):rnd1(sum[k])+' / '+norm[k]+' '+t('g')}</span><span>${Math.round(pctOf(k))}%</span></div>`).join('')}</div></div>
+  <div class="nutsum">${tot('fiber',rnd1(sum.fiber),'g')}${tot('sugar',rnd1(sum.sugar),'g')}${tot('na',Math.round(sum.na),'mgU')}${tot('mg',Math.round(sum.mg),'mgU')}${tot('k',Math.round(sum.k),'mgU')}${tot('ca',Math.round(sum.ca),'mgU')}${tot('fe',rnd1(sum.fe),'mgU')}</div>
+  <div class="nutwater"><span>💧 ${esc(t('water'))}</span><b>${wml} / 2000 ${esc(t('ml'))}</b><span class="row"><button type="button" data-a="water" data-v="-250" aria-label="−250 ${esc(t('ml'))}">−</button><button type="button" data-a="water" data-v="250" aria-label="+250 ${esc(t('ml'))}">+</button></span></div></div>`;
+ h+=weekSumHTML();
  return h;
 }
 function foodModal(title,x){
@@ -1102,15 +1188,23 @@ function normModal(){
   toast(t('saved'));
  },t('save'),{check:v=>{if(['kcal','prot','fat','carb'].some(k=>!(numOf(v[k])>0))){toast(t('badNum'));return false}}});
 }
-function mealSheet(key,label){
- const m=$('#modal');
- m.innerHTML=`<form data-form="meal" data-sec="${esc(key)}" role="dialog" aria-modal="true" aria-label="${esc(t('mealAddT',label))}"><h2>${esc(label)}</h2>
- <label>${t('food')}<input type="text" name="food" list="dl-food" placeholder="${esc(t('foodPh'))}" autocomplete="off" required maxlength="80"></label>
- <label>${t('grams')}<input type="number" name="grams" inputmode="numeric" min="1" max="5000" step="1" value="100" required></label>
- <p class="muted nuthint" style="margin-top:6px"></p>
- <div class="row" style="margin-top:14px"><button class="primary">${t('add')}</button><button type="button" data-a="newfood">${t('ownFood')}</button><button type="button" data-close>${t('cancel')}</button></div></form>`;
+function mealSheet(key,label,editId){
+ const ed=editId?data.meals.find(m=>m.id===editId):null;
+ const unit=ed&&ed.unit==='ml'?'ml':'g',qty=ed?String(+ed.grams||100):'100';
+ const rec=[],seen=new Set();
+ [...data.meals].sort((a,b)=>(b.created||0)-(a.created||0)).forEach(m=>{const n=mealName(m);if(!seen.has(normName(n))){seen.add(normName(n));rec.push(n)}});
+ const recs=rec.slice(0,8),m=$('#modal');
+ m.innerHTML=`<form data-form="meal" data-sec="${esc(key)}"${ed?` data-edit="${esc(ed.id)}"`:''} role="dialog" aria-modal="true" aria-label="${esc(ed?t('editMealT'):t('mealAddT',label))}"><h2>${esc(ed?t('editMealT'):label)}</h2>
+ <label>${t('food')}<input type="text" name="food" list="dl-food" placeholder="${esc(t('foodPh'))}" autocomplete="off" required maxlength="80" value="${ed?esc(mealName(ed)):''}"></label>
+ ${recs.length?`<p class="muted" style="margin-top:8px">${esc(t('recent'))}</p><div class="chips">${recs.map(n=>`<button type="button" data-a="pickrecent" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
+ ${msets.length?`<p class="muted" style="margin-top:8px">${esc(t('setsT'))}</p><div class="chips">${msets.map(s=>`<button type="button" data-a="addset" data-id="${esc(s.id)}" data-sec="${esc(key)}">${esc(s.name)} · ${s.items.length}</button>`).join('')}</div>`:''}
+ <div class="fields nutdrums"><label>${t('amount')}${drumHTML('qty',qty,DRUM_GR,t('amount'))}</label><label>${t('unit')}${drumHTML('unit',unit,['g','ml'],t('unit'),v=>t(v))}</label></div>
+ <p class="muted nuthint" style="margin-top:8px"></p>
+ <div class="row" style="margin-top:14px"><button class="primary">${ed?t('save'):t('add')}</button>${ed?'':`<button type="button" data-a="newfood">${t('ownFood')}</button>`}<button type="button" data-close>${t('cancel')}</button></div></form>`;
  modalPrev=document.activeElement;
  m.classList.add('open');
+ initDrums();
+ nutHint(m.querySelector('form'));
  m.querySelector('input').focus();
 }
 
@@ -1144,7 +1238,7 @@ function setRole(r){
  for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
  unsubs.forEach(f=>f());unsubs=[];
    seeded=false;data={tabs:[],workouts:[],items:[],measures:[],meals:[],foods:[],snacks:[]};tab='legs';view='tabs';group='all';sub='all';query=''; progEx='';progSel={};loadFolded();
- document.body.classList.toggle('coach',role==='coach');norm=loadNorm();
+ document.body.classList.toggle('coach',role==='coach');norm=loadNorm();water=loadWater();msets=loadSets();nutFold={};
  if(db)startCloud();else{loadLocal();render()}
 }
 
@@ -1213,6 +1307,20 @@ document.addEventListener('click',e=>{
   case 'nutmw':nutDay=nutShift(nutDay,-7);return render();
   case 'nutpw':nutDay=nutShift(nutDay,7);return render();
   case 'mealadd':mealSheet(d.sec,d.label||t('snack'));return;
+  case 'editmeal':{const id=b.closest('[data-meal]').dataset.meal,m=data.meals.find(x=>x.id===id);if(!m)break;const k=b.closest('.nutsect').dataset.kind,s=NUTSEC.find(x=>x[0]===k);mealSheet(b.closest('.nutsect').dataset.sec,s?t(s[1]):t('snack'),id);return}
+  case 'nutfold':nutFold[d.sec]=!nutFold[d.sec];return render();
+  case 'likeyest':addLikeYest();return;
+  case 'water':{const v=+d.v||0;water[nutDay]=Math.max(0,(+water[nutDay]||0)+v);try{localStorage.setItem(wKey(),JSON.stringify(water))}catch(e){}return render()}
+  case 'pickrecent':{const f=document.querySelector('#modal form');if(f&&f.elements.food){f.elements.food.value=d.v||'';nutHint(f)}return}
+  case 'addset':addSetTo(d.id,d.sec||'breakfast');return;
+  case 'saveset':{
+   const known=new Set(nutSections().map(s=>s.key)),secOf=m=>known.has(m.sec)?m.sec:'breakfast';
+   const items=data.meals.filter(m=>m.date===nutDay&&secOf(m)===d.sec).sort((a,b)=>(a.created||0)-(b.created||0)).map(m=>{const o={name:mealName(m),fid:m.fid||'',bi:m.bi??-1,grams:+m.grams||0,unit:m.unit==='ml'?'ml':'g'};FOOD_KEYS.forEach(k=>o[k]=+m[k]||0);return o});
+   if(!items.length)break;
+   const sec=nutSections().find(s=>s.key===d.sec);
+   modal(t('saveSet'),[{n:'name',l:t('setNameL'),v:sec?sec.label:t('snack')}],v=>{msets.push({id:uid(),name:v.name.trim(),items,created:Date.now()});saveSets();toast(t('setSaved'))});
+   break}
+  case 'delset':{const x=msets.find(y=>y.id===d.id);if(!x)break;modal(t('delSetQ',x.name),[],()=>{msets=msets.filter(y=>y.id!==d.id);saveSets();toast(t('setDel'))},t('delBtn'));break}
   case 'normedit':normModal();return;
   case 'export':doExport();break;
   case 'import':$('#file').click();break;
@@ -1236,11 +1344,18 @@ document.addEventListener('submit',e=>{
  }
  if(e.target.dataset.form==='meal'){
   e.preventDefault();
-  const form=e.target,sec=form.dataset.sec||'breakfast',v=Object.fromEntries(new FormData(form)),f=findFood(v.food),g=Math.max(1,numOf(v.grams)||100);
+  const form=e.target,sec=form.dataset.sec||'breakfast',v=Object.fromEntries(new FormData(form)),f=findFood(v.food);
+  const qEl=form.querySelector('.drum[data-f="qty"] button.on'),uEl=form.querySelector('.drum[data-f="unit"] button.on');
+  const g=Math.max(1,Math.round(numOf(qEl?qEl.dataset.v:'')||100)),unit=uEl&&uEl.dataset.v==='ml'?'ml':'g';
   if(!f){toast(t('pickFood'));const el=form.elements.food;if(el)el.focus();return}
+  const ed=form.dataset.edit?data.meals.find(m=>m.id===form.dataset.edit):null;
+  if(ed){
+   Object.assign(ed,{name:f.name,fid:f.fid||'',bi:f.bi??-1,grams:g,unit,...foodNut(f,g)});
+   persist('meals',ed,['name','fid','bi','grams','unit',...FOOD_KEYS]);toast(t('saved'));close();render();return;
+  }
   let key=sec;
   if(sec==='__snack'){const s={id:uid(),date:nutDay,gap:3,ord:1,created:Date.now()};data.snacks.push(s);persist('snacks',s);key=s.id}
-  const m={id:uid(),date:nutDay,sec:key,name:f.name,fid:f.fid||'',bi:f.bi??-1,grams:g,...foodNut(f,g),created:Date.now()};
+  const m={id:uid(),date:nutDay,sec:key,name:f.name,fid:f.fid||'',bi:f.bi??-1,grams:g,unit,...foodNut(f,g),created:Date.now()};
   data.meals.push(m);persist('meals',m);toast(t('added'));close();render();return;
  }
  if(e.target.dataset.form!=='item')return;
@@ -1501,6 +1616,41 @@ if(window.PointerEvent){
  document.addEventListener('contextmenu',e=>{if(sdrag)e.preventDefault()});
  document.addEventListener('click',e=>{if(Date.now()-slastDrop<350){e.stopPropagation();e.preventDefault()}},true);
 }
+/* ---------- Свайп вліво для видалення страви ---------- */
+let msw=null;
+document.addEventListener('pointerdown',e=>{
+ if(e.isPrimary===false||(e.button!==undefined&&e.button!==0))return;
+ const row=e.target.closest('.mealrow');if(!row||e.target.closest('button'))return;
+ msw={row,pid:e.pointerId,sx:e.clientX,sy:e.clientY,dx:0,on:false};
+});
+document.addEventListener('pointermove',e=>{
+ if(!msw||e.pointerId!==msw.pid)return;
+ const dx=e.clientX-msw.sx,dy=e.clientY-msw.sy;
+ if(!msw.on){
+  if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){msw=null;rowReset();return}
+  if(dx<-8){msw.on=true;msw.row.classList.add('swiping')}else return;
+ }
+ if(e.cancelable)e.preventDefault();
+ msw.dx=Math.max(-110,Math.min(0,dx));
+ msw.row.style.transform=`translateX(${msw.dx}px)`;
+ msw.row.classList.toggle('swipe-del',msw.dx<-50);
+});
+let mswLast=0;
+function mswEnd(del){
+ if(!msw)return;const s=msw;msw=null;
+ if(!s.on)return;
+ s.row.classList.remove('swiping');
+ if(del&&s.dx<-50){
+  mswLast=Date.now();
+  s.row.style.transform='translateX(-110%)';
+  const id=s.row.dataset.meal;
+  setTimeout(()=>{const m=data.meals.find(x=>x.id===id);if(m)deleteWithUndo([['meals',m]])},170);
+ }else{s.row.style.transform='';s.row.classList.remove('swipe-del')}
+}
+function rowReset(){document.querySelectorAll('.mealrow.swiping').forEach(r=>{r.classList.remove('swiping','swipe-del');r.style.transform=''})}
+document.addEventListener('pointerup',e=>{if(msw&&e.pointerId===msw.pid)mswEnd(true)});
+document.addEventListener('pointercancel',e=>{if(msw&&e.pointerId===msw.pid)mswEnd(false)});
+document.addEventListener('click',e=>{if(Date.now()-mswLast<350){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){close();setDrawer(false);return}
  if(e.key!=='Tab')return;
