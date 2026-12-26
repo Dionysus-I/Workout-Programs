@@ -285,6 +285,7 @@ search:'🔍 Пошук вправи або тренажера',all:'Усі',saf
 footLocal:'Дані зберігаються тільки в цьому браузері. Час від часу роби резервну копію.',footCloud:'Дані зберігаються у спільній базі. Тренер і клієнт бачать зміни одне одного наживо.',
 exp:'⬇️ Зберегти копію',imp:'⬆️ Відновити з копії',replaceQ:'Замінити поточні записи даними з копії?',replaceBtn:'Замінити',restored:'Відновлено',badFile:'Це не файл копії щоденника',
 stLocal:'💾 Лише цей пристрій',stConn:'Підключення…',stLive:'🟢 Наживо',stSlow:'Немає зв’язку, зміни можуть не зберегтися',stErr:'Спільні дані недоступні',stRO:'👁 Лише перегляд',saveFail:'Не вдалося зберегти зміну',
+dOn:'онлайн',dOff:'офлайн',dCache:'кеш',dMiss:'без відповіді',dNone:'немає',
 warn:'⚠️ Браузер не дає зберігати дані. Відкрий файл в іншому браузері або зроби резервну копію.',noDl:'Не вдалося зберегти файл',lastTime:'Минулого разу',wkTitle:'Останні 7 днів',wkW:'Тренувань',wkE:'Вправ виконано',wkM:'Днів без тренування'},
 en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navPlan:'📅 Daily plan',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',toCoach:'🎽 Trainer',toClient:'👤 Client',cGym:'🏋️ Gym workout',cHome:'🏠 Home workout',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',newM:'+ Add measurement',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight, kg',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mArm:'Arm, cm',
 today:'Today',tomorrow:'Tomorrow',date:'Date',newW:'New workout card',noPlan:'Nothing planned for this day yet. Tap “+ New workout”.',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “New tab”.',
@@ -298,6 +299,7 @@ search:'🔍 Search exercise or machine',all:'All',safe:'Start light. Stop if yo
 footLocal:'Data is stored only in this browser. Make a backup from time to time.',footCloud:'Data is stored in a shared database. Trainer and client see each other’s changes live.',
 exp:'⬇️ Save backup',imp:'⬆️ Restore from backup',replaceQ:'Replace current records with the backup?',replaceBtn:'Replace',restored:'Restored',badFile:'This is not a diary backup file',
 stLocal:'💾 This device only',stConn:'Connecting…',stLive:'🟢 Live',stSlow:'Can’t reach shared data, changes may not save',stErr:'Shared data unavailable',stRO:'👁 View only',saveFail:'Could not save the change',
+dOn:'online',dOff:'offline',dCache:'cache',dMiss:'no reply',dNone:'none',
 warn:'⚠️ The browser blocks saving data. Open the file in another browser or make a backup.',noDl:'Could not save the file',lastTime:'Last time',wkTitle:'Last 7 days',wkW:'Workouts',wkE:'Exercises done',wkM:'Days without a workout'}
 };
 
@@ -433,6 +435,12 @@ function deleteWithUndo(list){
 }
 
 let unsubs=[],cloudTimer=null,retryTimer=null,retryStep=0,cloudHooks=false,errCode='';
+/* ТИМЧАСОВА ДІАГНОСТИКА */
+let diagGot={},diagCache={};
+function diagText(){
+ const cache=COLS.filter(c=>diagCache[c]).map(colName),miss=COLS.filter(c=>!diagGot[c]).map(colName);
+ return `${t(navigator.onLine===false?'dOff':'dOn')}; ${t('dCache')}: ${cache.length?cache.join(', '):t('dNone')}; ${t('dMiss')}: ${miss.length?miss.join(', '):t('dNone')}`;
+}
 function cloudStop(){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
 function cloudWait(){
  clearTimeout(cloudTimer);
@@ -465,12 +473,11 @@ function cloudReconnect(){
 }
 function startCloud(){
  clearTimeout(retryTimer);retryTimer=null;
- errCode='';
+ errCode='';diagGot={};diagCache={};
  status='connecting';renderStatus();
  cloudStop();
  cloudWait();
  if(!cloudHooks){cloudHooks=true;window.addEventListener('online',cloudWake);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloudWake()})}
- const got={};
  COLS.forEach(col=>{
   unsubs.push(db.collection(colName(col)).onSnapshot({includeMetadataChanges:true},snap=>{
    const pm=new Map(data[col].map(x=>[x.id,x]));
@@ -483,9 +490,10 @@ function startCloud(){
    Object.keys(pend).forEach(k=>{const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);if(c===colName(col)&&pend[k].full&&!have.has(id)&&pm.has(id))next.push(pm.get(id))});
    data[col]=next;
    if(col==='tabs')sortTabs();
-   if(!snap.metadata.fromCache){got[col]=true;if(got.tabs&&got.workouts&&got.items){clearTimeout(cloudTimer);retryStep=0;if(status==='connecting'||status==='slow')status=readOnly?'ro':'live';seedTabs()}}
+   diagCache[col]=!!snap.metadata.fromCache;
+   if(!snap.metadata.fromCache){diagGot[col]=true;if(diagGot.tabs&&diagGot.workouts&&diagGot.items){clearTimeout(cloudTimer);retryStep=0;if(status==='connecting'||status==='slow')status=readOnly?'ro':'live';seedTabs()}}
    softRender();
-  },e=>{if(col==='measures')return;console.warn('firestore listener failed',colName(col),e&&e.code);status='error';errCode=(e&&(e.code||e.message))||'';renderStatus();cloudRetry()}));
+  },e=>{diagGot[col]=true;if(col==='measures')return;console.warn('firestore listener failed',colName(col),e&&e.code);status='error';errCode=(e&&(e.code||e.message))||'';renderStatus();cloudRetry()}));
  });
 }
 
@@ -638,7 +646,7 @@ function renderStatus(){
  const el=$('#status');
  const map={local:['stLocal',''],connecting:['stConn',''],live:['stLive','live'],slow:['stSlow','bad'],error:['stErr','bad'],ro:['stRO','']};
  const [k,c]=map[status]||map.local;
- if(el){el.textContent=t(k)+(status==='error'&&errCode?` (${errCode})`:'');el.className='pill '+c}
+ if(el){el.textContent=t(k)+(status==='error'&&errCode?` (${errCode})`:'')+(status==='error'||status==='slow'?` · ${diagText()}`:'');el.className='pill '+c}
  const dot=$('#conn');
  if(dot){dot.className='conn '+(c==='live'?'live':c==='bad'?'bad':'');dot.title=t(k);dot.setAttribute('aria-label',t(k))}
 }
