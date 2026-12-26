@@ -174,9 +174,9 @@ ol{padding-left:20px;margin-bottom:8px}
 .nutplus:active{transform:scale(.93)}
 .nutfold{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid #8b6cff77;color:var(--violet);background:#8b6cff14;box-shadow:0 0 8px #8b6cff26;transition:border-color .18s,box-shadow .18s}
 .nutfold .ic{width:15px;height:15px;transition:transform .2s ease}
-.nutsect:not(.nutfold) .nutfold .ic{transform:rotate(180deg)}
+.nutsect:not(.folded) .nutfold .ic{transform:rotate(180deg)}
 .nutfold:hover{border-color:var(--violet);box-shadow:0 0 11px #8b6cff77}
-.mealn{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;border-top:1px solid var(--line);padding:6px 0 0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mealn{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .mealn .msum{flex:1 1 auto;min-width:0}
 .mealn .mfolds{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
 .nutend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}
@@ -215,7 +215,7 @@ ol{padding-left:20px;margin-bottom:8px}
 .msact:active{filter:brightness(.9)}
 @media (max-width:480px){.nutrow{grid-template-columns:minmax(0,1fr) auto}.nutsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:400px){.nutweek .nar{width:20px}.nutday b{width:28px;height:28px;font-size:12px}}
-.nutsect.nutfold .mealrow{display:none}
+.nutsect.folded .mealrow{display:none}
 .foot{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0a1126}
 .foot label{margin-bottom:8px}
 .foot .accent{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
@@ -1192,9 +1192,9 @@ function nutritionHTML(){
   const kc=Math.round(mk.kcal),go=Math.round(mk.kcal/norm.kcal*100),fold=!!nutFold[sec.key];
   const grip=sec.snack?`<button type="button" class="grip sgrip" data-a="grip" title="${esc(t('gripSn'))}" aria-label="${esc(t('gripSn'))}">⠿</button>`:'';
   const foldBtn=list.length?`<button type="button" class="nutfold" data-a="nutfold" data-sec="${esc(sec.key)}" title="${esc(t(fold?'openList':'foldList'))}" aria-label="${esc(t(fold?'openList':'foldList'))}" aria-expanded="${fold?'false':'true'}">${svgI('chev')}</button>`:'';
-  h+=`<article class="card nutsect${fold?' nutfold':''}" data-sec="${esc(sec.key)}" data-kind="${esc(sec.kind)}"><div class="nuthead"><span class="nuttl"><span class="nutemj">${emoI(sec.kind)}</span>${esc(sec.label)} <span class="muted">${kc} ${t('kcalShort')}</span></span><span class="nutacts">${grip}<button type="button" class="nutplus" data-a="mealadd" data-sec="${esc(sec.key)}" data-label="${esc(sec.label)}" title="${esc(t('addMeal'))}" aria-label="${esc(t('addMeal'))}">${svgI('plus')}</button></span></div>
-  ${list.map(m=>`<div class="mwrap" data-meal="${esc(m.id)}"><div class="msacts"><button type="button" class="msact medit" data-a="editmeal" title="${esc(t('editMealT'))}" aria-label="${esc(t('editMealT'))}">${svgI('pen')}<span>${esc(t('editBtn'))}</span></button><button type="button" class="msact mdel" data-a="delmeal" data-id="${esc(m.id)}" aria-label="${esc(t('delMealQ'))}">${svgI('trash')}<span>${esc(t('delBtn'))}</span></button></div><div class="meal mealrow"><span class="mname">${esc(mealName(m))} · ${esc(m.grams)} ${t(m.unit==='ml'?'ml':'g')}</span><span class="mnut">${nutLine(m)}</span></div></div>`).join('')}
-  <div class="mealn"><span class="msum">${t('prot')} ${rnd1(mk.prot)} · ${t('fat')} ${rnd1(mk.fat)} · ${t('carb')} ${rnd1(mk.carb)} ${t('g')} · ${t('rda')} ${go}%</span><span class="mfolds">${list.length?`<button type="button" class="nutact" data-a="saveset" data-sec="${esc(sec.key)}">${svgI('save')} ${esc(t('saveSet'))}</button>`:''}${foldBtn}</span></div></article>`;
+  h+=`<article class="card nutsect${fold?' folded':''}" data-sec="${esc(sec.key)}" data-kind="${esc(sec.kind)}"><div class="nuthead"><span class="nuttl"><span class="nutemj">${emoI(sec.kind)}</span>${esc(sec.label)} <span class="muted">${kc} ${t('kcalShort')}</span></span><span class="nutacts">${grip}<button type="button" class="nutplus" data-a="mealadd" data-sec="${esc(sec.key)}" data-label="${esc(sec.label)}" title="${esc(t('addMeal'))}" aria-label="${esc(t('addMeal'))}">${svgI('plus')}</button></span></div>
+  <div class="mealn"><span class="msum">${t('prot')} ${rnd1(mk.prot)} · ${t('fat')} ${rnd1(mk.fat)} · ${t('carb')} ${rnd1(mk.carb)} ${t('g')} · ${t('rda')} ${go}%</span><span class="mfolds">${list.length?`<button type="button" class="nutact" data-a="saveset" data-sec="${esc(sec.key)}">${svgI('save')} ${esc(t('saveSet'))}</button>`:''}${foldBtn}</span></div>
+  ${list.map(m=>`<div class="mwrap" data-meal="${esc(m.id)}"><div class="msacts"><button type="button" class="msact medit" data-a="editmeal" title="${esc(t('editMealT'))}" aria-label="${esc(t('editMealT'))}">${svgI('pen')}<span>${esc(t('editBtn'))}</span></button><button type="button" class="msact mdel" data-a="delmeal" data-id="${esc(m.id)}" aria-label="${esc(t('delMealQ'))}">${svgI('trash')}<span>${esc(t('delBtn'))}</span></button></div><div class="meal mealrow"><span class="mname">${esc(mealName(m))} · ${esc(m.grams)} ${t(m.unit==='ml'?'ml':'g')}</span><span class="mnut">${nutLine(m)}</span></div></div>`).join('')}</article>`;
  }
  h+=`</div>`;
  if(data.foods.length)h+=`<div class="card"><h2>${t('ownFoodsT')}</h2>${data.foods.map(x=>`<div class="meal"><span class="mname">${esc(x.name)}</span><span class="mnut">${t('foodHint',+x.kcal||0,+x.prot||0,+x.fat||0,+x.carb||0)}</span><button data-a="editfood" data-id="${esc(x.id)}" title="${esc(t('editFoodT'))}" aria-label="${esc(t('editFoodT'))}">${svgI('pen')}</button><button class="danger" data-a="delfood" data-id="${esc(x.id)}" title="${esc(t('delFoodQ',x.name))}" aria-label="${esc(t('delFoodQ',x.name))}">${svgI('trash')}</button></div>`).join('')}</div>`;
