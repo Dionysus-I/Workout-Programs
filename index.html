@@ -169,6 +169,8 @@ ol{padding-left:20px;margin-bottom:8px}
 .nutst .fl{display:inline-flex;line-height:1}
 .nutst .fl .ic{width:16px;height:16px;color:#ffcf5c;filter:drop-shadow(0 0 3px #ffcf5c77)}
 .nutst b{color:var(--text)}
+.nutst.lit .fl .ic{animation:flame 1.3s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes flame{0%,100%{transform:scale(1) rotate(-2deg);opacity:1}25%{transform:scale(1.12,1.06) rotate(3deg);opacity:.9}50%{transform:scale(.96,1.04) rotate(-3deg)}75%{transform:scale(1.08,1.1) rotate(2deg);opacity:.95}}
 .nutemj{display:inline-flex;line-height:1;margin-right:3px;color:var(--cyan)}
 .nutemj .ic{width:19px;height:19px;display:block;filter:drop-shadow(0 0 3px currentColor)}
 .nutsect[data-kind="lunch"] .nutemj{color:#ffcf5c}
@@ -248,6 +250,14 @@ body.lock{overflow:hidden}
 .ditem{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;min-height:48px;font-size:16px;padding:10px 14px;background:var(--card2)}
 .dlab{display:inline-flex;align-items:center;gap:10px;min-width:0}
 .dic{display:inline-flex;line-height:1;color:var(--cyan)}
+.dic.k-tabs{color:#22e4ff}
+.dic.k-progress{color:#38f5a4}
+.dic.k-measure{color:#ffcf5c}
+.dic.k-nutrition{color:#ff5c5c}
+.dic.k-lib{color:#8b6cff}
+.dic.k-menu{color:#6ea8ff}
+.dic.k-coach{color:#ff9a3d}
+.dic.k-client{color:#e879f9}
 .dic .ic{width:19px;height:19px;display:block;filter:drop-shadow(0 0 3px currentColor)}
 .dsep{border-top:1px solid var(--line);margin:2px 0}
 .dout{margin-top:auto}
@@ -807,10 +817,10 @@ const navTxt=k=>t(k).replace(/^[^\p{L}\p{N}]+/u,'');
 const drawerHTML=()=>`
  <div class="dh">${titleHTML()}<p class="muted">${esc(t(role==='coach'?'subCoach':'sub'))}</p></div>
  <span id="status" class="pill"></span>
- <nav class="dnav">${[['tabs','navTabs','dumb'],['progress','navProgress','chart'],['measure','navMeasure','ruler'],['nutrition','navNutr',''],['lib','navLib','book']].map(([v,k,ic])=>`<button class="ditem ${view===v?'on':''}" data-view="${v}">${ic?`<span class="dlab"><span class="dic">${svgI(ic)}</span><span>${esc(navTxt(k))}</span></span>`:esc(t(k))}</button>`).join('')}</nav>
+ <nav class="dnav">${[['tabs','navTabs','dumb'],['progress','navProgress','chart'],['measure','navMeasure','ruler'],['nutrition','navNutr','apple'],['lib','navLib','book']].map(([v,k,ic])=>`<button class="ditem ${view===v?'on':''}" data-view="${v}"><span class="dlab"><span class="dic k-${v}">${svgI(ic)}</span><span>${esc(navTxt(k))}</span></span></button>`).join('')}</nav>
  <div class="dsep"></div>
- ${isTrainer?`<button class="ditem" data-role="${role==='coach'?'client':'coach'}"><span class="dlab"><span class="dic">${svgI(role==='coach'?'user':'whistle')}</span><span>${esc(navTxt(role==='coach'?'toClient':'toCoach'))}</span></span></button><div class="dsep"></div>`:''}
- <button class="ditem" id="bSet" aria-expanded="${setOpen}"><span class="dlab"><span class="dic">${svgI('gear')}</span><span>${esc(navTxt('navMenu'))}</span></span><span>${setOpen?'▾':'▸'}</span></button>
+ ${isTrainer?`<button class="ditem" data-role="${role==='coach'?'client':'coach'}"><span class="dlab"><span class="dic k-${role==='coach'?'client':'coach'}">${svgI(role==='coach'?'user':'whistle')}</span><span>${esc(navTxt(role==='coach'?'toClient':'toCoach'))}</span></span></button><div class="dsep"></div>`:''}
+ <button class="ditem" id="bSet" aria-expanded="${setOpen}"><span class="dlab"><span class="dic k-menu">${svgI('gear')}</span><span>${esc(navTxt('navMenu'))}</span></span><span>${setOpen?'▾':'▸'}</span></button>
  ${setOpen?`<div class="dsub"><button class="ditem" data-a="export">${t('exp')}</button><button class="ditem" data-a="import">${t('imp')}</button></div>`:''}
  <input type="file" id="file" accept=".json" hidden>
  ${db?`<button class="ditem danger dout" id="bOut">${t('signOut')}</button>`:''}`;
@@ -1126,7 +1136,8 @@ ruler:'<path d="M3 8.5h18a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.
 book:'<path d="M12 6.5C10.3 5.2 7.8 4.5 4.5 4.5v13c3.3 0 5.8.7 7.5 2 1.7-1.3 4.2-2 7.5-2v-13c-3.3 0-5.8.7-7.5 2z"/><path d="M12 6.5v13"/>',
 gear:'<path d="M10.0 4.7 L10.3 2.2 L13.7 2.2 L14.0 4.7 L15.7 5.4 L17.7 3.8 L20.2 6.3 L18.6 8.3 L19.3 10.0 L21.8 10.3 L21.8 13.7 L19.3 14.0 L18.6 15.7 L20.2 17.7 L17.7 20.2 L15.7 18.6 L14.0 19.3 L13.7 21.8 L10.3 21.8 L10.0 19.3 L8.3 18.6 L6.3 20.2 L3.8 17.7 L5.4 15.7 L4.7 14.0 L2.2 13.7 L2.2 10.3 L4.7 10.0 L5.4 8.3 L3.8 6.3 L6.3 3.8 L8.3 5.4 Z"/><circle cx="12" cy="12" r="3.3"/>',
 whistle:'<circle cx="9.2" cy="14.4" r="5.4"/><circle cx="9.2" cy="14.4" r="1.5"/><path d="M14.2 12.4H21v3.4h-6.6"/>',
-user:'<circle cx="12" cy="8" r="3.9"/><path d="M4.6 20.4c0-3.5 3.3-6 7.4-6s7.4 2.5 7.4 6"/>'};
+user:'<circle cx="12" cy="8" r="3.9"/><path d="M4.6 20.4c0-3.5 3.3-6 7.4-6s7.4 2.5 7.4 6"/>',
+apple:'<path d="M12 8.2C10.3 6.7 6.7 6.7 5 9.3c-1.7 2.6-.9 7 1.4 9.5 1.1 1.3 2.3 1.6 3.2 1.3.9-.3 1.5-.5 2.4-.5s1.5.2 2.4.5c.9.3 2.1 0 3.2-1.3 2.3-2.5 3.1-6.9 1.4-9.5-1.7-2.6-5.3-2.6-7-1.1z"/><path d="M12 8.2c0-2 1-3.7 3-4.6.2 2-.9 3.9-3 4.6z"/>'};
 const svgI=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
 const EMO={breakfast:['rise','egg'],lunch:['sun','drum'],dinner:['moon','steak'],snack:['cookie','pretzel']};
 const emoI=k=>svgI((EMO[k]||EMO.snack)[role==='coach'?1:0]);
@@ -1183,9 +1194,10 @@ function nutritionHTML(){
  const tot=(k,v,u,cl)=>`<div><span class="muted ${cl||''}">${t(k)}</span><br><b>${v}${u?' '+t(u):''}</b></div>`;
  const mon=nutMonday(nutDay),days=Array.from({length:7},(_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return nutIso(x)});
  const sl=nutSlide;nutSlide=0;const slc=sl>0?' sl-r':sl<0?' sl-l':'';
+ const stk=nutStreak();
  let h=`<div class="nutplain">
  <div class="nutweek${slc}"><button type="button" class="nar" data-a="nutmw" aria-label="${esc(t('prevWeek'))}">‹</button>${days.map(d=>`<button type="button" class="nutday${d===nutDay?' sel':''}${d===iso()?' today':''}" data-a="nutd" data-d="${d}" aria-label="${esc(nice(d))}"><b>${+d.slice(8)}</b><span>${esc(new Date(d+'T12:00').toLocaleDateString(loc(),{weekday:'short'}))}</span></button>`).join('')}<button type="button" class="nar" data-a="nutpw" aria-label="${esc(t('nextWeek'))}">›</button></div>
- <p class="nutst"><span class="fl">${svgI('flame')}</span>${esc(t('streakL'))}: <b>${nutStreak()}</b> ${esc(daysWord(nutStreak()))}</p>
+ <p class="nutst${stk?' lit':''}"><span class="fl">${svgI('flame')}</span>${esc(t('streakL'))}: <b>${stk}</b> ${esc(daysWord(stk))}</p>
 
  <div class="nutsum nutmain${slc}">${tot('prot',rnd1(sum.prot),'g')}${tot('fat',rnd1(sum.fat),'g')}${tot('carb',rnd1(sum.carb),'g')}${tot('kcal',Math.round(sum.kcal))}</div>
  <datalist id="dl-food">${foodNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div><div id="nutsecs"${slc?` class="${slc.trim()}"`:''}>`;
