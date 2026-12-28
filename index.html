@@ -653,22 +653,28 @@ function deleteWithUndo(list){
  });
 }
 
-let unsubs=[],cloudTimer=null,retryTimer=null,retryStep=0,cloudHooks=false,migrated=false;
-async function migrateLegacy(){
- if(!isOwner()||!db||!authUid||viewUid||migrated)return;migrated=true;
- try{
-  let any=false;
-  for(const [dir,pre] of [['client_',''],['coach_','coach_']]){
-   if(!(await db.collection('users/'+authUid+'/'+dir+'tabs').limit(1).get()).empty)continue;
-   const snaps=await Promise.all(COLS.map(c=>db.collection(pre+c).get().catch(()=>null)));
-   if(!snaps[0]||snaps[0].empty)continue;
-   for(let i=0;i<COLS.length;i++){
-    if(!snaps[i])continue;
-    for(const d of snaps[i].docs){await db.doc('users/'+authUid+'/'+dir+COLS[i]+'/'+d.id).set(d.data());any=true}
+let unsubs=[],cloudTimer=null,retryTimer=null,retryStep=0,cloudHooks=false,migP=null;
+function migrateLegacy(){
+ if(!isOwner()||!db||!authUid||viewUid)return Promise.resolve();
+ if(!migP)migP=(async()=>{
+  let done=false;
+  try{
+   const pf=await db.doc('users/'+authUid).get();
+   if(pf.exists&&pf.data().legacyMigrated){done=true;return}
+   let any=false;
+   for(const [dir,pre] of [['client_',''],['coach_','coach_']]){
+    const lt=await db.collection(pre+'tabs').get();
+    if(lt.empty)continue;
+    const snaps=await Promise.all(COLS.map(c=>db.collection(pre+c).get()));
+    for(let i=0;i<COLS.length;i++)for(const d of snaps[i].docs){await db.doc('users/'+authUid+'/'+dir+COLS[i]+'/'+d.id).set(d.data());any=true}
    }
-  }
-  if(any)toast(t('migrated'));
- }catch(e){migrated=false}
+   await db.doc('users/'+authUid).set({legacyMigrated:true},{merge:true});
+   done=true;
+   if(any)toast(t('migrated'));
+  }catch(e){toast(t('migFail'))}
+  finally{if(!done)migP=null}
+ })();
+ return migP;
 }
 function cloudStop(){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
 function cloudWait(){
@@ -1880,8 +1886,8 @@ window.addEventListener('storage',e=>{if(!db&&e.key===dkey()&&e.newValue){const 
 /* ---------- Запуск (Firebase) ---------- */
 // Встав сюди налаштування свого проєкту Firebase (Project settings → Your apps → Web).
 const FIREBASE_CONFIG={apiKey:'AIzaSyAHVWpKEeZxjIX98wlQTTD1JlFjuCCWM9c',authDomain:'training-programs-5602e.firebaseapp.com',projectId:'training-programs-5602e',storageBucket:'training-programs-5602e.firebasestorage.app',messagingSenderId:'913752877272',appId:'1:913752877272:web:83a44a72417559dde14fad'};
-Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.',gripA:'Перетягнути вправу',wkTn:'Тоннаж, кг',wkS:'Серія днів',forgot:'Забув пароль',resetNeedEmail:'Впиши пошту, щоб відновити пароль',resetSent:'Лист для відновлення пароля надіслано на {0}',resetFail:'Не вдалося надіслати лист. Спробуй пізніше.',renEx:'Перейменувати вправу',exNameL:'Назва вправи',exName2L:'Назва другої вправи',editMT:'Редагувати замір',histT:'Історія тренувань',signUp:'Зареєструватися',regHint:'Новий користувач? Впиши пошту і пароль та натисни «Зареєструватися».',emailUsed:'Ця пошта вже зареєстрована',emailBad:'Некоректна пошта',regFail:'Не вдалося зареєструватися. Спробуй пізніше.',passShort:'Пароль має містити щонайменше 6 символів',chpass:'Змінити пароль',curPass:'Поточний пароль',newPass:'Новий пароль',repPass:'Повтори новий пароль',passWrong:'Неправильний поточний пароль',passMismatch:'Нові паролі не збігаються',passChanged:'Пароль змінено',passFail:'Не вдалося змінити пароль. Спробуй пізніше.',goalT:'Ціль і бажана вага',curW:'Зараз, кг',targW:'Бажана вага, кг',goalSel:'Що хочеш?',gLose:'Схуднути',gGain:'Набрати мʼязову масу',gRelief:'Підсушитися (стати рельєфним)',gFit:'ЗФП (загальна фізична підготовка)',goalOut:'БЖВ і калорії на день: {0} ккал · Б {1} г · Ж {2} г · В {3} г',goalNow:'Ціль: {0} · бажана вага: {1} кг',goalSaved:'Ціль збережено',migrated:'Дані перенесено в твій акаунт',myCodeT:'Мій код тренера',codeHint:'Передай цей код клієнту. Клієнт впише його в застосунок.',noClients:'Клієнтів ще немає.',clientOf:'Клієнт: {0}',back:'← Назад',joinT:'Код тренера',joinHint:'Впиши код, який дав тренер, щоб підключитися.',codeL:'Код',joinB:'Підключитися',codeBad:'Код не знайдено',joinFail:'Не вдалося підключитися. Спробуй пізніше.'});
-Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days',forgot:'Forgot password',resetNeedEmail:'Enter your email to reset the password',resetSent:'Password reset email sent to {0}',resetFail:'Could not send the email. Try later.',renEx:'Rename exercise',exNameL:'Exercise name',exName2L:'Second exercise name',editMT:'Edit measurement',histT:'Workout history',signUp:'Sign up',regHint:'New user? Enter your email and password and tap “Sign up”.',emailUsed:'This email is already registered',emailBad:'Invalid email',regFail:'Could not sign up. Try later.',passShort:'Password must have at least 6 characters',chpass:'Change password',curPass:'Current password',newPass:'New password',repPass:'Repeat new password',passWrong:'Wrong current password',passMismatch:'New passwords do not match',passChanged:'Password changed',passFail:'Could not change the password. Try later.',goalT:'Goal and target weight',curW:'Now, kg',targW:'Target weight, kg',goalSel:'What do you want?',gLose:'Lose weight',gGain:'Gain muscle mass',gRelief:'Get lean (definition)',gFit:'General fitness',goalOut:'Daily calories and macros: {0} kcal · P {1} g · F {2} g · C {3} g',goalNow:'Goal: {0} · target weight: {1} kg',goalSaved:'Goal saved',migrated:'Your data moved to your account',myCodeT:'My trainer code',codeHint:'Give this code to your client. The client enters it in the app.',noClients:'No clients yet.',clientOf:'Client: {0}',back:'← Back',joinT:'Trainer code',joinHint:'Enter the code from your trainer to connect.',codeL:'Code',joinB:'Connect',codeBad:'Code not found',joinFail:'Could not connect. Try later.'});
+Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.',gripA:'Перетягнути вправу',wkTn:'Тоннаж, кг',wkS:'Серія днів',forgot:'Забув пароль',resetNeedEmail:'Впиши пошту, щоб відновити пароль',resetSent:'Лист для відновлення пароля надіслано на {0}',resetFail:'Не вдалося надіслати лист. Спробуй пізніше.',renEx:'Перейменувати вправу',exNameL:'Назва вправи',exName2L:'Назва другої вправи',editMT:'Редагувати замір',histT:'Історія тренувань',signUp:'Зареєструватися',regHint:'Новий користувач? Впиши пошту і пароль та натисни «Зареєструватися».',emailUsed:'Ця пошта вже зареєстрована',emailBad:'Некоректна пошта',regFail:'Не вдалося зареєструватися. Спробуй пізніше.',passShort:'Пароль має містити щонайменше 6 символів',chpass:'Змінити пароль',curPass:'Поточний пароль',newPass:'Новий пароль',repPass:'Повтори новий пароль',passWrong:'Неправильний поточний пароль',passMismatch:'Нові паролі не збігаються',passChanged:'Пароль змінено',passFail:'Не вдалося змінити пароль. Спробуй пізніше.',goalT:'Ціль і бажана вага',curW:'Зараз, кг',targW:'Бажана вага, кг',goalSel:'Що хочеш?',gLose:'Схуднути',gGain:'Набрати мʼязову масу',gRelief:'Підсушитися (стати рельєфним)',gFit:'ЗФП (загальна фізична підготовка)',goalOut:'БЖВ і калорії на день: {0} ккал · Б {1} г · Ж {2} г · В {3} г',goalNow:'Ціль: {0} · бажана вага: {1} кг',goalSaved:'Ціль збережено',migrated:'Дані перенесено в твій акаунт',migFail:'Не вдалося перенести старі дані. Перевір правила доступу.',myCodeT:'Мій код тренера',codeHint:'Передай цей код клієнту. Клієнт впише його в застосунок.',noClients:'Клієнтів ще немає.',clientOf:'Клієнт: {0}',back:'← Назад',joinT:'Код тренера',joinHint:'Впиши код, який дав тренер, щоб підключитися.',codeL:'Код',joinB:'Підключитися',codeBad:'Код не знайдено',joinFail:'Не вдалося підключитися. Спробуй пізніше.'});
+Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days',forgot:'Forgot password',resetNeedEmail:'Enter your email to reset the password',resetSent:'Password reset email sent to {0}',resetFail:'Could not send the email. Try later.',renEx:'Rename exercise',exNameL:'Exercise name',exName2L:'Second exercise name',editMT:'Edit measurement',histT:'Workout history',signUp:'Sign up',regHint:'New user? Enter your email and password and tap “Sign up”.',emailUsed:'This email is already registered',emailBad:'Invalid email',regFail:'Could not sign up. Try later.',passShort:'Password must have at least 6 characters',chpass:'Change password',curPass:'Current password',newPass:'New password',repPass:'Repeat new password',passWrong:'Wrong current password',passMismatch:'New passwords do not match',passChanged:'Password changed',passFail:'Could not change the password. Try later.',goalT:'Goal and target weight',curW:'Now, kg',targW:'Target weight, kg',goalSel:'What do you want?',gLose:'Lose weight',gGain:'Gain muscle mass',gRelief:'Get lean (definition)',gFit:'General fitness',goalOut:'Daily calories and macros: {0} kcal · P {1} g · F {2} g · C {3} g',goalNow:'Goal: {0} · target weight: {1} kg',goalSaved:'Goal saved',migrated:'Your data moved to your account',migFail:'Could not move the old data. Check the access rules.',myCodeT:'My trainer code',codeHint:'Give this code to your client. The client enters it in the app.',noClients:'No clients yet.',clientOf:'Client: {0}',back:'← Back',joinT:'Trainer code',joinHint:'Enter the code from your trainer to connect.',codeL:'Code',joinB:'Connect',codeBad:'Code not found',joinFail:'Could not connect. Try later.'});
 let needLogin=false,started=false,seeded=false,planReady=false;
 const _render=render;
 render=function(){
@@ -2007,7 +2013,7 @@ document.addEventListener('click',e=>{
     Promise.resolve(p).catch(()=>{}).then(()=>loadPlan()).then(loadAux).then(()=>{if(mode!=='client'||linkData)startCloud();render()});
    }
    render();
-  }else{isTrainer=false;authUid='';myEmail='';mode='client';viewUid='';myCode='';clients=[];linkData=null;migrated=false;started=false;planReady=false;needLogin=true;render()}
+  }else{isTrainer=false;authUid='';myEmail='';mode='client';viewUid='';myCode='';clients=[];linkData=null;migP=null;started=false;planReady=false;needLogin=true;render()}
  });
 })();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{
