@@ -525,7 +525,7 @@ let csub='gym';try{if(localStorage.getItem(LK+'.csub')==='home')csub='home'}catc
 const langKey=()=>LK+(role==='coach'?'.coach':'');
 let lang='uk';try{lang=localStorage.getItem(langKey())==='en'?'en':'uk'}catch(e){}
 const dkey=()=>role==='coach'?KEY+'.coach':KEY;
-const colName=col=>'users/'+(viewUid||authUid)+'/'+(viewUid?'client':(mode==='trainer'?'coach':'client'))+'/'+col;
+const colName=col=>'users/'+(viewUid||authUid)+'/'+(viewUid?'client_':(mode==='trainer'?'coach_':'client_'))+col;
 const t=(k,...a)=>{let s=I[lang][k]??I.uk[k]??k;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -658,13 +658,13 @@ async function migrateLegacy(){
  if(!isOwner()||!db||!authUid||viewUid||migrated)return;migrated=true;
  try{
   let any=false;
-  for(const [dir,pre] of [['client',''],['coach','coach_']]){
-   if(!(await db.collection('users/'+authUid+'/'+dir+'/tabs').limit(1).get()).empty)continue;
+  for(const [dir,pre] of [['client_',''],['coach_','coach_']]){
+   if(!(await db.collection('users/'+authUid+'/'+dir+'tabs').limit(1).get()).empty)continue;
    const snaps=await Promise.all(COLS.map(c=>db.collection(pre+c).get().catch(()=>null)));
    if(!snaps[0]||snaps[0].empty)continue;
    for(let i=0;i<COLS.length;i++){
     if(!snaps[i])continue;
-    for(const d of snaps[i].docs){await db.doc('users/'+authUid+'/'+dir+'/'+COLS[i]+'/'+d.id).set(d.data());any=true}
+    for(const d of snaps[i].docs){await db.doc('users/'+authUid+'/'+dir+COLS[i]+'/'+d.id).set(d.data());any=true}
    }
   }
   if(any)toast(t('migrated'));
