@@ -514,11 +514,11 @@ const FOODS=[
 
 const KEY='trainingDiary.v2',OLD='trainingDiary.v1',LK='trainingDiary.lang';
 const $=s=>document.querySelector(s);
-const TRAINER_EMAIL='ibraimhelden@gmail.com';let isTrainer=false,authUid='',myEmail='';
+const TRAINER_EMAILS=['ibraimhelden@gmail.com','milapaliy@gmail.com'];let isTrainer=false,authUid='',myEmail='';
 const MODES=['user','plus','trainer','client'];let mode='client',viewUid='',myCode='',clients=[],linkData=null;
 const ALLOWED={user:['tabs','measure','nutrition'],plus:['tabs','progress','measure','nutrition','lib'],client:['tabs','progress','measure','nutrition'],trainer:['tabs','progress','measure','nutrition','lib']};
 const canView=v=>(ALLOWED[mode]||ALLOWED.user).includes(v);
-const isOwner=()=>String(myEmail||'').toLowerCase()===TRAINER_EMAIL;
+const isOwner=()=>TRAINER_EMAILS.includes(String(myEmail||'').toLowerCase());
 const genCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
 let role='client';try{if(localStorage.getItem(LK+'.role')==='coach')role='coach'}catch(e){}
 let csub='gym';try{if(localStorage.getItem(LK+'.csub')==='home')csub='home'}catch(e){}
