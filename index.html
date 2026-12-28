@@ -514,13 +514,18 @@ const FOODS=[
 
 const KEY='trainingDiary.v2',OLD='trainingDiary.v1',LK='trainingDiary.lang';
 const $=s=>document.querySelector(s);
-const TRAINER_EMAIL='ibraimhelden@gmail.com';let isTrainer=false;
+const TRAINER_EMAIL='ibraimhelden@gmail.com';let isTrainer=false,authUid='',myEmail='';
+const MODES=['user','plus','trainer','client'];let mode='client',viewUid='',myCode='',clients=[],linkData=null;
+const ALLOWED={user:['tabs','measure','nutrition'],plus:['tabs','progress','measure','nutrition','lib'],client:['tabs','progress','measure','nutrition'],trainer:['tabs','progress','measure','nutrition','lib']};
+const canView=v=>(ALLOWED[mode]||ALLOWED.user).includes(v);
+const isOwner=()=>String(myEmail||'').toLowerCase()===TRAINER_EMAIL;
+const genCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
 let role='client';try{if(localStorage.getItem(LK+'.role')==='coach')role='coach'}catch(e){}
 let csub='gym';try{if(localStorage.getItem(LK+'.csub')==='home')csub='home'}catch(e){}
 const langKey=()=>LK+(role==='coach'?'.coach':'');
 let lang='uk';try{lang=localStorage.getItem(langKey())==='en'?'en':'uk'}catch(e){}
 const dkey=()=>role==='coach'?KEY+'.coach':KEY;
-const colName=col=>role==='coach'?'coach_'+col:col;
+const colName=col=>'users/'+(viewUid||authUid)+'/'+(viewUid?'client':(mode==='trainer'?'coach':'client'))+'/'+col;
 const t=(k,...a)=>{let s=I[lang][k]??I.uk[k]??k;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -648,7 +653,23 @@ function deleteWithUndo(list){
  });
 }
 
-let unsubs=[],cloudTimer=null,retryTimer=null,retryStep=0,cloudHooks=false;
+let unsubs=[],cloudTimer=null,retryTimer=null,retryStep=0,cloudHooks=false,migrated=false;
+async function migrateLegacy(){
+ if(!isOwner()||!db||!authUid||viewUid||migrated)return;migrated=true;
+ try{
+  let any=false;
+  for(const [dir,pre] of [['client',''],['coach','coach_']]){
+   if(!(await db.collection('users/'+authUid+'/'+dir+'/tabs').limit(1).get()).empty)continue;
+   const snaps=await Promise.all(COLS.map(c=>db.collection(pre+c).get().catch(()=>null)));
+   if(!snaps[0]||snaps[0].empty)continue;
+   for(let i=0;i<COLS.length;i++){
+    if(!snaps[i])continue;
+    for(const d of snaps[i].docs){await db.doc('users/'+authUid+'/'+dir+'/'+COLS[i]+'/'+d.id).set(d.data());any=true}
+   }
+  }
+  if(any)toast(t('migrated'));
+ }catch(e){migrated=false}
+}
 function cloudStop(){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
 function cloudWait(){
  clearTimeout(cloudTimer);
@@ -694,11 +715,11 @@ function startCloud(){
     if(p&&old)(p.full?Object.keys(old):[...p.fields]).forEach(f=>{o[f]=old[f]});
     return o;
    });
-   const have=new Set(next.map(x=>x.id));
-   Object.keys(pend).forEach(k=>{const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);if(c===colName(col)&&pend[k].full&&!have.has(id)&&pm.has(id))next.push(pm.get(id))});
+   const have=new Set(next.map(x=>x.id)),base=colName(col)+'/';
+   Object.keys(pend).forEach(k=>{if(!k.startsWith(base))return;const id=k.slice(base.length);if(pend[k].full&&!have.has(id)&&pm.has(id))next.push(pm.get(id))});
    data[col]=next;
    if(col==='tabs')sortTabs();
-   if(!snap.metadata.fromCache){got[col]=true;if(got.tabs&&got.workouts&&got.items){clearTimeout(cloudTimer);retryStep=0;if(status==='connecting'||status==='slow')status=readOnly?'ro':'live';seedTabs()}}
+   if(!snap.metadata.fromCache){got[col]=true;if(got.tabs&&got.workouts&&got.items){clearTimeout(cloudTimer);retryStep=0;if(status==='connecting'||status==='slow')status=readOnly?'ro':'live';migrateLegacy().then(()=>seedTabs())}}
    softRender();
   },e=>{if(col==='measures'||col==='meals'||col==='foods'||col==='snacks')return;console.warn('firestore listener failed',colName(col),e&&e.code);status='error';renderStatus();cloudRetry()}));
  });
@@ -778,6 +799,7 @@ const weightKind=n=>{
  return 'cable';
 };
 const fieldsHTML=(i,x)=>{
+ if(mode==='client')return '';
  const kind=weightKind(x==='2'?i.name2:i.name),free=kind!=='cable',ws=kind==='db'?DRUM_DB:kind==='bar'?DRUM_BAR:DRUM_W,as=free?DRUM_ADD_F:DRUM_ADD_M;
  return `<div class="fields dr">
  <label>${t('sets')}${drumHTML('sets'+x,i['sets'+x],DRUM_SET,t('sets'))}</label>
@@ -799,7 +821,7 @@ function accCtl(name,val,field){
 }
 function itemHTML(i,n){
  const meta=`<p class="muted">${t('added')} ${stamp(i.created)}${i.doneAt?' · '+t('doneAt')+' '+stamp(i.doneAt):''}</p>`;
- const acc=(name,val,field)=>`<label class="accl">${esc(accLabel(name))}${accCtl(name,val,field)}</label>`;
+ const acc=(name,val,field)=>mode==='client'?'':`<label class="accl">${esc(accLabel(name))}${accCtl(name,val,field)}</label>`;
  const body=i.ss
   ?`<div class="name"><span class="num">${n}</span><span class="badge">${t('superset')}</span></div>${meta}
     <div class="part"><div class="pname"><b>A</b>${esc(i.name)}</div>${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${logHTML(i,'')} ${prevHint(i.name,i.id,i.wid)}</div>
@@ -814,7 +836,7 @@ function workoutHTML(w){
  const s=stats([w]),id=esc(w.id),its=itemsOf(w.id),fold=!!its.length&&((s.all&&!s.left)||its.length===1);
  return `<article class="card ${s.all&&!s.left?'complete':''}${fold?' canfold':''}${fold&&folded.has(w.id)?' fold':''}" data-w="${id}">
  <div class="head"><div><h2><span class="hico">${svgI(tabIcon(w.tab))}</span>${esc(wTitle(w))}</h2><p class="muted">📂 ${esc(tabName(T(w.tab)))} · 📅 ${nice(w.date)}<br>${t('written')}: ${stamp(w.created)}</p></div>
- <div class="row">${isTrainer?`<button data-a="edit" title="${esc(t('editT'))}" aria-label="${esc(t('editT'))}">✏️</button>`:''}<button data-a="copy" title="${esc(t('repT'))}" aria-label="${esc(t('repT'))}">${t('repeat')}</button>${isTrainer?`<button class="danger" data-a="delw" title="${esc(t('delT'))}" aria-label="${esc(t('delT'))}">🗑️</button>`:''}${progress([w])}</div></div>
+ <div class="row">${isTrainer?`<button data-a="edit" title="${esc(t('editT'))}" aria-label="${esc(t('editT'))}">✏️</button>`:''}${mode==='client'?'':`<button data-a="copy" title="${esc(t('repT'))}" aria-label="${esc(t('repT'))}">${t('repeat')}</button>`}${isTrainer?`<button class="danger" data-a="delw" title="${esc(t('delT'))}" aria-label="${esc(t('delT'))}">🗑️</button>`:''}${progress([w])}</div></div>
  ${its.map((i,n)=>itemHTML(i,n+1)).join('')}
  <form class="add" data-form="item">
      <input type="text" id="n1-${id}" name="n1" list="dl-${id}" placeholder="${esc(t('addPh'))}" maxlength="100" autocomplete="off">
@@ -833,9 +855,9 @@ const navTxt=k=>t(k).replace(/^[^\p{L}\p{N}]+/u,'');
 const drawerHTML=()=>`
  <div class="dh">${titleHTML()}<p class="muted">${esc(t(role==='coach'?'subCoach':'sub'))}</p></div>
  <span id="status" class="pill"></span>
- <nav class="dnav">${[['tabs','navTabs','dumb'],['progress','navProgress','chart'],['measure','navMeasure','ruler'],['nutrition','navNutr','apple'],['lib','navLib','book']].map(([v,k,ic])=>`<button class="ditem ${view===v?'on':''}" data-view="${v}"><span class="dlab"><span class="dic k-${v}">${svgI(ic)}</span><span>${esc(navTxt(k))}</span></span></button>`).join('')}</nav>
+ <nav class="dnav">${[['tabs','navTabs','dumb'],['progress','navProgress','chart'],['measure','navMeasure','ruler'],['nutrition','navNutr','apple'],['lib','navLib','book']].filter(([v])=>canView(v)).map(([v,k,ic])=>`<button class="ditem ${view===v?'on':''}" data-view="${v}"><span class="dlab"><span class="dic k-${v}">${svgI(ic)}</span><span>${esc(navTxt(k))}</span></span></button>`).join('')}</nav>
  <div class="dsep"></div>
- ${isTrainer?`<button class="ditem" data-role="${role==='coach'?'client':'coach'}"><span class="dlab"><span class="dic k-${role==='coach'?'client':'coach'}">${svgI(role==='coach'?'user':'whistle')}</span><span>${esc(navTxt(role==='coach'?'toClient':'toCoach'))}</span></span></button><div class="dsep"></div>`:''}
+ ${mode==='trainer'?`<div class="dsep"></div><div class="dsub"><b>${esc(t('myCodeT'))}: ${esc(myCode||'…')}</b><p class="muted">${esc(t('codeHint'))}</p></div>${clients.length?clients.map(c=>`<button class="ditem ${viewUid===c.uid?'on':''}" data-client="${esc(c.uid)}">👤 ${esc(c.email||c.uid)}</button>`).join(''):`<p class="muted" style="padding:0 12px">${esc(t('noClients'))}</p>`}<div class="dsep"></div>`:''}
  <button class="ditem" id="bSet" aria-expanded="${setOpen}"><span class="dlab"><span class="dic k-menu">${svgI('gear')}</span><span>${esc(navTxt('navMenu'))}</span></span><span>${setOpen?'▾':'▸'}</span></button>
  ${setOpen?`<div class="dsub"><button class="ditem" data-a="export">${t('exp')}</button><button class="ditem" data-a="import">${t('imp')}</button>${db?`<button class="ditem" data-a="chpass">${t('chpass')}</button>`:''}</div>`:''}
  <input type="file" id="file" accept=".json" hidden>
@@ -870,6 +892,7 @@ const tabIcon=id=>TAB_IC[id]||'star';
 function render(){
  document.documentElement.lang=lang;
  document.body.classList.toggle('coach',role==='coach');
+ if(!canView(view))view='tabs';
  const bm=$('#bMenu');if(bm){bm.hidden=false;bm.setAttribute('aria-label',lang==='en'?'Menu':'Меню')}
  $('#h1').innerHTML='';
  $('#sub').textContent='';
@@ -884,9 +907,9 @@ function render(){
   const cur=T(tab);
   const list=data.workouts.filter(w=>w.tab===tab&&inSub(w)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
   if(role==='coach')h=`<div class="row">${[['gym','cGym'],['home','cHome']].map(([v,k])=>`<button data-csub="${v}" class="${csub===v?'on':''}"><span class="hico">${svgI(v)}</span>${esc(navTxt(k))}</button>`).join('')}</div>`;
-  h+=`<div class="row" style="margin-top:10px">${tabs.map(x=>`<button data-tab="${esc(x.id)}" class="${x.id===tab?'on':''}">${esc(tabName(x))} <span class="muted">${subCount(x.id)}</span></button>`).join('')}<button data-a="newtab">${t('ownTab')}</button></div>`;
+  h+=`<div class="row" style="margin-top:10px">${tabs.map(x=>`<button data-tab="${esc(x.id)}" class="${x.id===tab?'on':''}">${esc(tabName(x))} <span class="muted">${subCount(x.id)}</span></button>`).join('')}${mode!=='client'?`<button data-a="newtab">${t('ownTab')}</button>`:''}</div>`;
   if(cur){
-   h+=`<div class="row" style="margin-top:12px"><button class="primary" data-a="new">${t('newW')}</button>${cur.custom?`<button data-a="rentab">${t('renTab')}</button><button class="danger" data-a="deltab">${t('delTab')}</button>`:''}</div>`;
+   if(mode!=='client')h+=`<div class="row" style="margin-top:12px"><button class="primary" data-a="new">${t('newW')}</button>${cur.custom?`<button data-a="rentab">${t('renTab')}</button><button class="danger" data-a="deltab">${t('delTab')}</button>`:''}</div>`;
    h+=list.map(workoutHTML).join('')||empty(t('noInTab'));
   }else h+=empty(t('noTabs'));
  }else if(view==='progress'){
@@ -925,6 +948,7 @@ function render(){
  }else if(view==='lib'){
   h=`<div class="card"><input id="q" style="width:100%" placeholder="${esc(t('search'))}" value="${esc(query)}"><div class="row" style="margin-top:10px">${['all',...GROUPS].map(g=>`<button data-group="${esc(g)}" class="${g===group?'on':''}">${g==='all'?t('all'):grpName(g)}</button>`).join('')}</div><div class="row" style="margin-top:8px">${[['all','all'],['m','subM'],['f','subF']].map(([v,k])=>`<button data-sub="${v}" class="${sub===v?'on':''}">${t(k)}</button>`).join('')}</div><p class="muted" style="margin-top:10px">${t('safe')}</p></div><div class="grid" id="lib">${libHTML()}</div>`;
  }
+ if(viewUid&&mode==='trainer')h=`<div class="card"><div class="row"><b>${esc(t('clientOf',(clients.find(c=>c.uid===viewUid)||{}).email||''))}</b><button data-a="backclient">${esc(t('back'))}</button></div></div>`+h;
  $('#main').innerHTML=h;
  initDrums();
 }
@@ -1354,14 +1378,11 @@ function createW(v,src=[]){
  day=w.date;tab=w.tab;return w;
 }
 function addItem(w,name,name2,acc){const it=newItem(w.id,name,name2);it.acc=acc||'';data.items.push(it);persist('items',it);return it}
-function setRole(r){
- if(r===role||(r==='coach'&&!isTrainer))return;
- role=r;try{localStorage.setItem(LK+'.role',r)}catch(e){}
- try{lang=localStorage.getItem(langKey())==='en'?'en':'uk'}catch(e){}
+function switchData(uid){
+ viewUid=(uid&&mode==='trainer')?uid:'';
  for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
  unsubs.forEach(f=>f());unsubs=[];
-   seeded=false;data={tabs:[],workouts:[],items:[],measures:[],meals:[],foods:[],snacks:[]};tab='legs';view='tabs';group='all';sub='all';query=''; progEx='';progSel={};loadFolded();
- document.body.classList.toggle('coach',role==='coach');norm=loadNorm();goal=loadGoal();water=loadWater();msets=loadSets();nutFold={};
+ seeded=false;data={tabs:[],workouts:[],items:[],measures:[],meals:[],foods:[],snacks:[]};tab='legs';view='tabs';group='all';sub='all';query='';progEx='';progSel={};loadFolded();
  if(db)startCloud();else{loadLocal();render()}
 }
 
@@ -1384,9 +1405,10 @@ document.addEventListener('click',e=>{
  if(d.tab){tab=d.tab;return render()}
  if(d.group){group=d.group;return render()}
  if(d.sub){sub=d.sub;return render()}
- if(d.role){setDrawer(false);return setRole(d.role)}
+ if(d.client){setDrawer(false);return switchData(d.client)}
  const w=W(b.closest('[data-w]')?.dataset.w);
  switch(d.a){
+  case 'backclient':return switchData('');
   case 'new':{const tid=tab;if(!T(tid)){toast(t('noTabs'));break}
    modal(t('newWT'),workoutFields({tab:tid,date:iso()}),v=>createW(v),t('create'));break}
   case 'edit':if(!isTrainer)break;modal(t('editWT'),workoutFields(w),v=>{w.tab=v.tab;w.title=tabName(T(v.tab));w.date=v.date;day=w.date;tab=w.tab;persist('workouts',w,['title','tab','date'])});break;
@@ -1447,10 +1469,11 @@ document.addEventListener('click',e=>{
   case 'normedit':normModal();return;
   case 'chpass':{
    const u=firebase.auth().currentUser;if(!u||!u.email)break;
-   modal(t('chpass'),[{n:'cur',l:t('curPass'),type:'password',req:true},{n:'nw',l:t('newPass'),type:'password',req:true},{n:'rp',l:t('repPass'),type:'password',req:true}],v=>{
+   const show=(nw='',rp='')=>modal(t('chpass'),[{n:'cur',l:t('curPass'),type:'password',req:true},{n:'nw',l:t('newPass'),type:'password',req:true,...(nw?{v:nw}:{})},{n:'rp',l:t('repPass'),type:'password',req:true,...(rp?{v:rp}:{})}],v=>{
     const cred=firebase.auth.EmailAuthProvider.credential(u.email,v.cur);
-    u.reauthenticateWithCredential(cred).then(()=>u.updatePassword(v.nw)).then(()=>toast(t('passChanged'))).catch(err=>{const c=err&&err.code||'';toast(c==='auth/wrong-password'||c==='auth/invalid-credential'?t('passWrong'):c==='auth/weak-password'?t('passShort'):t('passFail'))});
-   },t('save'),{check:v=>{if(String(v.nw||'').length<6){toast(t('passShort'));return false}if(v.nw!==v.rp){toast(t('passMismatch'));return false}}});break}
+    u.reauthenticateWithCredential(cred).then(()=>u.updatePassword(v.nw)).then(()=>toast(t('passChanged'))).catch(err=>{const c=err&&err.code||'';toast(c==='auth/wrong-password'||c==='auth/invalid-credential'?t('passWrong'):c==='auth/weak-password'?t('passShort'):t('passFail'));show(v.nw,v.rp)});
+   },t('save'),{check:v=>{if(String(v.nw||'').length<6){toast(t('passShort'));return false}if(v.nw!==v.rp){toast(t('passMismatch'));return false}}});
+   show();break}
   case 'export':doExport();break;
   case 'import':$('#file').click();break;
  }
@@ -1857,13 +1880,18 @@ window.addEventListener('storage',e=>{if(!db&&e.key===dkey()&&e.newValue){const 
 /* ---------- Запуск (Firebase) ---------- */
 // Встав сюди налаштування свого проєкту Firebase (Project settings → Your apps → Web).
 const FIREBASE_CONFIG={apiKey:'AIzaSyAHVWpKEeZxjIX98wlQTTD1JlFjuCCWM9c',authDomain:'training-programs-5602e.firebaseapp.com',projectId:'training-programs-5602e',storageBucket:'training-programs-5602e.firebasestorage.app',messagingSenderId:'913752877272',appId:'1:913752877272:web:83a44a72417559dde14fad'};
-Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.',gripA:'Перетягнути вправу',wkTn:'Тоннаж, кг',wkS:'Серія днів',forgot:'Забув пароль',resetNeedEmail:'Впиши пошту, щоб відновити пароль',resetSent:'Лист для відновлення пароля надіслано на {0}',resetFail:'Не вдалося надіслати лист. Спробуй пізніше.',renEx:'Перейменувати вправу',exNameL:'Назва вправи',exName2L:'Назва другої вправи',editMT:'Редагувати замір',histT:'Історія тренувань',signUp:'Зареєструватися',regHint:'Новий користувач? Впиши пошту і пароль та натисни «Зареєструватися».',emailUsed:'Ця пошта вже зареєстрована',emailBad:'Некоректна пошта',regFail:'Не вдалося зареєструватися. Спробуй пізніше.',passShort:'Пароль має містити щонайменше 6 символів',chpass:'Змінити пароль',curPass:'Поточний пароль',newPass:'Новий пароль',repPass:'Повтори новий пароль',passWrong:'Неправильний поточний пароль',passMismatch:'Нові паролі не збігаються',passChanged:'Пароль змінено',passFail:'Не вдалося змінити пароль. Спробуй пізніше.',goalT:'Ціль і бажана вага',curW:'Зараз, кг',targW:'Бажана вага, кг',goalSel:'Що хочеш?',gLose:'Схуднути',gGain:'Набрати мʼязову масу',gRelief:'Підсушитися (стати рельєфним)',gFit:'ЗФП (загальна фізична підготовка)',goalOut:'БЖВ і калорії на день: {0} ккал · Б {1} г · Ж {2} г · В {3} г',goalNow:'Ціль: {0} · бажана вага: {1} кг',goalSaved:'Ціль збережено'});
-Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days',forgot:'Forgot password',resetNeedEmail:'Enter your email to reset the password',resetSent:'Password reset email sent to {0}',resetFail:'Could not send the email. Try later.',renEx:'Rename exercise',exNameL:'Exercise name',exName2L:'Second exercise name',editMT:'Edit measurement',histT:'Workout history',signUp:'Sign up',regHint:'New user? Enter your email and password and tap “Sign up”.',emailUsed:'This email is already registered',emailBad:'Invalid email',regFail:'Could not sign up. Try later.',passShort:'Password must have at least 6 characters',chpass:'Change password',curPass:'Current password',newPass:'New password',repPass:'Repeat new password',passWrong:'Wrong current password',passMismatch:'New passwords do not match',passChanged:'Password changed',passFail:'Could not change the password. Try later.',goalT:'Goal and target weight',curW:'Now, kg',targW:'Target weight, kg',goalSel:'What do you want?',gLose:'Lose weight',gGain:'Gain muscle mass',gRelief:'Get lean (definition)',gFit:'General fitness',goalOut:'Daily calories and macros: {0} kcal · P {1} g · F {2} g · C {3} g',goalNow:'Goal: {0} · target weight: {1} kg',goalSaved:'Goal saved'});
-let needLogin=false,started=false,seeded=false;
+Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.',gripA:'Перетягнути вправу',wkTn:'Тоннаж, кг',wkS:'Серія днів',forgot:'Забув пароль',resetNeedEmail:'Впиши пошту, щоб відновити пароль',resetSent:'Лист для відновлення пароля надіслано на {0}',resetFail:'Не вдалося надіслати лист. Спробуй пізніше.',renEx:'Перейменувати вправу',exNameL:'Назва вправи',exName2L:'Назва другої вправи',editMT:'Редагувати замір',histT:'Історія тренувань',signUp:'Зареєструватися',regHint:'Новий користувач? Впиши пошту і пароль та натисни «Зареєструватися».',emailUsed:'Ця пошта вже зареєстрована',emailBad:'Некоректна пошта',regFail:'Не вдалося зареєструватися. Спробуй пізніше.',passShort:'Пароль має містити щонайменше 6 символів',chpass:'Змінити пароль',curPass:'Поточний пароль',newPass:'Новий пароль',repPass:'Повтори новий пароль',passWrong:'Неправильний поточний пароль',passMismatch:'Нові паролі не збігаються',passChanged:'Пароль змінено',passFail:'Не вдалося змінити пароль. Спробуй пізніше.',goalT:'Ціль і бажана вага',curW:'Зараз, кг',targW:'Бажана вага, кг',goalSel:'Що хочеш?',gLose:'Схуднути',gGain:'Набрати мʼязову масу',gRelief:'Підсушитися (стати рельєфним)',gFit:'ЗФП (загальна фізична підготовка)',goalOut:'БЖВ і калорії на день: {0} ккал · Б {1} г · Ж {2} г · В {3} г',goalNow:'Ціль: {0} · бажана вага: {1} кг',goalSaved:'Ціль збережено',migrated:'Дані перенесено в твій акаунт',myCodeT:'Мій код тренера',codeHint:'Передай цей код клієнту. Клієнт впише його в застосунок.',noClients:'Клієнтів ще немає.',clientOf:'Клієнт: {0}',back:'← Назад',joinT:'Код тренера',joinHint:'Впиши код, який дав тренер, щоб підключитися.',codeL:'Код',joinB:'Підключитися',codeBad:'Код не знайдено',joinFail:'Не вдалося підключитися. Спробуй пізніше.'});
+Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days',forgot:'Forgot password',resetNeedEmail:'Enter your email to reset the password',resetSent:'Password reset email sent to {0}',resetFail:'Could not send the email. Try later.',renEx:'Rename exercise',exNameL:'Exercise name',exName2L:'Second exercise name',editMT:'Edit measurement',histT:'Workout history',signUp:'Sign up',regHint:'New user? Enter your email and password and tap “Sign up”.',emailUsed:'This email is already registered',emailBad:'Invalid email',regFail:'Could not sign up. Try later.',passShort:'Password must have at least 6 characters',chpass:'Change password',curPass:'Current password',newPass:'New password',repPass:'Repeat new password',passWrong:'Wrong current password',passMismatch:'New passwords do not match',passChanged:'Password changed',passFail:'Could not change the password. Try later.',goalT:'Goal and target weight',curW:'Now, kg',targW:'Target weight, kg',goalSel:'What do you want?',gLose:'Lose weight',gGain:'Gain muscle mass',gRelief:'Get lean (definition)',gFit:'General fitness',goalOut:'Daily calories and macros: {0} kcal · P {1} g · F {2} g · C {3} g',goalNow:'Goal: {0} · target weight: {1} kg',goalSaved:'Goal saved',migrated:'Your data moved to your account',myCodeT:'My trainer code',codeHint:'Give this code to your client. The client enters it in the app.',noClients:'No clients yet.',clientOf:'Client: {0}',back:'← Back',joinT:'Trainer code',joinHint:'Enter the code from your trainer to connect.',codeL:'Code',joinB:'Connect',codeBad:'Code not found',joinFail:'Could not connect. Try later.'});
+let needLogin=false,started=false,seeded=false,planReady=false;
 const _render=render;
 render=function(){
  document.body.classList.toggle('coach',role==='coach');
- if(!needLogin){_render();$('#status').hidden=false;return}
+ if(!needLogin){
+  if(db&&!planReady)return;
+  const live=!!db&&(mode==='trainer'||mode==='client');
+  if(db&&mode==='client'&&!linkData)return renderJoin();
+  _render();$('#status').hidden=!live;const cd=$('#conn');if(cd)cd.hidden=!live;return
+ }
  document.documentElement.lang=lang;
  $('#bMenu').hidden=true;setDrawer(false);$('#drawer').innerHTML='';
  $('#h1').innerHTML=`<span class="emoji">⚡</span><span class="grad">${esc(lang==='en'?'Training Programs':'Щоденник тренувань')}</span>`;
@@ -1874,6 +1902,42 @@ render=function(){
   <label style="margin-top:10px">${t('pass')}<input id="pw" type="password" autocomplete="current-password" required></label>
   <p id="lerr" class="muted" style="margin:10px 0"></p><div class="row"><button class="primary">${t('signIn')}</button><button type="button" id="bReg">${t('signUp')}</button><button type="button" id="bForgot">${t('forgot')}</button></div><p class="muted" style="margin-top:8px">${t('regHint')}</p></form>`;
 };
+function applyMode(m){
+ mode=MODES.includes(m)?m:'client';
+ const r=mode==='trainer'?'coach':'client';
+ if(r!==role){role=r;try{localStorage.setItem(LK+'.role',r)}catch(e){}}
+ isTrainer=mode==='trainer';
+ document.body.classList.toggle('coach',role==='coach');
+ norm=loadNorm();goal=loadGoal();water=loadWater();msets=loadSets();nutFold={};
+}
+async function loadPlan(){
+ let m='';
+ try{const s=await db.doc('users/'+authUid).get();if(s.exists)m=String(s.data().mode||'')}catch(e){}
+ applyMode(m||(isOwner()?'trainer':'client'));
+ planReady=true;
+}
+async function loadAux(){
+ linkData=null;myCode='';clients=[];
+ if(!db||!authUid)return;
+ if(mode==='client'){try{const s=await db.doc('links/'+authUid).get();if(s.exists)linkData=s.data()}catch(e){}}
+ if(mode==='trainer'){
+  try{const q=await db.collection('codes').where('trainer','==',authUid).limit(1).get();
+   if(!q.empty)myCode=q.docs[0].id;else{const c=genCode();await db.doc('codes/'+c).set({trainer:authUid,email:myEmail});myCode=c}
+  }catch(e){}
+  try{const q=await db.collection('links').where('trainer','==',authUid).get();clients=q.docs.map(d=>({uid:d.id,...d.data()}))}catch(e){}
+ }
+}
+function renderJoin(){
+ document.documentElement.lang=lang;
+ const bm=$('#bMenu');if(bm)bm.hidden=false;
+ $('#h1').innerHTML=titleHTML();$('#sub').textContent='';
+ $('#drawer').innerHTML=drawerHTML();
+ const jst=$('#status');if(jst)jst.hidden=true;const jcd=$('#conn');if(jcd)jcd.hidden=true;
+ document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+ $('#main').innerHTML=`<form id="join" class="card"><h2>${esc(t('joinT'))}</h2><p class="muted">${esc(t('joinHint'))}</p>
+  <label>${esc(t('codeL'))}<input id="tcode" maxlength="12" autocomplete="off" required style="text-transform:uppercase"></label>
+  <p id="jerr" class="muted" style="margin:10px 0"></p><div class="row"><button class="primary">${esc(t('joinB'))}</button></div></form>`;
+}
 function seedTabs(){
  if(seeded)return;seeded=true;
  DEFTABS.forEach((k,i)=>{
@@ -1890,6 +1954,21 @@ document.addEventListener('submit',e=>{
  e.preventDefault();
  firebase.auth().signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value)
   .catch(()=>{$('#lerr').textContent=t('loginFail')});
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='join')return;
+ e.preventDefault();
+ const code=$('#tcode').value.trim().toUpperCase(),err=$('#jerr');
+ if(!code)return;
+ (async()=>{
+  try{
+   const s=await db.doc('codes/'+code).get();
+   if(!s.exists){err.textContent=t('codeBad');return}
+   const d={trainer:s.data().trainer,code,email:myEmail,since:Date.now()};
+   await db.doc('links/'+authUid).set(d);
+   linkData=d;startCloud();render();
+  }catch(x){err.textContent=t('joinFail')}
+ })();
 });
 document.addEventListener('click',e=>{
  if(e.target.closest('#bReg')){
@@ -1920,14 +1999,14 @@ document.addEventListener('click',e=>{
  firebase.auth().onAuthStateChanged(u=>{
   if(u){
    needLogin=false;
-   isTrainer=String(u.email||'').toLowerCase()===TRAINER_EMAIL;
-   if(!isTrainer&&role==='coach'){role='client';try{localStorage.setItem(LK+'.role','client')}catch(e){}}
+   authUid=u.uid||'';
+   myEmail=String(u.email||'').toLowerCase();
    if(!started){started=true;db=firebase.firestore();
     const p=db.enablePersistence?db.enablePersistence({synchronizeTabs:true}):Promise.resolve();
-    Promise.resolve(p).catch(()=>{}).then(()=>startCloud());
+    Promise.resolve(p).catch(()=>{}).then(()=>loadPlan()).then(loadAux).then(()=>{if(mode!=='client'||linkData)startCloud();render()});
    }
    render();
-  }else{isTrainer=false;needLogin=true;render()}
+  }else{isTrainer=false;authUid='';myEmail='';mode='client';viewUid='';myCode='';clients=[];linkData=null;migrated=false;started=false;planReady=false;needLogin=true;render()}
  });
 })();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{
