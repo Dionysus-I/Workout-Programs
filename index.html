@@ -902,14 +902,14 @@ function progress(list){
  <div class="txt"><b>${s.pct}%</b><small>${s.done}/${s.all}</small></div></div>`;
 }
 const DRUM_SET=['1','2','3','4','5','6','7','8','9','10'];
-const DRUM_REP=['1-4 super heavy','4-6 super heavy','6-8 heavy','8-10 heavy','8-12 middle','10-12 middle','12-15 pump','15+ super pump','20','25','30','35','40','45','50'];
+const DRUM_REP=['1-4 super heavy','4-6 super heavy','6-10','8-12 middle','10','10-12 middle','10-15','15','15-20','20',...Array.from({length:16},(_,k)=>String(25+k*5))];
 const REP_UK={'1-4 super heavy':'1-4 дуже важко','4-6 super heavy':'4-6 дуже важко','6-8 heavy':'6-8 важко','8-10 heavy':'8-10 важко','8-12 middle':'8-12 середньо','10-12 middle':'10-12 середньо','12-15 pump':'12-15 памп','15+ super pump':'15+ супер памп'};
 const repLbl=v=>lang==='uk'?(REP_UK[v]||v):v;
-const DRUM_W=Array.from({length:21},(_,k)=>String((k+1)*5));
-const DRUM_DB=Array.from({length:35},(_,k)=>String(k<10?k+1:12+(k-10)*2));
-const DRUM_BAR=['1','1,5','2','2,5','5','10','15','20','25'];
-const DRUM_ADD_F=['+1кг','+1,5кг','+1/2кг','+2кг','+2/4кг','+2,5кг','+2,5/5кг','+5кг','+5/10кг','+10кг','+10/15кг','+15кг','+15/20кг','+20кг'];
-const DRUM_ADD_M=['+2кг','+2/5кг','+5кг','+5/10кг','+10кг','+10/15кг','+15кг','+15/20кг','+20кг','+20/25кг','+25кг','+25/30кг','+30кг','+30/35кг','+35кг','+35/40кг','+40кг','+40/45кг','+45кг','+45/50кг','+50кг'];
+const DRUM_W=['0',...Array.from({length:20},(_,k)=>String((k+1)*5))];
+const DRUM_DB=['0',...Array.from({length:35},(_,k)=>String(k<10?k+1:12+(k-10)*2))];
+const DRUM_BAR=['0','1','1,5','2','2,5','5','10','15','20','25'];
+const DRUM_ADD_F=['+0кг','+1кг','+1,5кг','+1/2кг','+2кг','+2/4кг','+2,5кг','+2,5/5кг','+5кг','+5/10кг','+10кг','+10/15кг','+15кг','+15/20кг','+20кг'];
+const DRUM_ADD_M=['+0кг','+2кг','+2/5кг','+5кг','+5/10кг','+10кг','+10/15кг','+15кг','+15/20кг','+20кг','+20/25кг','+25кг','+25/30кг','+30кг','+30/35кг','+35кг','+35/40кг','+40кг','+40/45кг','+45кг','+45/50кг','+50кг'];
 const kgTxt=v=>lang==='en'?v.replace(/\s*кг/,' kg'):v;
 function drumHTML(f,cur,opts,label,fmt){
  const list=opts.slice();
@@ -1244,7 +1244,6 @@ function render(){
  }else if(view==='lib'){
   h=`<div class="card"><input id="q" style="width:100%" placeholder="${esc(t('search'))}" value="${esc(query)}"><div class="row" style="margin-top:10px">${['all',...GROUPS].map(g=>`<button data-group="${esc(g)}" class="${g===group?'on':''}">${g==='all'?t('all'):grpName(g)}</button>`).join('')}</div><div class="row" style="margin-top:8px">${[['all','all'],['m','subM'],['f','subF']].map(([v,k])=>`<button data-sub="${v}" class="${sub===v?'on':''}">${t(k)}</button>`).join('')}</div><p class="muted" style="margin-top:10px">${t('safe')}</p></div><div class="grid" id="lib">${libHTML()}</div>`;
  }
- if(viewUid&&mode==='trainer')h=`<div class="card"><div class="row"><b>${esc(t('clientOf',(clients.find(c=>c.uid===viewUid)||{}).email||''))}</b><button data-a="backclient">${esc(t('back'))}</button></div></div>`+h;
  $('#main').innerHTML=h;
  initDrums();
  topSc();
