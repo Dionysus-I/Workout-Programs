@@ -308,7 +308,8 @@ body.lock{overflow:hidden}
  .ring small{font-size:8.5px}
 }
 /* ---- Згенеровані емодзі ---- */
-.eic{width:1.35em;height:1.35em;object-fit:contain;vertical-align:-.32em;display:inline-flex;flex:none;line-height:1;filter:drop-shadow(0 1px 2px #000b)}
+.eic{width:1.35em;height:1.35em;object-fit:contain;vertical-align:-.32em;display:inline-flex;flex:none;line-height:1;overflow:visible;filter:drop-shadow(0 0 2px #22e4ffcc) drop-shadow(0 0 6px #22e4ff66)}
+body.coach .eic{filter:drop-shadow(0 0 2px #ffb347cc) drop-shadow(0 0 6px #ffb34766)}
 .hico .eic{display:block}
 button .eic{width:1.3em;height:1.3em;vertical-align:-.24em}
 .hico .eic.sm{width:1.1em;height:1.1em}
@@ -321,7 +322,7 @@ body.coach .hico.gold{color:#7be9ff;filter:drop-shadow(0 0 5px #7be9ffaa)}
 .mistakes p.muted .hico.warn{vertical-align:-.32em;margin-right:5px}
 .setlog .sl>b{color:#3ffbff;font-weight:800;text-shadow:0 0 5px #3ffbff,0 0 11px #3ffbff99}
 body.coach .setlog .sl>b{color:#ffe66b;text-shadow:0 0 5px #ffe66b,0 0 11px #ffe66b99}
-.csub .eic.home{width:1.6em;height:1.6em;filter:none}
+.csub .eic.home{width:1.6em;height:1.6em;filter:drop-shadow(0 0 3px #22e4ffdd) drop-shadow(0 0 8px #22e4ff88)}
 .csub .eic.gym{width:1.45em;height:1.45em}
 .csub button{display:inline-flex;align-items:center;gap:8px}
 .csub .hico{margin-right:0}
@@ -359,8 +360,13 @@ body.coach .modecard li::before{color:#ffb347}
 .avchips .eic{width:30px;height:30px}
 .setrow{display:flex;flex-direction:column;gap:10px}
 .setrow .ditem{border:1px solid var(--line);background:var(--card2);min-height:48px}
-.cpbtn{min-height:28px;height:28px;width:30px;padding:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:4px;border-color:var(--cyan);color:var(--cyan)}
-.cpbtn .eic{width:18px;height:18px}
+.cpbtn{min-height:28px;height:28px;width:30px;padding:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:4px;border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 8px #22e4ff44,inset 0 0 6px #22e4ff22}
+.cpbtn .eic{width:18px;height:18px;filter:drop-shadow(0 0 3px #22e4ffdd) drop-shadow(0 0 7px #22e4ff88)}
+.backbtn{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid #22e4ff88;color:var(--cyan);background:radial-gradient(circle at 35% 30%,#22e4ff26,#0b142b 75%);box-shadow:inset 0 0 8px #22e4ff1c,0 0 9px #22e4ff33;transition:box-shadow .18s,border-color .18s}
+.backbtn .ic{width:18px;height:18px;filter:drop-shadow(0 0 4px currentColor)}
+.backbtn:hover{border-color:var(--cyan);box-shadow:inset 0 0 10px #22e4ff2e,0 0 13px #22e4ff66}
+body.coach .backbtn{border-color:#ffb34788;background:radial-gradient(circle at 35% 30%,#ffb34726,#1a1206 75%)}
+@media (max-width:640px){.backbtn{display:none!important}}
 .calbar{display:flex;gap:8px;margin-top:10px}
 .calbar select{flex:1 1 0;min-width:0}
 .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;text-align:center}
@@ -384,7 +390,7 @@ body.coach .modecard li::before{color:#ffb347}
     <span id="conn" class="conn" role="status"></span>
     <button id="bMenu" class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="ttl"><h1 id="h1"></h1><p class="muted" id="sub"></p></div>
-    <div class="topr"><div class="seg"><button data-lang="uk">UA</button><button data-lang="en">EN</button></div></div>
+    <div class="topr"><button id="bBack" class="backbtn" type="button" hidden aria-label="Назад" title="Назад"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button><div class="seg"><button data-lang="uk">UA</button><button data-lang="en">EN</button></div></div>
   </header>
   <div id="warn" class="card"></div>
   <main id="main"></main>
@@ -583,7 +589,7 @@ const FOODS=[
 
 const KEY='trainingDiary.v2',OLD='trainingDiary.v1',LK='trainingDiary.lang';
 const $=s=>document.querySelector(s);
-const TRAINER_EMAILS=['ibraimhelden@gmail.com','milapaliy@gmail.com'];let isTrainer=false,authUid='',myEmail='';
+const TRAINER_EMAILS=['ibraimhelden@gmail.com','milapaliy@gmail.com'];const FORCE_CLIENT=['milapaliy@gmail.com'];let isTrainer=false,authUid='',myEmail='';
 const MODES=['user','plus','trainer','client'];let mode='client',viewUid='',myCode='',clients=[],linkData=null;
 const ALLOWED={user:['home','settings','profile','sub','tabs','measure','nutrition'],plus:['home','settings','profile','sub','tabs','progress','measure','nutrition','lib'],client:['home','settings','profile','sub','tabs','progress','measure','nutrition'],trainer:['home','settings','profile','sub','tabs','progress','measure','nutrition','lib']};
 const canView=v=>(ALLOWED[mode]||ALLOWED.user).includes(v);
@@ -613,7 +619,7 @@ const exForTab=tid=>{const g=TABGRP[tid];return g?LIB.filter(e=>g.includes(e[0])
 
 /* ---------- Дані ---------- */
 let data={tabs:[],workouts:[],items:[],measures:[],meals:[],foods:[],snacks:[]},db=null,status='local',readOnly=false;
-let view='tabs',day=iso(),tab='legs',group='all',sub='all',query='',progEx='',progSel={},nutDay=iso();
+let view='tabs',day=iso(),tab='legs',group='all',sub='all',query='',progEx='',progSel={},nutDay=iso(),navStack=[],navRestore=null,navBacking=false;
 const folded=new Set();
 const foldKey=()=>dkey()+'.fold';
 function loadFolded(){folded.clear();try{const a=JSON.parse(localStorage.getItem(foldKey())||'[]');if(Array.isArray(a))a.forEach(x=>folded.add(String(x)))}catch(e){}}
@@ -932,6 +938,20 @@ function workoutHTML(w){
 }
 const empty=x=>`<div class="card empty">${x}</div>`;
 const titleText=()=>role==='coach'?(lang==='en'?'Trainer diary':'Щоденник тренера'):(lang==='en'?'Training Programs':'Щоденник тренувань');
+const navSnap=()=>({view,viewUid,tab,csub});
+function navPush(){navStack.push(navSnap())}
+function navBack(){
+ if(drawerOpen){setDrawer(false);return true}
+ if(!navStack.length)return false;
+ const s=navStack.pop();
+ if(s.viewUid!==viewUid){navRestore=s;navBacking=true;switchData(s.viewUid);return true}
+ view=s.view;tab=s.tab;if(s.csub)csub=s.csub;setDrawer(false);if(!canView(view))view='tabs';render();return true;
+}
+function syncBack(){
+ const b=$('#bBack');if(!b)return;
+ b.hidden=needLogin||!navStack.length;
+ b.setAttribute('aria-label',t('backT'));b.title=t('backT');
+}
 const titleHTML=()=>`<span class="tlogo">${emImg(role==='coach'?'coach':'bolt')}</span><span class="grad">${esc(titleText())}</span>`;
 const navTxt=k=>t(k).replace(/^[^\p{L}\p{N}]+/u,'');
 const drawerHTML=()=>`
@@ -939,7 +959,7 @@ const drawerHTML=()=>`
  <span id="status" class="pill"></span>
  <nav class="dnav"><button class="ditem ${view==='home'?'on':''}" data-view="home"><span class="dlab"><span class="dic k-home">${icoI('home')}</span><span>${esc(t('navHome'))}</span></span></button>${[['tabs','navTabs','dumb'],['progress','navProgress','chart'],['measure','navMeasure','ruler'],['nutrition','navNutr','apple'],['lib','navLib','book']].filter(([v])=>canView(v)).map(([v,k,ic])=>`<button class="ditem ${view===v?'on':''}" data-view="${v}"><span class="dlab"><span class="dic k-${v}">${svgI(ic)}</span><span>${esc(navTxt(k))}</span></span></button>`).join('')}</nav>
  <div class="dsep"></div>
- ${mode==='trainer'?`<div class="dsep"></div><div class="dsub"><b>${esc(t('myCodeT'))}: ${esc(myCode||'…')}${myCode?` <button class="cpbtn" type="button" data-a="copycode" aria-label="${esc(t('copyCode'))}" title="${esc(t('copyCode'))}">${emImg('copy')}</button>`:''}</b><p class="muted">${esc(t('codeHint'))}</p></div>${clients.length?clients.map(c=>`<button class="ditem ${viewUid===c.uid?'on':''}" data-client="${esc(c.uid)}">👤 ${esc(c.email||c.uid)}</button>`).join(''):`<p class="muted" style="padding:0 12px">${esc(t('noClients'))}</p>`}<div class="dsep"></div>`:''}
+ ${mode==='trainer'?`<div class="dsep"></div><div class="dsub"><b>${esc(t('myCodeT'))}: ${esc(myCode||'…')}${myCode?` <button class="cpbtn" type="button" data-a="copycode" aria-label="${esc(t('copyCode'))}" title="${esc(t('copyCode'))}">${emImg('copy')}</button>`:''}</b><p class="muted">${esc(t('codeHint'))}</p></div>${clients.length?clients.map(c=>`<button class="ditem ${viewUid===c.uid?'on':''}" data-client="${esc(c.uid)}"><span class="dlab"><span class="dic k-client">${svgI('user')}</span><span>${esc(c.email||c.uid)}</span></span></button>`).join(''):`<p class="muted" style="padding:0 12px">${esc(t('noClients'))}</p>`}<div class="dsep"></div>`:''}
  <button class="ditem ${view==='settings'?'on':''}" data-view="settings"><span class="dlab"><span class="dic k-menu">${svgI('gear')}</span><span>${esc(navTxt('navMenu'))}</span></span></button>`;
 let drawerOpen=false,drawerPrev=null;
 function setDrawer(open){
@@ -1127,6 +1147,7 @@ function render(){
  initDrums();
  topSc();
  tourTick();
+ syncBack();
 }
 let dirty=false;
 function softRender(){
@@ -1427,25 +1448,25 @@ target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.4"/><path 
 };
 const svgI=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
 const EIC={
-legs:'<path d="M7 2.6h3.4l.9 6.6c.2 1.5-.3 2.4-.3 3.9v8.3H8.4v-7.6c0-1.2-.5-2-.7-3.1z" fill="#ffd9a8"/><path d="M13.6 2.6H17l.7 5.2c.2 1.4-.3 2.3-.3 3.7v9h-2.7v-8.3c0-1.4-.5-2.3-.7-3.8z" fill="#f3c58f"/>',
-chest:'<path d="M4.6 6.4C7 4.8 9.4 4.4 12 4.4s5 .4 7.4 2v4.3c0 3.5-2.4 5.6-4.7 6.6L12 19.1l-2.7-1.8c-2.3-1-4.7-3.1-4.7-6.6z" fill="#ffd9a8"/><ellipse cx="8.5" cy="9.9" rx="2.3" ry="1.9" fill="#f6c28d"/><ellipse cx="15.5" cy="9.9" rx="2.3" ry="1.9" fill="#f6c28d"/><path d="M12 5.2v5.6M12 14v4.7" stroke="#d19460" stroke-width="1.1" stroke-linecap="round"/>',
-back:'<path d="M9 3.2c1.1.7 2.1 1.5 3 2.5 1-1 2-1.8 3-2.5 2.7.4 4.6 2.1 4.6 4.6 0 2.7-1.4 4.1-2 6.3-.5 1.9-.4 5.9-2.1 5.9H8.5c-1.7 0-1.6-4-2.1-5.9-.6-2.2-2-3.6-2-6.3 0-2.5 1.9-4.2 4.6-4.6z" fill="#ffd9a8"/><path d="M12 6v12.4M7.7 7.3c1.3.7 2.7 1 4.3 1M16.3 7.3c-1.3.7-2.7 1-4.3 1" stroke="#d19460" stroke-width="1.1" stroke-linecap="round"/>',
-shoulders:'<circle cx="6.3" cy="9.6" r="3.1" fill="#ffd9a8"/><circle cx="17.7" cy="9.6" r="3.1" fill="#ffd9a8"/><path d="M9.2 9.2c.9-.5 4.7-.5 5.6 0v10.2H9.2z" fill="#f3c58f"/><path d="M12 10.4v8.8" stroke="#d19460" stroke-width="1" stroke-linecap="round"/>',
-arms:'<path d="M8.6 3.4c2.6-.6 5 .6 5.9 2.8.8 2 .3 4.4-1.4 6.2l-3.3 3.5-3.2-3c-1.7-1.6-2.4-4-1.7-6.1.5-1.7 1.9-2.9 3.7-3.4z" fill="#ffd9a8"/><path d="M9.4 20.6l1.8-5.6 3.2 1.4-1.2 4.2z" fill="#f3c58f"/><path d="M8.2 8.4c1.6-1 3.4-.9 4.7.3" stroke="#d19460" stroke-width="1.2" stroke-linecap="round"/>',
-backchest:'<path d="M4.8 6.6c1.4-1 2.9-1.5 4.4-1.7v13.6H6.6c-1 0-1.6-1.1-1.9-2.8L4.4 13c-.5-2 .4-4.9.4-6.4z" fill="#f3c58f"/><path d="M14.8 4.9c1.5.2 3 .7 4.4 1.7 0 1.5.9 4.4.4 6.4l-.3 2.7c-.3 1.7-.9 2.8-1.9 2.8h-2.6z" fill="#ffd9a8"/><ellipse cx="8.2" cy="9" rx="1.5" ry="1.3" fill="#ffd9a8"/><ellipse cx="16" cy="9" rx="1.5" ry="1.3" fill="#f6c28d"/><path d="M12 4.9v13.6" stroke="#c98f5b" stroke-width="1"/>',
-gym:'<rect x="2.4" y="9.2" width="19.2" height="2.6" rx="1.3" fill="#cfd8ea"/><rect x="3.2" y="5.6" width="3.4" height="9.8" rx="1.4" fill="#22e4ff"/><rect x="17.4" y="5.6" width="3.4" height="9.8" rx="1.4" fill="#22e4ff"/><rect x="7" y="7.8" width="2.4" height="5.4" rx="1" fill="#8b6cff"/><rect x="14.6" y="7.8" width="2.4" height="5.4" rx="1" fill="#8b6cff"/>',
-home:'<path d="M12 3.2l9 7.6h-3v9.2H6v-9.2H3z" fill="#ffd166"/><path d="M12 3.2l9 7.6h-4.2L12 6.6 7.2 10.8H3z" fill="#ff7a59"/><rect x="10.2" y="13.6" width="3.6" height="6.4" rx=".8" fill="#1d2a4a"/>',
-edit:'<path d="M4 20l4.4-1.1L20 7.3a2.3 2.3 0 0 0-3.3-3.3L5.1 15.6z" fill="#ffd166"/><path d="M15.6 5.2l3.2 3.2" stroke="#e2a21b" stroke-width="1.3"/><path d="M4 20l1-3.8 2.8 2.8z" fill="#f0f6ff"/>',
-copy:'<rect x="5" y="4.4" width="11.4" height="15.2" rx="1.8" fill="#eaf2ff"/><rect x="8" y="8" width="12" height="14" rx="1.8" fill="#bcd2f5"/><rect x="10" y="3.4" width="6" height="3" rx="1.2" fill="#8b6cff"/><path d="M10.6 11.4h6.8M10.6 14.2h6.8M10.6 17h4.4" stroke="#5b77a8" stroke-width="1.2" stroke-linecap="round"/>',
-trash:'<rect x="6.2" y="6.4" width="11.6" height="14" rx="2" fill="#ff5c8a"/><rect x="4.6" y="4.2" width="14.8" height="2.8" rx="1.4" fill="#ffb3c6"/><rect x="9.4" y="2.6" width="5.2" height="2" rx="1" fill="#ffb3c6"/><path d="M10 9.6v8M14 9.6v8" stroke="#7a1330" stroke-width="1.4" stroke-linecap="round"/>',
-folder:'<path d="M3 6.4c0-1 .8-1.8 1.8-1.8h4.4l2 2.2h9c1 0 1.8.8 1.8 1.8v9.6c0 1-.8 1.8-1.8 1.8H4.8c-1 0-1.8-.8-1.8-1.8z" fill="#ffb347"/><path d="M3 9.6h18v8.6c0 1-.8 1.8-1.8 1.8H4.8c-1 0-1.8-.8-1.8-1.8z" fill="#ffd166"/>',
-note:'<rect x="3.6" y="3.4" width="12.4" height="17.2" rx="1.6" fill="#eaf2ff"/><path d="M6.4 8h7M6.4 11h7M6.4 14h4.6" stroke="#7f97bf" stroke-width="1.2" stroke-linecap="round"/><path d="M13.4 20.4l1.6-4.4 5.5-5.5a1.9 1.9 0 0 1 2.7 2.7L17.7 18.7z" fill="#ffd166" transform="translate(-1.2 -1)"/>',
-calendar:'<rect x="3.2" y="5" width="17.6" height="15.6" rx="2.2" fill="#eaf2ff"/><rect x="3.2" y="5" width="17.6" height="4.4" rx="2.2" fill="#ff5c8a"/><rect x="6.6" y="2.8" width="2.4" height="4" rx="1.2" fill="#cfd8ea"/><rect x="15" y="2.8" width="2.4" height="4" rx="1.2" fill="#cfd8ea"/><g fill="#22e4ff"><rect x="6.4" y="11.4" width="2.4" height="2.4" rx=".6"/><rect x="10.8" y="11.4" width="2.4" height="2.4" rx=".6"/><rect x="15.2" y="11.4" width="2.4" height="2.4" rx=".6"/><rect x="6.4" y="15.6" width="2.4" height="2.4" rx=".6"/><rect x="10.8" y="15.6" width="2.4" height="2.4" rx=".6"/></g>',
-bolt:'<path d="M13.8 2.2L4.8 13.6h5.3l-1.2 8.2 8.9-11.6h-5.4z" fill="#22e4ff"/><path d="M13.8 2.2L4.8 13.6h3.2z" fill="#b8f6ff"/><path d="M8.9 13.6h4.4l-1.2 8.2z" fill="#8b6cff"/>',
-coach:'<rect x="4.6" y="4" width="14.8" height="17.2" rx="2.2" fill="#ffd166"/><rect x="4.6" y="4" width="3.6" height="17.2" rx="1.8" fill="#ff9f43"/><rect x="8.6" y="2.4" width="6.8" height="3.4" rx="1.4" fill="#ffb347"/><path d="M10.4 9.4h6.4M10.4 12.4h6.4M10.4 15.4h4.2" stroke="#8a5a12" stroke-width="1.2" stroke-linecap="round"/><path d="M2.8 18.2h18.4" stroke="#22e4ff" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>',
-flame:'<path d="M12 2.6c1.2 3.4 4.8 5.2 4.8 9.4a4.8 4.8 0 0 1-9.6 0c0-1.7.7-2.9 1.6-4 .2 1.3.9 2 1.6 2.3-.4-2.7.4-5.7 1.6-7.7z" fill="#ff8a3d"/><path d="M12 20.2a2.6 2.6 0 0 0 2.6-2.6c0-1.4-1.2-2.4-2.6-4-1.4 1.6-2.6 2.6-2.6 4A2.6 2.6 0 0 0 12 20.2z" fill="#ffd166"/>',
-star:'<path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17.1 6.6 20l1-6.1L3.2 9.6l6.1-.9z" fill="#ffd166"/><path d="M12 6.4l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 14.6z" fill="#fff3c4"/>',
-heart:'<path d="M12 20.4l-7.4-7.1c-2-1.9-2-5.3 0-7.2 1.9-1.8 4.9-1.8 6.8 0l.6.6.6-.6c1.9-1.8 4.9-1.8 6.8 0 2 1.9 2 5.3 0 7.2z" fill="#ff5c8a"/><path d="M8.6 7.6c-1.1.2-1.9 1-2.2 2" stroke="#ffc2d4" stroke-width="1.3" stroke-linecap="round"/>'
+legs:'<path d="M7 2.6h3.4l.9 6.6c.2 1.5-.3 2.4-.3 3.9v8.3H8.4v-7.6c0-1.2-.5-2-.7-3.1z" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.6 2.6H17l.7 5.2c.2 1.4-.3 2.3-.3 3.7v9h-2.7v-8.3c0-1.4-.5-2.3-.7-3.8z" fill="#8b6cff" fill-opacity=".10" stroke="#8b6cff" stroke-width="1.7" stroke-linejoin="round"/>',
+chest:'<path d="M4.6 6.4C7 4.8 9.4 4.4 12 4.4s5 .4 7.4 2v4.3c0 3.5-2.4 5.6-4.7 6.6L12 19.1l-2.7-1.8c-2.3-1-4.7-3.1-4.7-6.6z" fill="#22e4ff" fill-opacity=".08" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="8.5" cy="9.9" rx="2.3" ry="1.9" fill="none" stroke="#8b6cff" stroke-width="1.4"/><ellipse cx="15.5" cy="9.9" rx="2.3" ry="1.9" fill="none" stroke="#8b6cff" stroke-width="1.4"/><path d="M12 5.2v5.6M12 14v4.7" stroke="#b8f6ff" stroke-width="1.2" stroke-linecap="round"/>',
+back:'<path d="M9 3.2c1.1.7 2.1 1.5 3 2.5 1-1 2-1.8 3-2.5 2.7.4 4.6 2.1 4.6 4.6 0 2.7-1.4 4.1-2 6.3-.5 1.9-.4 5.9-2.1 5.9H8.5c-1.7 0-1.6-4-2.1-5.9-.6-2.2-2-3.6-2-6.3 0-2.5 1.9-4.2 4.6-4.6z" fill="#22e4ff" fill-opacity=".08" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6v12.4M7.7 7.3c1.3.7 2.7 1 4.3 1M16.3 7.3c-1.3.7-2.7 1-4.3 1" fill="none" stroke="#8b6cff" stroke-width="1.3" stroke-linecap="round"/>',
+shoulders:'<circle cx="6.3" cy="9.6" r="3.1" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.7"/><circle cx="17.7" cy="9.6" r="3.1" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.7"/><path d="M9.2 9.2c.9-.5 4.7-.5 5.6 0v10.2H9.2z" fill="#8b6cff" fill-opacity=".10" stroke="#8b6cff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10.4v8.8" stroke="#c9b6ff" stroke-width="1.1" stroke-linecap="round"/>',
+arms:'<path d="M8.6 3.4c2.6-.6 5 .6 5.9 2.8.8 2 .3 4.4-1.4 6.2l-3.3 3.5-3.2-3c-1.7-1.6-2.4-4-1.7-6.1.5-1.7 1.9-2.9 3.7-3.4z" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.4 20.6l1.8-5.6 3.2 1.4-1.2 4.2z" fill="#8b6cff" fill-opacity=".25" stroke="#8b6cff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.2 8.4c1.6-1 3.4-.9 4.7.3" fill="none" stroke="#b8f6ff" stroke-width="1.3" stroke-linecap="round"/>',
+backchest:'<path d="M4.8 6.6c1.4-1 2.9-1.5 4.4-1.7v13.6H6.6c-1 0-1.6-1.1-1.9-2.8L4.4 13c-.5-2 .4-4.9.4-6.4z" fill="#8b6cff" fill-opacity=".10" stroke="#8b6cff" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.8 4.9c1.5.2 3 .7 4.4 1.7 0 1.5.9 4.4.4 6.4l-.3 2.7c-.3 1.7-.9 2.8-1.9 2.8h-2.6z" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="8.2" cy="9" rx="1.5" ry="1.3" fill="none" stroke="#c9b6ff" stroke-width="1.2"/><ellipse cx="16" cy="9" rx="1.5" ry="1.3" fill="none" stroke="#b8f6ff" stroke-width="1.2"/><path d="M12 4.9v13.6" stroke="#22e4ff" stroke-width="1.2" stroke-linecap="round"/>',
+gym:'<rect x="2.6" y="9.4" width="18.8" height="5.2" rx="2.6" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.8"/><rect x="4" y="5.2" width="3.2" height="13.6" rx="1.5" fill="#8b6cff" fill-opacity=".22" stroke="#8b6cff" stroke-width="1.7"/><rect x="16.8" y="5.2" width="3.2" height="13.6" rx="1.5" fill="#8b6cff" fill-opacity=".22" stroke="#8b6cff" stroke-width="1.7"/><path d="M9.6 7.4v9.2M14.4 7.4v9.2" stroke="#b8f6ff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>',
+home:'<path d="M3.2 11.2L12 3.8l8.8 7.4" fill="none" stroke="#22e4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.8 9.8V20h12.4V9.8" fill="#22e4ff" fill-opacity=".12" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20v-5.2h4V20" fill="none" stroke="#8b6cff" stroke-width="1.7" stroke-linejoin="round"/><path d="M5.8 9.8h12.4" stroke="#8b6cff" stroke-width="1" opacity=".7"/>',
+edit:'<path d="M4 20l4.4-1.1L20 7.3a2.3 2.3 0 0 0-3.3-3.3L5.1 15.6z" fill="none" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.6 5.2l3.2 3.2" stroke="#8b6cff" stroke-width="1.5" stroke-linecap="round"/><path d="M4 20l1-3.8 2.8 2.8z" fill="#8b6cff" fill-opacity=".35" stroke="#8b6cff" stroke-width="1.3" stroke-linejoin="round"/>',
+copy:'<rect x="5" y="4.4" width="11.4" height="15.2" rx="1.8" fill="none" stroke="#8b6cff" stroke-width="1.6"/><rect x="8" y="8" width="12" height="14" rx="1.8" fill="#22e4ff" fill-opacity=".08" stroke="#22e4ff" stroke-width="1.7"/><path d="M10.8 11.6h6.4M10.8 14.4h6.4M10.8 17.2h4" stroke="#22e4ff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>',
+trash:'<path d="M4.6 6.6h14.8" stroke="#ff5c8a" stroke-width="1.9" stroke-linecap="round"/><path d="M9.4 6.6V4.2h5.2v2.4" fill="none" stroke="#ff8fb0" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.6 6.6l.9 13.2h9l.9-13.2" fill="#ff5c8a" fill-opacity=".10" stroke="#ff5c8a" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.2 10.2v6.4M13.8 10.2v6.4" stroke="#ff8fb0" stroke-width="1.5" stroke-linecap="round"/>',
+folder:'<path d="M3 6.6c0-1 .8-1.8 1.8-1.8h4.6l2.1 2.3h7.7c1 0 1.8.8 1.8 1.8v8.9c0 1-.8 1.8-1.8 1.8H4.8c-1 0-1.8-.8-1.8-1.8z" fill="#ffd166" fill-opacity=".10" stroke="#ffd166" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 9.8h18" stroke="#ff9a3d" stroke-width="1.3"/>',
+note:'<rect x="4" y="3.4" width="13" height="17.2" rx="1.8" fill="#22e4ff" fill-opacity=".08" stroke="#22e4ff" stroke-width="1.7"/><path d="M7 8h7M7 11h7M7 14h4.6" stroke="#8b6cff" stroke-width="1.3" stroke-linecap="round"/><path d="M14.6 20.4l.9-3.2 4.2-4.2a1.5 1.5 0 0 1 2.1 2.1l-4.2 4.2z" fill="#8b6cff" fill-opacity=".35" stroke="#c9b6ff" stroke-width="1.3" stroke-linejoin="round" transform="translate(-1.6 -1.2)"/>',
+calendar:'<rect x="3.4" y="5" width="17.2" height="15.6" rx="2.2" fill="#22e4ff" fill-opacity=".07" stroke="#22e4ff" stroke-width="1.7"/><path d="M3.4 9.4h17.2" stroke="#8b6cff" stroke-width="1.6"/><path d="M7.8 2.8v3.4M16.2 2.8v3.4" stroke="#22e4ff" stroke-width="1.9" stroke-linecap="round"/><g fill="#38f5a4"><circle cx="7.8" cy="12.8" r="1"/><circle cx="12" cy="12.8" r="1"/><circle cx="16.2" cy="12.8" r="1"/><circle cx="7.8" cy="16.6" r="1"/><circle cx="12" cy="16.6" r="1"/></g>',
+bolt:'<path d="M13.6 2.2L4.8 13.6h5.3l-1.2 8.2 8.9-11.6h-5.4z" fill="#22e4ff" fill-opacity=".16" stroke="#22e4ff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.9 13.6h4.4l-1.2 8.2z" fill="#8b6cff" fill-opacity=".35"/><path d="M13.6 2.2L9 11.4M12.9 13.6l-1.2 8.2" stroke="#b8f6ff" stroke-width="1.1" stroke-linecap="round"/>',
+coach:'<rect x="4.6" y="4" width="14.8" height="17.2" rx="2.2" fill="#ffb347" fill-opacity=".10" stroke="#ffb347" stroke-width="1.8"/><path d="M8.4 4v17.2" stroke="#ff9a3d" stroke-width="1.6"/><rect x="9.8" y="2.2" width="5.6" height="3.4" rx="1.3" fill="#ffb347" fill-opacity=".35" stroke="#ffb347" stroke-width="1.5"/><path d="M11 9.4h6M11 12.4h6M11 15.4h3.8" stroke="#22e4ff" stroke-width="1.4" stroke-linecap="round"/><path d="M2.8 19.2h18.4" stroke="#22e4ff" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>',
+flame:'<path d="M12 2.6c1.2 3.4 4.8 5.2 4.8 9.4a4.8 4.8 0 0 1-9.6 0c0-1.7.7-2.9 1.6-4 .2 1.3.9 2 1.6 2.3-.4-2.7.4-5.7 1.6-7.7z" fill="#ff9a3d" fill-opacity=".18" stroke="#ff9a3d" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 20.2a2.6 2.6 0 0 0 2.6-2.6c0-1.4-1.2-2.4-2.6-4-1.4 1.6-2.6 2.6-2.6 4A2.6 2.6 0 0 0 12 20.2z" fill="#ffd166" fill-opacity=".35" stroke="#ffd166" stroke-width="1.4" stroke-linejoin="round"/>',
+star:'<path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17.1 6.6 20l1-6.1L3.2 9.6l6.1-.9z" fill="#ffd166" fill-opacity=".18" stroke="#ffd166" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.4l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 14.6z" fill="#fff3c4" fill-opacity=".30" stroke="#fff3c4" stroke-width="1" stroke-linejoin="round"/>',
+heart:'<path d="M12 20.4l-7.4-7.1c-2-1.9-2-5.3 0-7.2 1.9-1.8 4.9-1.8 6.8 0l.6.6.6-.6c1.9-1.8 4.9-1.8 6.8 0 2 1.9 2 5.3 0 7.2z" fill="#ff5c8a" fill-opacity=".18" stroke="#ff5c8a" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 7.6c-1.1.2-1.9 1-2.2 2" stroke="#ffc2d4" stroke-width="1.3" stroke-linecap="round"/>'
 };
 const emImg=k=>EIC[k]?`<svg class="eic ${k}" viewBox="0 0 24 24" aria-hidden="true">${EIC[k]}</svg>`:'';
 const icoI=k=>emImg(k)||svgI(k);
@@ -1634,7 +1655,7 @@ async function joinWithCode(raw){
   const dd={trainer:s.data().trainer,code,email:myEmail,since:Date.now()};
   await db.doc('links/'+authUid).set(dd);linkData=dd;
   await db.doc('users/'+authUid).set({mode:'client'},{merge:true});
-  mode='client';applyMode('client');switchData('');toast(t('subChanged'));
+  mode='client';applyMode('client');navStack=[];switchData('');toast(t('subChanged'));
  }catch(e){toast(t('joinFail'))}
 }
 async function pickMode(m){
@@ -1642,8 +1663,8 @@ async function pickMode(m){
  if(m==='client'&&!(mode==='client'&&linkData)){joinModal();return}
  if(m===mode){toast(t('subSame'));return}
  mode=m;applyMode(m);
- if(db){try{await db.doc('users/'+authUid).set({mode:m},{merge:true})}catch(e){toast(t('saveFail'))};linkData=null;myCode='';clients=[];await loadAux()}
- switchData('');toast(t('subChanged'));
+  if(db){try{await db.doc('users/'+authUid).set({mode:m},{merge:true})}catch(e){toast(t('saveFail'))};linkData=null;myCode='';clients=[];await loadAux()}
+ navStack=[];switchData('');toast(t('subChanged'));
 }
 function switchData(uid){
  viewUid=(uid&&mode==='trainer')?uid:'';
@@ -1652,6 +1673,7 @@ function switchData(uid){
  for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
  unsubs.forEach(f=>f());unsubs=[];
  seeded=false;data={tabs:[],workouts:[],items:[],measures:[],meals:[],foods:[],snacks:[]};tab='legs';view='tabs';group='all';sub='all';query='';progEx='';progSel={};nutDay=iso();norm=loadNorm();normManual=loadNormManual();goal=loadGoal();water=loadWater();loadFolded();
+ if(navBacking){navBacking=false;const r=navRestore;navRestore=null;if(r){view=r.view;tab=r.tab;if(r.csub)csub=r.csub;if(!canView(view))view='tabs'}}
  if(db)startCloud();else{loadLocal();render()}
 }
 
@@ -1667,22 +1689,23 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const drum=b.closest('.drum');if(drum){if(drum._closedAt&&Date.now()-drum._closedAt<300)return;if(!drum.classList.contains('open')){document.querySelectorAll('#main .drum.open').forEach(o=>{if(o!==drum)commitDrum(o)});setDrumOpen(drum,true)}else drumPick(drum,b);return}
  if(b.id==='bMenu'){setDrawer(!drawerOpen);return}
+ if(b.id==='bBack'){navBack();return}
  if(b.id==='bCal'){calOpen();return}
  if(b.id==='bUndo'){const fn=undoFn;hideToast();if(fn)fn();return}
  const d=b.dataset;
  if(d.lang){lang=d.lang;try{localStorage.setItem(langKey(),lang)}catch(x){}return render()}
- if(d.view){view=d.view;setDrawer(false);return render()}
+ if(d.view){if(d.view!==view)navPush();view=d.view;setDrawer(false);return render()}
  if(d.csub){csub=d.csub;try{localStorage.setItem(LK+'.csub',csub)}catch(x){}return render()}
  if(d.tab){tab=d.tab;return render()}
  if(d.group){group=d.group;return render()}
  if(d.sub){sub=d.sub;return render()}
  if(d.mode){setDrawer(false);return pickMode(d.mode)}
- if(d.client){setDrawer(false);return switchData(d.client)}
+ if(d.client){if(d.client!==viewUid)navPush();setDrawer(false);return switchData(d.client)}
  const w=W(b.closest('[data-w]')?.dataset.w);
  switch(d.a){
-  case 'backclient':return switchData('');
-  case 'profile':setDrawer(false);view='profile';return render();
-  case 'sub':setDrawer(false);view='sub';return render();
+  case 'backclient':if(navStack.length)return navBack();navStack=[];return switchData('');
+  case 'profile':if(view!=='profile')navPush();setDrawer(false);view='profile';return render();
+  case 'sub':if(view!=='sub')navPush();setDrawer(false);view='sub';return render();
   case 'pickav':{const pf=b.closest('form');if(!pf)break;const h=pf.elements.avatar;if(h)h.value=d.v||'bolt';pf.querySelectorAll('.avchips button').forEach(x=>x.classList.toggle('on',x===b));break}
   case 'copycode':{const code=myCode||'';if(!code)break;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>toast(t('codeCopied'))).catch(()=>toast(t('copyFail')));else toast(t('copyFail'));break}
   case 'new':{const tid=tab;if(!T(tid)){toast(t('noTabs'));break}
@@ -1691,7 +1714,7 @@ document.addEventListener('click',e=>{
   case 'copy':modal(t('repWT'),workoutFields({...w,date:iso(1)}),v=>{createW(v,itemsOf(w.id));toast(t('copied'))},t('copyBtn'));break;
   case 'prog':if(d.sb!==undefined)progSel[d.sb]=d.n;else progEx=d.n;return render();
   case 'gohist':{const x=W(d.wid);if(!x)break;
-   view='tabs';tab=x.tab;
+   navPush();view='tabs';tab=x.tab;
    if(role==='coach'){csub=x.sub||'gym';try{localStorage.setItem(LK+'.csub',csub)}catch(e){}}
    if(folded.has(x.id)){folded.delete(x.id);saveFolded()}
    render();
@@ -2138,6 +2161,34 @@ function wswEnd(ok){
 document.addEventListener('pointerup',e=>{if(wsw&&e.pointerId===wsw.pid)wswEnd(true)});
 document.addEventListener('pointercancel',e=>{if(wsw&&e.pointerId===wsw.pid)wswEnd(false)});
 document.addEventListener('click',e=>{if(Date.now()-wswLast<350&&e.target.closest('.nutweek')){e.stopPropagation();e.preventDefault()}},true);
+/* ---------- Свайп вправо з лівого краю: назад ---------- */
+let bsw=null;
+document.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'||e.isPrimary===false)return;
+ if($('#modal').classList.contains('open'))return;
+ if(e.clientX>36)return;
+ if(e.target.closest('input,textarea,select,.mealrow,.nutweek,.drum,.ex,.nutwkr'))return;
+ bsw={pid:e.pointerId,sx:e.clientX,sy:e.clientY,on:false};
+});
+document.addEventListener('pointermove',e=>{
+ if(!bsw||e.pointerId!==bsw.pid)return;
+ const dx=e.clientX-bsw.sx,dy=e.clientY-bsw.sy;
+ if(!bsw.on){
+  if(Math.abs(dy)>24&&Math.abs(dy)>Math.abs(dx)){bsw=null;return}
+  if(dx>12)bsw.on=true;else if(dx<-12){bsw=null;return}
+  if(!bsw.on)return;
+ }
+ if(e.cancelable)e.preventDefault();
+ if(dx>=Math.max(70,Math.min(120,innerWidth*0.2))&&Math.abs(dy)<dx*.75){bsw=null;if(navStack.length||drawerOpen)navBack()}
+});
+document.addEventListener('pointerup',e=>{
+ if(!bsw||e.pointerId!==bsw.pid)return;
+ const s=bsw;bsw=null;
+ if(!s.on)return;
+ const dx=e.clientX-s.sx,dy=e.clientY-s.sy;
+ if(dx>=70&&Math.abs(dy)<dx*.75&&(navStack.length||drawerOpen))navBack();
+});
+document.addEventListener('pointercancel',e=>{if(bsw&&e.pointerId===bsw.pid)bsw=null});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){close();setDrawer(false);return}
  if(e.key!=='Tab')return;
@@ -2158,8 +2209,8 @@ Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',sig
 Object.assign(I.uk,{calendar:'Календар',month:'Місяць',year:'Рік',tourNext:'Далі',tourSkip:'Пропустити',tourDone:'Готово',tourStep:'Крок {0} з {1}',trTabsC1:'Перемикай «Тренування в залі» та «Тренування на дому».',trTabs1c:'Це вкладки з твоєю програмою. Натисни вкладку, щоб відкрити її тренування.',trTabs2:'Вкладки груп мʼязів. Натисни вкладку, щоб побачити її тренування.',trTabs3:'Створи нову картку тренування: вибери вкладку й дату.',trTabs4:'Картка тренування: тут вправи, підходи, повтори й вага. Познач виконане галочкою.',trTabs5:'Запис підходів: впиши повтори й вагу кожного підходу.',trTabs6:'Нотатки: самопочуття, техніка, що змінити.',trProg1:'Останні 7 днів: тренування, тоннаж, серія й виконані вправи.',trProg2:'Історія тренувань: натисни дату, щоб відкрити картку.',trProg3:'Вибери вправу, щоб побачити графік ваги та найкращий результат.',trMeas1:'Записуй заміри: груди, талія, стегна, рука.',trMeas2:'Тут запиши вагу тіла, бажану вагу й ціль. Норма БЖВ порахується сама.',trMeas3:'Твої заміри. Можна змінити або видалити запис.',trNut1:'Горта́й тижні й вибирай день.',trNut2:'Додавай продукти в прийом їжі кнопкою «+».',trNut3:'Тут калорії, БЖВ і відсоток добової норми.',trNut4:'Записуй випиту воду кнопками «−» і «+».',trNut5:'Кнопка календаря: вибери місяць, рік і день.',trLib1:'Шукай вправу або тренажер.',trLib2:'Фільтруй за групою мʼязів і типом.',trLib3:'Розгорни, щоб побачити техніку й типові помилки.',trLib4:'Додай вправу у своє тренування.'});
 Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password. Tap “Forgot password” or “Sign up”.',loginNoAcc:'No account with this email. Tap “Sign up”.',loginTooMany:'Too many sign-in attempts. Try later.',loginNet:'No internet. Check your connection.',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days',forgot:'Forgot password',resetNeedEmail:'Enter your email to reset the password',resetSent:'Password reset email sent to {0}',resetFail:'Could not send the email. Try later.',renEx:'Rename exercise',exNameL:'Exercise name',exName2L:'Second exercise name',editMT:'Edit measurement',histT:'Workout history',signUp:'Sign up',regHint:'New user? Enter your email and password and tap “Sign up”.',emailUsed:'This email is already registered',emailBad:'Invalid email',regFail:'Could not sign up. Try later.',passShort:'Password must have at least 6 characters',chpass:'Change password',curPass:'Current password',newPass:'New password',repPass:'Repeat new password',passWrong:'Wrong current password',passMismatch:'New passwords do not match',passChanged:'Password changed',passFail:'Could not change the password. Try later.',goalT:'Goal and target weight',curW:'Now, kg',targW:'Target weight, kg',goalSel:'What do you want?',gLose:'Lose weight',gGain:'Gain muscle mass',gRelief:'Get lean (definition)',gFit:'General fitness',goalOut:'Daily calories and macros: {0} kcal · P {1} g · F {2} g · C {3} g',goalNow:'Goal: {0} · target weight: {1} kg',goalSaved:'Goal saved',migrated:'Your data moved to your account',migFail:'Could not move the old data. Check the access rules.',myCodeT:'My trainer code',codeHint:'Give this code to your client. The client enters it in the app.',noClients:'No clients yet.',clientOf:'Client: {0}',back:'← Back',joinT:'Trainer code',joinHint:'Enter the code from your trainer to connect.',codeL:'Code',joinB:'Connect',codeBad:'Code not found',joinFail:'Could not connect. Try later.'});
 Object.assign(I.en,{calendar:'Calendar',month:'Month',year:'Year',tourNext:'Next',tourSkip:'Skip',tourDone:'Done',tourStep:'Step {0} of {1}',trTabsC1:'Switch between “Gym workout” and “Home workout”.',trTabs1c:'Tabs with your program. Tap a tab to open its workouts.',trTabs2:'Muscle group tabs. Tap a tab to see its workouts.',trTabs3:'Create a new workout card: choose a tab and a date.',trTabs4:'Workout card: exercises, sets, reps and weight. Tick the box when done.',trTabs5:'Set log: enter reps and weight for each set.',trTabs6:'Notes: how you felt, technique, what to change.',trProg1:'Last 7 days: workouts, tonnage, streak and exercises done.',trProg2:'Workout history: tap a date to open the card.',trProg3:'Pick an exercise to see its weight chart and best result.',trMeas1:'Log measurements: chest, waist, hips, arm.',trMeas2:'Enter your body weight, target weight and goal. Daily macros are calculated for you.',trMeas3:'Your measurements. You can edit or delete a record.',trNut1:'Swipe the weeks and pick a day.',trNut2:'Add foods to a meal with the “+” button.',trNut3:'Calories, macros and the percentage of your daily target.',trNut4:'Log the water you drink with the “−” and “+” buttons.',trNut5:'Calendar button: pick a month, year and day.',trLib1:'Search for an exercise or machine.',trLib2:'Filter by muscle group and type.',trLib3:'Expand to see the technique and common mistakes.',trLib4:'Add the exercise to your workout.'});
-Object.assign(I.uk,{navHome:'Головна',homeT:'Щоденник тренувань',homeLead:'Плануй тренування, стеж за прогресом, харчуванням і замірами.',f1:'План і картки тренувань',f2:'Прогрес: тоннаж, серія днів, графіки',f3:'Заміри, вага, ціль і норма БЖВ',f4:'Харчування: калорії, БЖВ, вода, календар',f5:'Довідник вправ: техніка й типові помилки',f6:'Тренажери й вільна вага',f7:'Вода й денний підсумок',f8:'Українська та англійська мови',subT:'Керування Моєю Підпискою',subModeT:'Режим підписки',subHint:'Обери режим, який тобі підходить.',subCur:'Твій режим',subPick:'Обрати',subSame:'Цей режим уже активний',subChanged:'Режим змінено',sUserT:'Користувацький',sUserD:'Базовий щоденник для себе.',sF1:'План і картки тренувань',sF2:'Заміри, вага й ціль',sF3:'Харчування: БЖВ і вода',sPlusT:'Користувацький +',sPlusD:'Більше можливостей для себе.',sPlusPrice:'99 ₴ / міс',sF4:'Усе з «Користувацького»',sF5:'Прогрес: тоннаж, серія, графіки',sF6:'Довідник вправ і фільтри',sTrainerT:'Тренер',sTrainerD:'Свої тренування і клієнти наживо.',sTrainerPrice:'299 ₴ / міс',sF7:'Усе з «Користувацького +»',sF8:'Окремий щоденник тренера',sF9:'Клієнти й зміни наживо',sF10:'Код тренера для клієнтів',sClientT:'Клієнт',sClientD:'Програма від тренера наживо.',sF11:'Програма від тренера',sF12:'Звіт про тренування',sF13:'Заміри, харчування й вода',profileT:'Налаштування Профілю',myProfile:'Мій Профіль',avL:'Аватар',nameL:'Імʼя',birthdayL:'День народження',profileSaved:'Профіль збережено',emailChFail:'Не вдалося змінити пошту. Увійди знову і спробуй.',codeCopied:'Код скопійовано',copyFail:'Не вдалося скопіювати',copyCode:'Скопіювати код'});
-Object.assign(I.en,{navHome:'Home',homeT:'Training Programs',homeLead:'Plan workouts and track progress, nutrition and measurements.',f1:'Workout plan and cards',f2:'Progress: tonnage, streak, charts',f3:'Measurements, weight, goal and macro target',f4:'Nutrition: calories, macros, water, calendar',f5:'Exercise library: technique and common mistakes',f6:'Machines and free weights',f7:'Water and daily total',f8:'Ukrainian and English',subT:'Manage My Subscription',subModeT:'Subscription mode',subHint:'Pick the mode that fits you.',subCur:'Current mode',subPick:'Choose',subSame:'This mode is already active',subChanged:'Mode changed',sUserT:'User',sUserD:'A basic diary for yourself.',sF1:'Workout plan and cards',sF2:'Measurements, weight and goal',sF3:'Nutrition: macros and water',sPlusT:'User +',sPlusD:'More features for yourself.',sPlusPrice:'99 ₴ / month',sF4:'Everything from “User”',sF5:'Progress: tonnage, streak, charts',sF6:'Exercise library and filters',sTrainerT:'Trainer',sTrainerD:'Your own workouts and live clients.',sTrainerPrice:'299 ₴ / month',sF7:'Everything from “User +”',sF8:'A separate trainer diary',sF9:'Clients and live changes',sF10:'Trainer code for clients',sClientT:'Client',sClientD:'A live program from a trainer.',sF11:'Program from a trainer',sF12:'Workout reports',sF13:'Measurements, nutrition and water',profileT:'Profile Settings',myProfile:'My Profile',avL:'Avatar',nameL:'Name',birthdayL:'Birthday',profileSaved:'Profile saved',emailChFail:'Could not change the email. Sign in again and try.',codeCopied:'Code copied',copyFail:'Could not copy',copyCode:'Copy code'});
+Object.assign(I.uk,{navHome:'Головна',backT:'Назад',homeT:'Щоденник тренувань',homeLead:'Плануй тренування, стеж за прогресом, харчуванням і замірами.',f1:'План і картки тренувань',f2:'Прогрес: тоннаж, серія днів, графіки',f3:'Заміри, вага, ціль і норма БЖВ',f4:'Харчування: калорії, БЖВ, вода, календар',f5:'Довідник вправ: техніка й типові помилки',f6:'Тренажери й вільна вага',f7:'Вода й денний підсумок',f8:'Українська та англійська мови',subT:'Керування Моєю Підпискою',subModeT:'Режим підписки',subHint:'Обери режим, який тобі підходить.',subCur:'Твій режим',subPick:'Обрати',subSame:'Цей режим уже активний',subChanged:'Режим змінено',sUserT:'Користувацький',sUserD:'Базовий щоденник для себе.',sF1:'План і картки тренувань',sF2:'Заміри, вага й ціль',sF3:'Харчування: БЖВ і вода',sPlusT:'Користувацький +',sPlusD:'Більше можливостей для себе.',sPlusPrice:'99 ₴ / міс',sF4:'Усе з «Користувацького»',sF5:'Прогрес: тоннаж, серія, графіки',sF6:'Довідник вправ і фільтри',sTrainerT:'Тренер',sTrainerD:'Свої тренування і клієнти наживо.',sTrainerPrice:'299 ₴ / міс',sF7:'Усе з «Користувацького +»',sF8:'Окремий щоденник тренера',sF9:'Клієнти й зміни наживо',sF10:'Код тренера для клієнтів',sClientT:'Клієнт',sClientD:'Програма від тренера наживо.',sF11:'Програма від тренера',sF12:'Звіт про тренування',sF13:'Заміри, харчування й вода',profileT:'Налаштування Профілю',myProfile:'Мій Профіль',avL:'Аватар',nameL:'Імʼя',birthdayL:'День народження',profileSaved:'Профіль збережено',emailChFail:'Не вдалося змінити пошту. Увійди знову і спробуй.',codeCopied:'Код скопійовано',copyFail:'Не вдалося скопіювати',copyCode:'Скопіювати код'});
+Object.assign(I.en,{navHome:'Home',backT:'Back',homeT:'Training Programs',homeLead:'Plan workouts and track progress, nutrition and measurements.',f1:'Workout plan and cards',f2:'Progress: tonnage, streak, charts',f3:'Measurements, weight, goal and macro target',f4:'Nutrition: calories, macros, water, calendar',f5:'Exercise library: technique and common mistakes',f6:'Machines and free weights',f7:'Water and daily total',f8:'Ukrainian and English',subT:'Manage My Subscription',subModeT:'Subscription mode',subHint:'Pick the mode that fits you.',subCur:'Current mode',subPick:'Choose',subSame:'This mode is already active',subChanged:'Mode changed',sUserT:'User',sUserD:'A basic diary for yourself.',sF1:'Workout plan and cards',sF2:'Measurements, weight and goal',sF3:'Nutrition: macros and water',sPlusT:'User +',sPlusD:'More features for yourself.',sPlusPrice:'99 ₴ / month',sF4:'Everything from “User”',sF5:'Progress: tonnage, streak, charts',sF6:'Exercise library and filters',sTrainerT:'Trainer',sTrainerD:'Your own workouts and live clients.',sTrainerPrice:'299 ₴ / month',sF7:'Everything from “User +”',sF8:'A separate trainer diary',sF9:'Clients and live changes',sF10:'Trainer code for clients',sClientT:'Client',sClientD:'A live program from a trainer.',sF11:'Program from a trainer',sF12:'Workout reports',sF13:'Measurements, nutrition and water',profileT:'Profile Settings',myProfile:'My Profile',avL:'Avatar',nameL:'Name',birthdayL:'Birthday',profileSaved:'Profile saved',emailChFail:'Could not change the email. Sign in again and try.',codeCopied:'Code copied',copyFail:'Could not copy',copyCode:'Copy code'});
 let needLogin=false,started=false,seeded=false,planReady=false;
 const _render=render;
 render=function(){
@@ -2167,11 +2218,12 @@ render=function(){
  if(!needLogin){
   if(db&&!planReady)return;
   const live=!!db&&(mode==='trainer'||mode==='client');
-  if(db&&mode==='client'&&!linkData)return renderJoin();
+  if(db&&mode==='client'&&!linkData&&!FORCE_CLIENT.includes(myEmail))return renderJoin();
   _render();$('#status').hidden=!live;const cd=$('#conn');if(cd)cd.hidden=!live;return
  }
  document.documentElement.lang=lang;
  $('#bMenu').hidden=true;setDrawer(false);$('#drawer').innerHTML='';const lbc=$('#bCal');if(lbc)lbc.hidden=true;
+ const lbb=$('#bBack');if(lbb)lbb.hidden=true;
  $('#h1').innerHTML=titleHTML();
  $('#sub').textContent=t('sub');
  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
@@ -2190,6 +2242,10 @@ function applyMode(m){
 async function loadPlan(){
  let m='';
  try{const s=await db.doc('users/'+authUid).get();if(s.exists){const dd=s.data();m=String(dd.mode||'');profile={name:String(dd.name||''),birthday:String(dd.birthday||''),avatar:EIC[dd.avatar]?dd.avatar:'bolt'}}}catch(e){}
+ if(FORCE_CLIENT.includes(myEmail)){
+  if(m!=='client'){try{await db.doc('users/'+authUid).set({mode:'client'},{merge:true})}catch(e){}}
+  m='client';
+ }
  applyMode(m||(isOwner()?'trainer':'user'));
  planReady=true;
  try{if(localStorage.getItem(KEY+'.fresh')){localStorage.removeItem(KEY+'.fresh');view='home'}}catch(e){}
@@ -2212,6 +2268,7 @@ function renderJoin(){
  $('#drawer').innerHTML=drawerHTML();
  const jbc=$('#bCal');if(jbc)jbc.hidden=true;
  const jst=$('#status');if(jst)jst.hidden=true;const jcd=$('#conn');if(jcd)jcd.hidden=true;
+ const jbb=$('#bBack');if(jbb)jbb.hidden=true;
  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
  $('#main').innerHTML=`<form id="join" class="card"><h2>${esc(t('joinT'))}</h2><p class="muted">${esc(t('joinHint'))}</p>
   <label>${esc(t('codeL'))}<input id="tcode" maxlength="12" autocomplete="off" required style="text-transform:uppercase"></label>
@@ -2284,10 +2341,10 @@ document.addEventListener('click',e=>{
    myEmail=String(u.email||'').toLowerCase();
    if(!started){started=true;db=firebase.firestore();
     const p=db.enablePersistence?db.enablePersistence({synchronizeTabs:true}):Promise.resolve();
-    Promise.resolve(p).catch(()=>{}).then(()=>loadPlan()).then(loadAux).then(()=>{if(mode!=='client'||linkData)startCloud();render()});
+    Promise.resolve(p).catch(()=>{}).then(()=>loadPlan()).then(loadAux).then(()=>{if(mode!=='client'||linkData||FORCE_CLIENT.includes(myEmail))startCloud();render()});
    }
    render();
-  }else{isTrainer=false;authUid='';myEmail='';mode='client';view='tabs';viewUid='';myCode='';clients=[];linkData=null;profile={name:'',birthday:'',avatar:'bolt'};migP=null;started=false;planReady=false;needLogin=true;render()}
+  }else{isTrainer=false;authUid='';myEmail='';mode='client';view='tabs';viewUid='';myCode='';clients=[];linkData=null;profile={name:'',birthday:'',avatar:'bolt'};migP=null;started=false;planReady=false;needLogin=true;navStack=[];navRestore=null;navBacking=false;render()}
  });
 })();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{
