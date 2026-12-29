@@ -589,7 +589,7 @@ const FOODS=[
 
 const KEY='trainingDiary.v2',OLD='trainingDiary.v1',LK='trainingDiary.lang';
 const $=s=>document.querySelector(s);
-const TRAINER_EMAILS=['ibraimhelden@gmail.com','milapaliy@gmail.com'];const FORCE_CLIENT=['milapaliy@gmail.com'];let isTrainer=false,authUid='',myEmail='';
+const TRAINER_EMAILS=['ibraimhelden@gmail.com','milapaliy@gmail.com'];const RESTORE_CLIENT=['milapaliy@gmail.com'];let isTrainer=false,authUid='',myEmail='',clientOwn=false;
 const MODES=['user','plus','trainer','client'];let mode='client',viewUid='',myCode='',clients=[],linkData=null;
 const ALLOWED={user:['home','settings','profile','sub','tabs','measure','nutrition'],plus:['home','settings','profile','sub','tabs','progress','measure','nutrition','lib'],client:['home','settings','profile','sub','tabs','progress','measure','nutrition'],trainer:['home','settings','profile','sub','tabs','progress','measure','nutrition','lib']};
 const canView=v=>(ALLOWED[mode]||ALLOWED.user).includes(v);
@@ -730,6 +730,24 @@ function deleteWithUndo(list){
 }
 
 let unsubs=[],cloudTimer=null,retryTimer=null,retryStep=0,cloudHooks=false,migP=null;
+async function restoreClientData(){
+ const uid=authUid,have={};
+ for(const col of COLS){
+  const snap=await db.collection('users/'+uid+'/client_'+col).get();
+  have[col]=new Set(snap.docs.map(d=>d.id));
+ }
+ const copy=async(col,d)=>{
+  if(have[col].has(d.id))return;
+  await db.doc('users/'+uid+'/client_'+col+'/'+d.id).set(d.data());
+  have[col].add(d.id);
+ };
+ for(const src of ['users/'+uid+'/coach_','']){
+  for(const col of COLS){
+   let snap;try{snap=await db.collection(src+col).get()}catch(e){continue}
+   for(const d of snap.docs)await copy(col,d);
+  }
+ }
+}
 function migrateLegacy(){
  if(!isOwner()||!db||!authUid||viewUid)return Promise.resolve();
  if(!migP)migP=(async()=>{
@@ -2218,7 +2236,7 @@ render=function(){
  if(!needLogin){
   if(db&&!planReady)return;
   const live=!!db&&(mode==='trainer'||mode==='client');
-  if(db&&mode==='client'&&!linkData&&!FORCE_CLIENT.includes(myEmail))return renderJoin();
+  if(db&&mode==='client'&&!linkData&&!clientOwn)return renderJoin();
   _render();$('#status').hidden=!live;const cd=$('#conn');if(cd)cd.hidden=!live;return
  }
  document.documentElement.lang=lang;
@@ -2240,11 +2258,18 @@ function applyMode(m){
  norm=loadNorm();normManual=loadNormManual();goal=loadGoal();water=loadWater();msets=loadSets();nutFold={};
 }
 async function loadPlan(){
- let m='';
- try{const s=await db.doc('users/'+authUid).get();if(s.exists){const dd=s.data();m=String(dd.mode||'');profile={name:String(dd.name||''),birthday:String(dd.birthday||''),avatar:EIC[dd.avatar]?dd.avatar:'bolt'}}}catch(e){}
- if(FORCE_CLIENT.includes(myEmail)){
-  if(m!=='client'){try{await db.doc('users/'+authUid).set({mode:'client'},{merge:true})}catch(e){}}
-  m='client';
+ let m='',restored=false;
+ clientOwn=false;
+ try{const s=await db.doc('users/'+authUid).get();if(s.exists){const dd=s.data();m=String(dd.mode||'');restored=!!dd.clientRestored;profile={name:String(dd.name||''),birthday:String(dd.birthday||''),avatar:EIC[dd.avatar]?dd.avatar:'bolt'}}}catch(e){}
+ if(RESTORE_CLIENT.includes(myEmail)){
+  if(restored){clientOwn=true}
+  else{
+   try{
+    await restoreClientData();
+    await db.doc('users/'+authUid).set({mode:'client',clientRestored:true,legacyMigrated:true},{merge:true});
+    m='client';clientOwn=true;
+   }catch(e){}
+  }
  }
  applyMode(m||(isOwner()?'trainer':'user'));
  planReady=true;
@@ -2341,10 +2366,10 @@ document.addEventListener('click',e=>{
    myEmail=String(u.email||'').toLowerCase();
    if(!started){started=true;db=firebase.firestore();
     const p=db.enablePersistence?db.enablePersistence({synchronizeTabs:true}):Promise.resolve();
-    Promise.resolve(p).catch(()=>{}).then(()=>loadPlan()).then(loadAux).then(()=>{if(mode!=='client'||linkData||FORCE_CLIENT.includes(myEmail))startCloud();render()});
+    Promise.resolve(p).catch(()=>{}).then(()=>loadPlan()).then(loadAux).then(()=>{if(mode!=='client'||linkData||clientOwn)startCloud();render()});
    }
    render();
-  }else{isTrainer=false;authUid='';myEmail='';mode='client';view='tabs';viewUid='';myCode='';clients=[];linkData=null;profile={name:'',birthday:'',avatar:'bolt'};migP=null;started=false;planReady=false;needLogin=true;navStack=[];navRestore=null;navBacking=false;render()}
+  }else{isTrainer=false;authUid='';myEmail='';mode='client';clientOwn=false;view='tabs';viewUid='';myCode='';clients=[];linkData=null;profile={name:'',birthday:'',avatar:'bolt'};migP=null;started=false;planReady=false;needLogin=true;navStack=[];navRestore=null;navBacking=false;render()}
  });
 })();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{
