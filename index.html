@@ -321,12 +321,46 @@ body.coach .hico.gold{color:#7be9ff;filter:drop-shadow(0 0 5px #7be9ffaa)}
 .mistakes p.muted .hico.warn{vertical-align:-.32em;margin-right:5px}
 .setlog .sl>b{color:#3ffbff;font-weight:800;text-shadow:0 0 5px #3ffbff,0 0 11px #3ffbff99}
 body.coach .setlog .sl>b{color:#ffe66b;text-shadow:0 0 5px #ffe66b,0 0 11px #ffe66b99}
-body.coach .csub-home-ico,.csub .eic.home{width:1.8em;height:1.8em;filter:drop-shadow(0 0 7px #ffd166cc)}
+.csub .eic.home{width:1.6em;height:1.6em;filter:none}
 .csub .eic.gym{width:1.45em;height:1.45em}
+.csub button{display:inline-flex;align-items:center;gap:8px}
+.csub .hico{margin-right:0}
+#main h2 .hico{margin-right:0}
 .topr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .calbtn{min-height:38px;height:38px;padding:4px 9px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border-color:#22e4ff77;color:var(--cyan)}
 .calbtn .eic{width:26px;height:26px;filter:drop-shadow(0 0 5px #22e4ff88)}
 body.coach .calbtn{border-color:#ffb34777}
+.calrow{display:flex;justify-content:flex-end;margin:0 0 8px}
+.tlogo{display:inline-flex;flex:none}
+.tlogo .eic{width:1.3em;height:1.3em;filter:drop-shadow(0 0 6px #22e4ffaa)}
+body.coach .tlogo .eic{filter:drop-shadow(0 0 6px #ffb347aa)}
+.dic.k-home{color:#ffd166}
+/* ---- Головна, профіль, підписка ---- */
+.feat{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.feat div{display:flex;align-items:flex-start;gap:10px;font-size:14px}
+.feat .hico{margin:2px 0 0;flex:none}
+.modegrid{display:grid;gap:12px}
+@media (min-width:680px){.modegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modecard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:16px;border-radius:16px;background:linear-gradient(160deg,var(--card),#0a0f1e);border:1px solid var(--line);min-height:0;height:auto;width:100%;transition:border-color .15s,box-shadow .15s}
+.modecard:hover{border-color:var(--cyan)}
+.modecard.on{border-color:var(--cyan);box-shadow:0 0 14px #22e4ff44}
+.modecard h3{font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.modecard .price{font-size:17px;font-weight:700;color:var(--cyan);text-shadow:0 0 8px #22e4ff55}
+.modecard p{font-size:13px;color:var(--muted)}
+.modecard ul{list-style:none;display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+.modecard li{display:flex;gap:7px}
+.modecard li::before{content:'•';color:var(--cyan)}
+.modecard .cur{font-size:11px;border:1px solid var(--green);color:var(--green);border-radius:20px;padding:1px 8px}
+body.coach .modecard .price{color:#ffb347;text-shadow:0 0 8px #ffb34755}
+body.coach .modecard li::before{color:#ffb347}
+.avchips{display:flex;flex-wrap:wrap;gap:8px}
+.avchips button{width:52px;height:52px;min-height:52px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:14px}
+.avchips button.on{border-color:var(--cyan);box-shadow:0 0 10px #22e4ff55}
+.avchips .eic{width:30px;height:30px}
+.setrow{display:flex;flex-direction:column;gap:10px}
+.setrow .ditem{border:1px solid var(--line);background:var(--card2);min-height:48px}
+.cpbtn{min-height:28px;height:28px;width:30px;padding:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:4px;border-color:var(--cyan);color:var(--cyan)}
+.cpbtn .eic{width:18px;height:18px}
 .calbar{display:flex;gap:8px;margin-top:10px}
 .calbar select{flex:1 1 0;min-width:0}
 .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;text-align:center}
@@ -350,7 +384,7 @@ body.coach .calbtn{border-color:#ffb34777}
     <span id="conn" class="conn" role="status"></span>
     <button id="bMenu" class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="ttl"><h1 id="h1"></h1><p class="muted" id="sub"></p></div>
-    <div class="topr"><div class="seg"><button data-lang="uk">UA</button><button data-lang="en">EN</button></div><button id="bCal" class="calbtn" hidden aria-label="Календар" title="Календар"></button></div>
+    <div class="topr"><div class="seg"><button data-lang="uk">UA</button><button data-lang="en">EN</button></div></div>
   </header>
   <div id="warn" class="card"></div>
   <main id="main"></main>
@@ -551,7 +585,7 @@ const KEY='trainingDiary.v2',OLD='trainingDiary.v1',LK='trainingDiary.lang';
 const $=s=>document.querySelector(s);
 const TRAINER_EMAILS=['ibraimhelden@gmail.com','milapaliy@gmail.com'];let isTrainer=false,authUid='',myEmail='';
 const MODES=['user','plus','trainer','client'];let mode='client',viewUid='',myCode='',clients=[],linkData=null;
-const ALLOWED={user:['tabs','measure','nutrition'],plus:['tabs','progress','measure','nutrition','lib'],client:['tabs','progress','measure','nutrition'],trainer:['tabs','progress','measure','nutrition','lib']};
+const ALLOWED={user:['home','settings','profile','sub','tabs','measure','nutrition'],plus:['home','settings','profile','sub','tabs','progress','measure','nutrition','lib'],client:['home','settings','profile','sub','tabs','progress','measure','nutrition'],trainer:['home','settings','profile','sub','tabs','progress','measure','nutrition','lib']};
 const canView=v=>(ALLOWED[mode]||ALLOWED.user).includes(v);
 const isOwner=()=>TRAINER_EMAILS.includes(String(myEmail||'').toLowerCase());
 const genCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
@@ -831,7 +865,12 @@ document.addEventListener('scroll',e=>{
  paintDrum(el);
 },true);
 const topH=document.querySelector('.top');
-const topSc=()=>{if(topH)topH.classList.toggle('sc',window.scrollY>0)};
+const topSc=()=>{
+ if(!topH)return;
+ const row=document.querySelector('#main .csub')||document.querySelector('#main [data-tab]');
+ const mark=row?(row.closest('.row')||row).getBoundingClientRect().bottom<topH.getBoundingClientRect().bottom:window.scrollY>0;
+ topH.classList.toggle('sc',mark);
+};
 window.addEventListener('scroll',topSc,{passive:true});topSc();
 const weightKind=n=>{
  const e=libOf(n),txt=[n,e?e[1]:'',e?e[2]:''].join(' ');
@@ -878,7 +917,7 @@ function itemHTML(i,n){
 function workoutHTML(w){
  const s=stats([w]),id=esc(w.id),its=itemsOf(w.id),fold=!!its.length&&((s.all&&!s.left)||its.length===1);
  return `<article class="card ${s.all&&!s.left?'complete':''}${fold?' canfold':''}${fold&&folded.has(w.id)?' fold':''}" data-w="${id}">
- <div class="head"><div><h2><span class="hico">${icoI(tabIcon(w.tab))}</span>${esc(wTitle(w))}</h2><p class="muted">${emImg('folder')} ${esc(tabName(T(w.tab)))} · ${emImg('calendar')} ${nice(w.date)}<br>${emImg('note')} ${esc(navTxt('written'))}: ${stamp(w.created)}</p></div>
+ <div class="head"><div><h2>${esc(wTitle(w))}</h2><p class="muted">${emImg('folder')} ${esc(tabName(T(w.tab)))} · ${emImg('calendar')} ${nice(w.date)}<br>${emImg('note')} ${esc(navTxt('written'))}: ${stamp(w.created)}</p></div>
  <div class="row">${isTrainer?`<button data-a="edit" title="${esc(t('editT'))}" aria-label="${esc(t('editT'))}">${emImg('edit')}</button>`:''}${mode==='client'?'':`<button data-a="copy" title="${esc(t('repT'))}" aria-label="${esc(t('repT'))}">${emImg('copy')}${esc(navTxt('repeat'))}</button>`}${isTrainer?`<button class="danger" data-a="delw" title="${esc(t('delT'))}" aria-label="${esc(t('delT'))}">${emImg('trash')}</button>`:''}${progress([w])}</div></div>
  ${its.map((i,n)=>itemHTML(i,n+1)).join('')}
  <form class="add" data-form="item">
@@ -893,19 +932,16 @@ function workoutHTML(w){
 }
 const empty=x=>`<div class="card empty">${x}</div>`;
 const titleText=()=>role==='coach'?(lang==='en'?'Trainer diary':'Щоденник тренера'):(lang==='en'?'Training Programs':'Щоденник тренувань');
-const titleHTML=()=>`<span class="emoji">${role==='coach'?'🏋️':'⚡'}</span><span class="grad">${esc(titleText())}</span>`;
+const titleHTML=()=>`<span class="tlogo">${emImg(role==='coach'?'coach':'bolt')}</span><span class="grad">${esc(titleText())}</span>`;
 const navTxt=k=>t(k).replace(/^[^\p{L}\p{N}]+/u,'');
 const drawerHTML=()=>`
  <div class="dh">${titleHTML()}<p class="muted">${esc(t(role==='coach'?'subCoach':'sub'))}</p></div>
  <span id="status" class="pill"></span>
- <nav class="dnav">${[['tabs','navTabs','dumb'],['progress','navProgress','chart'],['measure','navMeasure','ruler'],['nutrition','navNutr','apple'],['lib','navLib','book']].filter(([v])=>canView(v)).map(([v,k,ic])=>`<button class="ditem ${view===v?'on':''}" data-view="${v}"><span class="dlab"><span class="dic k-${v}">${svgI(ic)}</span><span>${esc(navTxt(k))}</span></span></button>`).join('')}</nav>
+ <nav class="dnav"><button class="ditem ${view==='home'?'on':''}" data-view="home"><span class="dlab"><span class="dic k-home">${icoI('home')}</span><span>${esc(t('navHome'))}</span></span></button>${[['tabs','navTabs','dumb'],['progress','navProgress','chart'],['measure','navMeasure','ruler'],['nutrition','navNutr','apple'],['lib','navLib','book']].filter(([v])=>canView(v)).map(([v,k,ic])=>`<button class="ditem ${view===v?'on':''}" data-view="${v}"><span class="dlab"><span class="dic k-${v}">${svgI(ic)}</span><span>${esc(navTxt(k))}</span></span></button>`).join('')}</nav>
  <div class="dsep"></div>
- ${mode==='trainer'?`<div class="dsep"></div><div class="dsub"><b>${esc(t('myCodeT'))}: ${esc(myCode||'…')}</b><p class="muted">${esc(t('codeHint'))}</p></div>${clients.length?clients.map(c=>`<button class="ditem ${viewUid===c.uid?'on':''}" data-client="${esc(c.uid)}">👤 ${esc(c.email||c.uid)}</button>`).join(''):`<p class="muted" style="padding:0 12px">${esc(t('noClients'))}</p>`}<div class="dsep"></div>`:''}
- <button class="ditem" id="bSet" aria-expanded="${setOpen}"><span class="dlab"><span class="dic k-menu">${svgI('gear')}</span><span>${esc(navTxt('navMenu'))}</span></span><span>${setOpen?'▾':'▸'}</span></button>
- ${setOpen?`<div class="dsub"><button class="ditem" data-a="export">${t('exp')}</button><button class="ditem" data-a="import">${t('imp')}</button>${db?`<button class="ditem" data-a="chpass">${t('chpass')}</button>`:''}</div>`:''}
- <input type="file" id="file" accept=".json" hidden>
- ${db?`<button class="ditem danger dout" id="bOut">${t('signOut')}</button>`:''}`;
-let drawerOpen=false,setOpen=false,drawerPrev=null;
+ ${mode==='trainer'?`<div class="dsep"></div><div class="dsub"><b>${esc(t('myCodeT'))}: ${esc(myCode||'…')}${myCode?` <button class="cpbtn" type="button" data-a="copycode" aria-label="${esc(t('copyCode'))}" title="${esc(t('copyCode'))}">${emImg('copy')}</button>`:''}</b><p class="muted">${esc(t('codeHint'))}</p></div>${clients.length?clients.map(c=>`<button class="ditem ${viewUid===c.uid?'on':''}" data-client="${esc(c.uid)}">👤 ${esc(c.email||c.uid)}</button>`).join(''):`<p class="muted" style="padding:0 12px">${esc(t('noClients'))}</p>`}<div class="dsep"></div>`:''}
+ <button class="ditem ${view==='settings'?'on':''}" data-view="settings"><span class="dlab"><span class="dic k-menu">${svgI('gear')}</span><span>${esc(navTxt('navMenu'))}</span></span></button>`;
+let drawerOpen=false,drawerPrev=null;
 function setDrawer(open){
  const was=drawerOpen;drawerOpen=open;
  const d=$('#drawer'),s=$('#scrim'),m=$('#bMenu');
@@ -970,7 +1006,7 @@ function tourShow(){
 function tourNext(){if(!tourList)return;if(tourStep>=tourList.length-1){tourMark();tourClear();return}tourStep++;tourShow()}
 function tourSkip(){tourMark();tourClear()}
 function tourTick(){
- if(needLogin||viewUid)return;
+ if(needLogin||viewUid){if(tourList)tourClear();return}
  if(FIREBASE_CONFIG.apiKey&&!authUid)return;
  if(tourList&&tourView===view)return;
  if(tourList)tourClear();
@@ -981,12 +1017,53 @@ function tourTick(){
  if(view==='tabs'&&!data.tabs.length)return;
  tourList=list;tourStep=0;tourView=view;tourShow();
 }
+/* ---------- Головна, профіль, підписка ---------- */
+let profile={name:'',birthday:'',avatar:'bolt'};
+const AVATARS=['bolt','gym','home','flame','star','heart'];
+const SUBS=[
+ ['user','sUserT','sUserD','',['sF1','sF2','sF3']],
+ ['plus','sPlusT','sPlusD','sPlusPrice',['sF4','sF5','sF6']],
+ ['trainer','sTrainerT','sTrainerD','sTrainerPrice',['sF7','sF8','sF9','sF10']],
+ ['client','sClientT','sClientD','',['sF11','sF12','sF13']]
+];
+const FEATS=[['dumb','f1'],['chart','f2'],['ruler','f3'],['apple','f4'],['book','f5'],['gym','f6'],['drop','f7'],['star','f8']];
+function modeCards(){
+ return `<div class="modegrid">${SUBS.map(([k,tt,dd,pr,fs])=>`<button type="button" class="modecard ${mode===k?'on':''}" data-mode="${k}">
+  <h3><span>${esc(t(tt))}</span>${mode===k?`<span class="cur">${esc(t('subCur'))}</span>`:''}</h3>
+  ${pr?`<span class="price">${esc(t(pr))}</span>`:''}
+  <p>${esc(t(dd))}</p>
+  <ul>${fs.map(f=>`<li><span>${esc(t(f))}</span></li>`).join('')}</ul>
+  ${mode!==k?`<span class="muted">${esc(t('subPick'))}</span>`:''}
+ </button>`).join('')}</div>`;
+}
+function homeHTML(){
+ return `<div class="card"><h2><span class="tlogo">${emImg('bolt')}</span>${esc(t('homeT'))}</h2><p class="muted">${esc(t('homeLead'))}</p>
+  <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
+  <div class="card"><h2>${esc(t('subModeT'))}</h2><p class="muted">${esc(t('subHint'))}</p></div>${modeCards()}`;
+}
+function settingsHTML(){
+ return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
+  <button type="button" class="ditem" data-a="profile"><span class="dlab"><span class="dic k-measure">${emImg(profile.avatar)}</span><span>${esc(t('myProfile'))}</span></span></button>
+  <button type="button" class="ditem" data-a="sub"><span class="dlab"><span class="dic k-coach">${emImg('star')}</span><span>${esc(t('subT'))}</span></span></button>
+ </div></div>
+ ${db?`<div class="card"><div class="setrow"><button type="button" class="ditem" data-a="chpass">${esc(t('chpass'))}</button><button type="button" class="ditem danger" id="bOut">${esc(t('signOut'))}</button></div></div>`:''}`;
+}
+function profileHTML(){
+ return `<div class="card"><h2>${esc(t('profileT'))}</h2>
+ <form data-form="profile" style="margin-top:10px">
+  <p class="muted">${esc(t('avL'))}</p><input type="hidden" name="avatar" value="${esc(profile.avatar)}"><div class="avchips" style="margin-top:6px">${AVATARS.map(k=>`<button type="button" data-a="pickav" data-v="${k}" class="${profile.avatar===k?'on':''}" aria-label="${esc(t('avL'))} ${k}">${emImg(k)}</button>`).join('')}</div>
+  <label style="margin-top:12px">${esc(t('nameL'))}<input name="name" autocomplete="name" maxlength="60" value="${esc(profile.name)}"></label>
+  <label style="margin-top:10px">${esc(t('email'))}<input name="email" type="email" autocomplete="email" value="${esc(myEmail)}"></label>
+  <label style="margin-top:10px">${esc(t('birthdayL'))}<input name="birthday" type="date" value="${esc(profile.birthday)}"></label>
+  <div class="row" style="margin-top:12px"><button class="primary">${esc(t('save'))}</button></div>
+ </form></div>`;
+}
+const subHTML=()=>`<div class="card"><h2>${esc(t('subT'))}</h2><p class="muted">${esc(t('subHint'))}</p></div>${modeCards()}`;
 function render(){
  document.documentElement.lang=lang;
  document.body.classList.toggle('coach',role==='coach');
  if(!canView(view))view='tabs';
  const bm=$('#bMenu');if(bm){bm.hidden=false;bm.setAttribute('aria-label',lang==='en'?'Menu':'Меню')}
- const bc=$('#bCal');if(bc){bc.hidden=!(view==='nutrition'&&canView('nutrition'));bc.innerHTML=emImg('calendar');bc.setAttribute('aria-label',t('calendar'));bc.title=t('calendar')}
  $('#h1').innerHTML='';
  $('#sub').textContent='';
  $('#foot').textContent=db?t('footCloud'):t('footLocal');
@@ -995,7 +1072,11 @@ function render(){
  renderStatus();
  if(!T(tab)&&data.tabs.length)tab=data.tabs[0].id;
  let h='';
- if(view==='tabs'){
+ if(view==='home')h+=homeHTML();
+ else if(view==='settings')h+=settingsHTML();
+ else if(view==='profile')h+=profileHTML();
+ else if(view==='sub')h+=subHTML();
+ else if(view==='tabs'){
   const tabs=visibleTabs();if(!tabs.some(x=>x.id===tab))tab=tabs[0]?tabs[0].id:'';
   const cur=T(tab);
   const list=data.workouts.filter(w=>w.tab===tab&&inSub(w)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
@@ -1011,7 +1092,7 @@ function render(){
   const groups=role==='coach'?[['gym',allProg('gym')],['home',allProg('home')]]:[['',allProg()]];
   let shown=false;
   for(const [sb,map] of groups){
-   if(role==='coach')h+=`<h2 style="margin:14px 0 8px"><span class="hico">${icoI(sb)}</span>${esc(navTxt(sb==='gym'?'cGym':'cHome'))}</h2>`;
+   if(role==='coach')h+=`<h2 style="margin:14px 0 8px;display:flex;align-items:center;gap:8px"><span class="hico">${icoI(sb)}</span>${esc(navTxt(sb==='gym'?'cGym':'cHome'))}</h2>`;
    if(!map.size){if(role==='coach')h+=empty(t('noProg'));continue}
    shown=true;
    const names=[...map.entries()].sort((a,b)=>String(b[1][b[1].length-1].date).localeCompare(String(a[1][a[1].length-1].date)));
@@ -1036,6 +1117,7 @@ function render(){
   if(mCh)h+=`<div class="card">${mCh}</div>`;
   h+=list.map(m=>`<article class="card" data-m="${esc(m.id)}"><div class="head"><h2><span class="hico gold">${svgI('ruler')}</span>${nice(m.date)}</h2><div class="row"><button data-a="editm" title="${esc(t('editT'))}" aria-label="${esc(t('editMT'))}">${emImg('edit')}</button><button class="danger" data-a="delm" title="${esc(t('delMQ'))}" aria-label="${esc(t('delMQ'))}">${emImg('trash')}</button></div></div><div class="fields" style="max-width:100%">${[['chest','mChest'],['waist','mWaist'],['hips','mHips'],['arm','mArm']].filter(([k])=>String(m[k]||'').trim()).map(([k,l])=>`<div><span class="muted">${esc(t(l))}</span><br>${esc(m[k])}</div>`).join('')||`<span class="muted">—</span>`}</div></article>`).join('')||empty(t('noM'));
  }else if(view==='nutrition'){
+  h+=`<div class="calrow"><button type="button" id="bCal" class="calbtn" aria-label="${esc(t('calendar'))}" title="${esc(t('calendar'))}">${emImg('calendar')}</button></div>`;
   h+=nutritionHTML();
  }else if(view==='lib'){
   h=`<div class="card"><input id="q" style="width:100%" placeholder="${esc(t('search'))}" value="${esc(query)}"><div class="row" style="margin-top:10px">${['all',...GROUPS].map(g=>`<button data-group="${esc(g)}" class="${g===group?'on':''}">${g==='all'?t('all'):grpName(g)}</button>`).join('')}</div><div class="row" style="margin-top:8px">${[['all','all'],['m','subM'],['f','subF']].map(([v,k])=>`<button data-sub="${v}" class="${sub===v?'on':''}">${t(k)}</button>`).join('')}</div><p class="muted" style="margin-top:10px">${t('safe')}</p></div><div class="grid" id="lib">${libHTML()}</div>`;
@@ -1043,6 +1125,7 @@ function render(){
  if(viewUid&&mode==='trainer')h=`<div class="card"><div class="row"><b>${esc(t('clientOf',(clients.find(c=>c.uid===viewUid)||{}).email||''))}</b><button data-a="backclient">${esc(t('back'))}</button></div></div>`+h;
  $('#main').innerHTML=h;
  initDrums();
+ topSc();
  tourTick();
 }
 let dirty=false;
@@ -1357,7 +1440,12 @@ copy:'<rect x="5" y="4.4" width="11.4" height="15.2" rx="1.8" fill="#eaf2ff"/><r
 trash:'<rect x="6.2" y="6.4" width="11.6" height="14" rx="2" fill="#ff5c8a"/><rect x="4.6" y="4.2" width="14.8" height="2.8" rx="1.4" fill="#ffb3c6"/><rect x="9.4" y="2.6" width="5.2" height="2" rx="1" fill="#ffb3c6"/><path d="M10 9.6v8M14 9.6v8" stroke="#7a1330" stroke-width="1.4" stroke-linecap="round"/>',
 folder:'<path d="M3 6.4c0-1 .8-1.8 1.8-1.8h4.4l2 2.2h9c1 0 1.8.8 1.8 1.8v9.6c0 1-.8 1.8-1.8 1.8H4.8c-1 0-1.8-.8-1.8-1.8z" fill="#ffb347"/><path d="M3 9.6h18v8.6c0 1-.8 1.8-1.8 1.8H4.8c-1 0-1.8-.8-1.8-1.8z" fill="#ffd166"/>',
 note:'<rect x="3.6" y="3.4" width="12.4" height="17.2" rx="1.6" fill="#eaf2ff"/><path d="M6.4 8h7M6.4 11h7M6.4 14h4.6" stroke="#7f97bf" stroke-width="1.2" stroke-linecap="round"/><path d="M13.4 20.4l1.6-4.4 5.5-5.5a1.9 1.9 0 0 1 2.7 2.7L17.7 18.7z" fill="#ffd166" transform="translate(-1.2 -1)"/>',
-calendar:'<rect x="3.2" y="5" width="17.6" height="15.6" rx="2.2" fill="#eaf2ff"/><rect x="3.2" y="5" width="17.6" height="4.4" rx="2.2" fill="#ff5c8a"/><rect x="6.6" y="2.8" width="2.4" height="4" rx="1.2" fill="#cfd8ea"/><rect x="15" y="2.8" width="2.4" height="4" rx="1.2" fill="#cfd8ea"/><g fill="#22e4ff"><rect x="6.4" y="11.4" width="2.4" height="2.4" rx=".6"/><rect x="10.8" y="11.4" width="2.4" height="2.4" rx=".6"/><rect x="15.2" y="11.4" width="2.4" height="2.4" rx=".6"/><rect x="6.4" y="15.6" width="2.4" height="2.4" rx=".6"/><rect x="10.8" y="15.6" width="2.4" height="2.4" rx=".6"/></g>'
+calendar:'<rect x="3.2" y="5" width="17.6" height="15.6" rx="2.2" fill="#eaf2ff"/><rect x="3.2" y="5" width="17.6" height="4.4" rx="2.2" fill="#ff5c8a"/><rect x="6.6" y="2.8" width="2.4" height="4" rx="1.2" fill="#cfd8ea"/><rect x="15" y="2.8" width="2.4" height="4" rx="1.2" fill="#cfd8ea"/><g fill="#22e4ff"><rect x="6.4" y="11.4" width="2.4" height="2.4" rx=".6"/><rect x="10.8" y="11.4" width="2.4" height="2.4" rx=".6"/><rect x="15.2" y="11.4" width="2.4" height="2.4" rx=".6"/><rect x="6.4" y="15.6" width="2.4" height="2.4" rx=".6"/><rect x="10.8" y="15.6" width="2.4" height="2.4" rx=".6"/></g>',
+bolt:'<path d="M13.8 2.2L4.8 13.6h5.3l-1.2 8.2 8.9-11.6h-5.4z" fill="#22e4ff"/><path d="M13.8 2.2L4.8 13.6h3.2z" fill="#b8f6ff"/><path d="M8.9 13.6h4.4l-1.2 8.2z" fill="#8b6cff"/>',
+coach:'<rect x="4.6" y="4" width="14.8" height="17.2" rx="2.2" fill="#ffd166"/><rect x="4.6" y="4" width="3.6" height="17.2" rx="1.8" fill="#ff9f43"/><rect x="8.6" y="2.4" width="6.8" height="3.4" rx="1.4" fill="#ffb347"/><path d="M10.4 9.4h6.4M10.4 12.4h6.4M10.4 15.4h4.2" stroke="#8a5a12" stroke-width="1.2" stroke-linecap="round"/><path d="M2.8 18.2h18.4" stroke="#22e4ff" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>',
+flame:'<path d="M12 2.6c1.2 3.4 4.8 5.2 4.8 9.4a4.8 4.8 0 0 1-9.6 0c0-1.7.7-2.9 1.6-4 .2 1.3.9 2 1.6 2.3-.4-2.7.4-5.7 1.6-7.7z" fill="#ff8a3d"/><path d="M12 20.2a2.6 2.6 0 0 0 2.6-2.6c0-1.4-1.2-2.4-2.6-4-1.4 1.6-2.6 2.6-2.6 4A2.6 2.6 0 0 0 12 20.2z" fill="#ffd166"/>',
+star:'<path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17.1 6.6 20l1-6.1L3.2 9.6l6.1-.9z" fill="#ffd166"/><path d="M12 6.4l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 14.6z" fill="#fff3c4"/>',
+heart:'<path d="M12 20.4l-7.4-7.1c-2-1.9-2-5.3 0-7.2 1.9-1.8 4.9-1.8 6.8 0l.6.6.6-.6c1.9-1.8 4.9-1.8 6.8 0 2 1.9 2 5.3 0 7.2z" fill="#ff5c8a"/><path d="M8.6 7.6c-1.1.2-1.9 1-2.2 2" stroke="#ffc2d4" stroke-width="1.3" stroke-linecap="round"/>'
 };
 const emImg=k=>EIC[k]?`<svg class="eic ${k}" viewBox="0 0 24 24" aria-hidden="true">${EIC[k]}</svg>`:'';
 const icoI=k=>emImg(k)||svgI(k);
@@ -1530,8 +1618,37 @@ function createW(v,src=[]){
  day=w.date;tab=w.tab;return w;
 }
 function addItem(w,name,name2,acc){const it=newItem(w.id,name,name2);it.acc=acc||'';data.items.push(it);persist('items',it);return it}
+function setRole(r){
+ if(r!==role){role=r;try{localStorage.setItem(LK+'.role',r)}catch(e){}}
+ document.body.classList.toggle('coach',role==='coach');
+}
+let baseRole=role;
+function joinModal(){
+ modal(t('joinT'),[{n:'code',l:t('codeL'),req:true}],v=>{joinWithCode(v.code)},t('joinB'));
+}
+async function joinWithCode(raw){
+ const code=String(raw||'').trim().toUpperCase();if(!code)return;
+ try{
+  const s=await db.doc('codes/'+code).get();
+  if(!s.exists){toast(t('codeBad'));return}
+  const dd={trainer:s.data().trainer,code,email:myEmail,since:Date.now()};
+  await db.doc('links/'+authUid).set(dd);linkData=dd;
+  await db.doc('users/'+authUid).set({mode:'client'},{merge:true});
+  mode='client';applyMode('client');switchData('');toast(t('subChanged'));
+ }catch(e){toast(t('joinFail'))}
+}
+async function pickMode(m){
+ if(!MODES.includes(m))return;
+ if(m==='client'&&!(mode==='client'&&linkData)){joinModal();return}
+ if(m===mode){toast(t('subSame'));return}
+ mode=m;applyMode(m);
+ if(db){try{await db.doc('users/'+authUid).set({mode:m},{merge:true})}catch(e){toast(t('saveFail'))};linkData=null;myCode='';clients=[];await loadAux()}
+ switchData('');toast(t('subChanged'));
+}
 function switchData(uid){
  viewUid=(uid&&mode==='trainer')?uid:'';
+ setRole(viewUid?'client':baseRole);
+ try{lang=localStorage.getItem(langKey())==='en'?'en':'uk'}catch(e){}
  for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
  unsubs.forEach(f=>f());unsubs=[];
  seeded=false;data={tabs:[],workouts:[],items:[],measures:[],meals:[],foods:[],snacks:[]};tab='legs';view='tabs';group='all';sub='all';query='';progEx='';progSel={};nutDay=iso();norm=loadNorm();normManual=loadNormManual();goal=loadGoal();water=loadWater();loadFolded();
@@ -1551,7 +1668,6 @@ document.addEventListener('click',e=>{
  const drum=b.closest('.drum');if(drum){if(drum._closedAt&&Date.now()-drum._closedAt<300)return;if(!drum.classList.contains('open')){document.querySelectorAll('#main .drum.open').forEach(o=>{if(o!==drum)commitDrum(o)});setDrumOpen(drum,true)}else drumPick(drum,b);return}
  if(b.id==='bMenu'){setDrawer(!drawerOpen);return}
  if(b.id==='bCal'){calOpen();return}
- if(b.id==='bSet'){setOpen=!setOpen;return render()}
  if(b.id==='bUndo'){const fn=undoFn;hideToast();if(fn)fn();return}
  const d=b.dataset;
  if(d.lang){lang=d.lang;try{localStorage.setItem(langKey(),lang)}catch(x){}return render()}
@@ -1560,10 +1676,15 @@ document.addEventListener('click',e=>{
  if(d.tab){tab=d.tab;return render()}
  if(d.group){group=d.group;return render()}
  if(d.sub){sub=d.sub;return render()}
+ if(d.mode){setDrawer(false);return pickMode(d.mode)}
  if(d.client){setDrawer(false);return switchData(d.client)}
  const w=W(b.closest('[data-w]')?.dataset.w);
  switch(d.a){
   case 'backclient':return switchData('');
+  case 'profile':setDrawer(false);view='profile';return render();
+  case 'sub':setDrawer(false);view='sub';return render();
+  case 'pickav':{const pf=b.closest('form');if(!pf)break;const h=pf.elements.avatar;if(h)h.value=d.v||'bolt';pf.querySelectorAll('.avchips button').forEach(x=>x.classList.toggle('on',x===b));break}
+  case 'copycode':{const code=myCode||'';if(!code)break;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>toast(t('codeCopied'))).catch(()=>toast(t('copyFail')));else toast(t('copyFail'));break}
   case 'new':{const tid=tab;if(!T(tid)){toast(t('noTabs'));break}
    modal(t('newWT'),workoutFields({tab:tid,date:iso()}),v=>createW(v),t('create'));break}
   case 'edit':if(!isTrainer)break;modal(t('editWT'),workoutFields(w),v=>{w.tab=v.tab;w.title=tabName(T(v.tab));w.date=v.date;day=w.date;tab=w.tab;persist('workouts',w,['title','tab','date'])});break;
@@ -1630,18 +1751,8 @@ document.addEventListener('click',e=>{
     u.reauthenticateWithCredential(cred).then(()=>u.updatePassword(v.nw)).then(()=>toast(t('passChanged'))).catch(err=>{const c=err&&err.code||'';toast(c==='auth/wrong-password'||c==='auth/invalid-credential'?t('passWrong'):c==='auth/weak-password'?t('passShort'):t('passFail'));show(v.nw,v.rp)});
    },t('save'),{check:v=>{if(String(v.nw||'').length<6){toast(t('passShort'));return false}if(v.nw!==v.rp){toast(t('passMismatch'));return false}}});
    show();break}
-  case 'export':doExport();break;
-  case 'import':$('#file').click();break;
  }
 });
-async function doExport(){
- const text=JSON.stringify({tabs:data.tabs,workouts:data.workouts,items:data.items,measures:data.measures,meals:data.meals,foods:data.foods,snacks:data.snacks},null,2),name=`trenuvannia-${role==='coach'?'trener-':''}${iso()}.json`;
- try{
-  const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
-  if(dl){await dl.save({filename:name,data:text});return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
- }catch(e){if(!e||e.code!=='declined')toast(t('noDl'))}
-}
 document.addEventListener('submit',e=>{
  if(e.target.dataset.form==='goal'){
   e.preventDefault();
@@ -1659,6 +1770,19 @@ document.addEventListener('submit',e=>{
   const gn=goalNorm();if(gn){norm=gn;try{localStorage.setItem(normKey(),JSON.stringify(gn))}catch(x){}}
   saveCfg({goal,norm:gn||norm,water,normManual:false});
   toast(t('goalSaved'));render();return;
+ }
+ if(e.target.dataset.form==='profile'){
+  e.preventDefault();
+  const v=Object.fromEntries(new FormData(e.target));
+  profile.avatar=EIC[v.avatar]?v.avatar:'bolt';profile.name=String(v.name||'').trim();profile.birthday=String(v.birthday||'').trim();
+  const em=String(v.email||'').trim().toLowerCase(),u=typeof firebase!=='undefined'&&firebase.auth?firebase.auth().currentUser:null;
+  const saveProf=()=>{if(db)db.doc('users/'+authUid).set({name:profile.name,birthday:profile.birthday,avatar:profile.avatar},{merge:true}).catch(()=>toast(t('saveFail')));toast(t('profileSaved'));render()};
+  if(em&&em!==myEmail&&u){
+   if(!db)return toast(t('emailChFail'));
+   u.updateEmail(em).then(()=>{myEmail=em;if(db)db.doc('users/'+authUid).set({email:em},{merge:true}).catch(()=>{});saveProf()}).catch(()=>toast(t('emailChFail')));
+   return;
+  }
+  saveProf();return;
  }
  if(e.target.dataset.form==='measure'){
   e.preventDefault();
@@ -1717,11 +1841,6 @@ document.addEventListener('change',e=>{
  if(el.dataset.a==='caly'){calY=+el.value;calHTML();return}
  if(el.dataset.pos!==undefined){const k=el.dataset.pos,p=(LIB[+k][5]||[])[+el.value],a=document.querySelector(`[data-acc="${k}"]`);posSel[k]=+el.value;if(p&&a)a.textContent=p[1];return}
  if(el.name==='ss'&&el.closest('.add')){const s=el.closest('.add').querySelector('input.second');s.hidden=!el.checked;if(el.checked)s.focus();return}
- if(el.id==='file'){
-  const file=el.files[0];if(!file)return;
-  file.text().then(x=>{const d=fromAny(JSON.parse(x));if(!d)throw 0;
-   modal(t('replaceQ'),[],()=>restore(d),t('replaceBtn'))}).catch(()=>toast(t('badFile')));
-  el.value='';return}
  if(el.dataset.f==='done'){
   const wid=el.closest('[data-w]').dataset.w,iid=el.closest('[data-i]').dataset.i;
   const i=data.items.find(x=>x.id===iid);if(!i)return;
@@ -1729,17 +1848,6 @@ document.addEventListener('change',e=>{
   const back=document.querySelector(`[data-w="${wid}"] [data-i="${iid}"] input`);if(back)back.focus({preventScroll:true});
  }
 });
-async function restore(d){
- if(!db){data=d;sortTabs();tab=data.tabs[0]?data.tabs[0].id:'';save();render();toast(t('restored'));return}
- const keep=new Set();
- for(const col of COLS)for(const o of d[col]||[]){keep.add(col+'/'+o.id)}
- const old=[];for(const col of COLS)(data[col]||[]).forEach(o=>{if(!keep.has(col+'/'+o.id))old.push([col,o.id])});
- try{
-  for(const [col,id] of old)await dbDo(()=>db.doc(colName(col)+'/'+id).delete());
-  for(const col of COLS)for(const o of d[col]||[])await dbDo(()=>db.doc(colName(col)+'/'+o.id).set(clean(o)));
-  toast(t('restored'));
- }catch(e){writeFail(e)}
-}
 /* ---------- Перетягування вправ ---------- */
 let drag=null,dragRaf=0,lastDrop=0;
 const baseTop=el=>{const p=el.offsetParent;return el.offsetTop+(p?p.getBoundingClientRect().top:0)};
@@ -2050,6 +2158,8 @@ Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',sig
 Object.assign(I.uk,{calendar:'Календар',month:'Місяць',year:'Рік',tourNext:'Далі',tourSkip:'Пропустити',tourDone:'Готово',tourStep:'Крок {0} з {1}',trTabsC1:'Перемикай «Тренування в залі» та «Тренування на дому».',trTabs1c:'Це вкладки з твоєю програмою. Натисни вкладку, щоб відкрити її тренування.',trTabs2:'Вкладки груп мʼязів. Натисни вкладку, щоб побачити її тренування.',trTabs3:'Створи нову картку тренування: вибери вкладку й дату.',trTabs4:'Картка тренування: тут вправи, підходи, повтори й вага. Познач виконане галочкою.',trTabs5:'Запис підходів: впиши повтори й вагу кожного підходу.',trTabs6:'Нотатки: самопочуття, техніка, що змінити.',trProg1:'Останні 7 днів: тренування, тоннаж, серія й виконані вправи.',trProg2:'Історія тренувань: натисни дату, щоб відкрити картку.',trProg3:'Вибери вправу, щоб побачити графік ваги та найкращий результат.',trMeas1:'Записуй заміри: груди, талія, стегна, рука.',trMeas2:'Тут запиши вагу тіла, бажану вагу й ціль. Норма БЖВ порахується сама.',trMeas3:'Твої заміри. Можна змінити або видалити запис.',trNut1:'Горта́й тижні й вибирай день.',trNut2:'Додавай продукти в прийом їжі кнопкою «+».',trNut3:'Тут калорії, БЖВ і відсоток добової норми.',trNut4:'Записуй випиту воду кнопками «−» і «+».',trNut5:'Кнопка календаря: вибери місяць, рік і день.',trLib1:'Шукай вправу або тренажер.',trLib2:'Фільтруй за групою мʼязів і типом.',trLib3:'Розгорни, щоб побачити техніку й типові помилки.',trLib4:'Додай вправу у своє тренування.'});
 Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password. Tap “Forgot password” or “Sign up”.',loginNoAcc:'No account with this email. Tap “Sign up”.',loginTooMany:'Too many sign-in attempts. Try later.',loginNet:'No internet. Check your connection.',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days',forgot:'Forgot password',resetNeedEmail:'Enter your email to reset the password',resetSent:'Password reset email sent to {0}',resetFail:'Could not send the email. Try later.',renEx:'Rename exercise',exNameL:'Exercise name',exName2L:'Second exercise name',editMT:'Edit measurement',histT:'Workout history',signUp:'Sign up',regHint:'New user? Enter your email and password and tap “Sign up”.',emailUsed:'This email is already registered',emailBad:'Invalid email',regFail:'Could not sign up. Try later.',passShort:'Password must have at least 6 characters',chpass:'Change password',curPass:'Current password',newPass:'New password',repPass:'Repeat new password',passWrong:'Wrong current password',passMismatch:'New passwords do not match',passChanged:'Password changed',passFail:'Could not change the password. Try later.',goalT:'Goal and target weight',curW:'Now, kg',targW:'Target weight, kg',goalSel:'What do you want?',gLose:'Lose weight',gGain:'Gain muscle mass',gRelief:'Get lean (definition)',gFit:'General fitness',goalOut:'Daily calories and macros: {0} kcal · P {1} g · F {2} g · C {3} g',goalNow:'Goal: {0} · target weight: {1} kg',goalSaved:'Goal saved',migrated:'Your data moved to your account',migFail:'Could not move the old data. Check the access rules.',myCodeT:'My trainer code',codeHint:'Give this code to your client. The client enters it in the app.',noClients:'No clients yet.',clientOf:'Client: {0}',back:'← Back',joinT:'Trainer code',joinHint:'Enter the code from your trainer to connect.',codeL:'Code',joinB:'Connect',codeBad:'Code not found',joinFail:'Could not connect. Try later.'});
 Object.assign(I.en,{calendar:'Calendar',month:'Month',year:'Year',tourNext:'Next',tourSkip:'Skip',tourDone:'Done',tourStep:'Step {0} of {1}',trTabsC1:'Switch between “Gym workout” and “Home workout”.',trTabs1c:'Tabs with your program. Tap a tab to open its workouts.',trTabs2:'Muscle group tabs. Tap a tab to see its workouts.',trTabs3:'Create a new workout card: choose a tab and a date.',trTabs4:'Workout card: exercises, sets, reps and weight. Tick the box when done.',trTabs5:'Set log: enter reps and weight for each set.',trTabs6:'Notes: how you felt, technique, what to change.',trProg1:'Last 7 days: workouts, tonnage, streak and exercises done.',trProg2:'Workout history: tap a date to open the card.',trProg3:'Pick an exercise to see its weight chart and best result.',trMeas1:'Log measurements: chest, waist, hips, arm.',trMeas2:'Enter your body weight, target weight and goal. Daily macros are calculated for you.',trMeas3:'Your measurements. You can edit or delete a record.',trNut1:'Swipe the weeks and pick a day.',trNut2:'Add foods to a meal with the “+” button.',trNut3:'Calories, macros and the percentage of your daily target.',trNut4:'Log the water you drink with the “−” and “+” buttons.',trNut5:'Calendar button: pick a month, year and day.',trLib1:'Search for an exercise or machine.',trLib2:'Filter by muscle group and type.',trLib3:'Expand to see the technique and common mistakes.',trLib4:'Add the exercise to your workout.'});
+Object.assign(I.uk,{navHome:'Головна',homeT:'Щоденник тренувань',homeLead:'Плануй тренування, стеж за прогресом, харчуванням і замірами.',f1:'План і картки тренувань',f2:'Прогрес: тоннаж, серія днів, графіки',f3:'Заміри, вага, ціль і норма БЖВ',f4:'Харчування: калорії, БЖВ, вода, календар',f5:'Довідник вправ: техніка й типові помилки',f6:'Тренажери й вільна вага',f7:'Вода й денний підсумок',f8:'Українська та англійська мови',subT:'Керування Моєю Підпискою',subModeT:'Режим підписки',subHint:'Обери режим, який тобі підходить.',subCur:'Твій режим',subPick:'Обрати',subSame:'Цей режим уже активний',subChanged:'Режим змінено',sUserT:'Користувацький',sUserD:'Базовий щоденник для себе.',sF1:'План і картки тренувань',sF2:'Заміри, вага й ціль',sF3:'Харчування: БЖВ і вода',sPlusT:'Користувацький +',sPlusD:'Більше можливостей для себе.',sPlusPrice:'99 ₴ / міс',sF4:'Усе з «Користувацького»',sF5:'Прогрес: тоннаж, серія, графіки',sF6:'Довідник вправ і фільтри',sTrainerT:'Тренер',sTrainerD:'Свої тренування і клієнти наживо.',sTrainerPrice:'299 ₴ / міс',sF7:'Усе з «Користувацького +»',sF8:'Окремий щоденник тренера',sF9:'Клієнти й зміни наживо',sF10:'Код тренера для клієнтів',sClientT:'Клієнт',sClientD:'Програма від тренера наживо.',sF11:'Програма від тренера',sF12:'Звіт про тренування',sF13:'Заміри, харчування й вода',profileT:'Налаштування Профілю',myProfile:'Мій Профіль',avL:'Аватар',nameL:'Імʼя',birthdayL:'День народження',profileSaved:'Профіль збережено',emailChFail:'Не вдалося змінити пошту. Увійди знову і спробуй.',codeCopied:'Код скопійовано',copyFail:'Не вдалося скопіювати',copyCode:'Скопіювати код'});
+Object.assign(I.en,{navHome:'Home',homeT:'Training Programs',homeLead:'Plan workouts and track progress, nutrition and measurements.',f1:'Workout plan and cards',f2:'Progress: tonnage, streak, charts',f3:'Measurements, weight, goal and macro target',f4:'Nutrition: calories, macros, water, calendar',f5:'Exercise library: technique and common mistakes',f6:'Machines and free weights',f7:'Water and daily total',f8:'Ukrainian and English',subT:'Manage My Subscription',subModeT:'Subscription mode',subHint:'Pick the mode that fits you.',subCur:'Current mode',subPick:'Choose',subSame:'This mode is already active',subChanged:'Mode changed',sUserT:'User',sUserD:'A basic diary for yourself.',sF1:'Workout plan and cards',sF2:'Measurements, weight and goal',sF3:'Nutrition: macros and water',sPlusT:'User +',sPlusD:'More features for yourself.',sPlusPrice:'99 ₴ / month',sF4:'Everything from “User”',sF5:'Progress: tonnage, streak, charts',sF6:'Exercise library and filters',sTrainerT:'Trainer',sTrainerD:'Your own workouts and live clients.',sTrainerPrice:'299 ₴ / month',sF7:'Everything from “User +”',sF8:'A separate trainer diary',sF9:'Clients and live changes',sF10:'Trainer code for clients',sClientT:'Client',sClientD:'A live program from a trainer.',sF11:'Program from a trainer',sF12:'Workout reports',sF13:'Measurements, nutrition and water',profileT:'Profile Settings',myProfile:'My Profile',avL:'Avatar',nameL:'Name',birthdayL:'Birthday',profileSaved:'Profile saved',emailChFail:'Could not change the email. Sign in again and try.',codeCopied:'Code copied',copyFail:'Could not copy',copyCode:'Copy code'});
 let needLogin=false,started=false,seeded=false,planReady=false;
 const _render=render;
 render=function(){
@@ -2062,7 +2172,7 @@ render=function(){
  }
  document.documentElement.lang=lang;
  $('#bMenu').hidden=true;setDrawer(false);$('#drawer').innerHTML='';const lbc=$('#bCal');if(lbc)lbc.hidden=true;
- $('#h1').innerHTML=`<span class="emoji">⚡</span><span class="grad">${esc(lang==='en'?'Training Programs':'Щоденник тренувань')}</span>`;
+ $('#h1').innerHTML=titleHTML();
  $('#sub').textContent=t('sub');
  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
  $('#main').innerHTML=`<form id="login" class="card"><h2>${t('loginT')}</h2>
@@ -2071,18 +2181,18 @@ render=function(){
   <p id="lerr" class="muted" style="margin:10px 0"></p><div class="row"><button class="primary">${t('signIn')}</button><button type="button" id="bReg">${t('signUp')}</button><button type="button" id="bForgot">${t('forgot')}</button></div><p class="muted" style="margin-top:8px">${t('regHint')}</p></form>`;
 };
 function applyMode(m){
- mode=MODES.includes(m)?m:'client';
- const r=mode==='trainer'?'coach':'client';
- if(r!==role){role=r;try{localStorage.setItem(LK+'.role',r)}catch(e){}}
+ mode=MODES.includes(m)?m:'user';
+ baseRole=mode==='trainer'?'coach':'client';
+ setRole(baseRole);
  isTrainer=mode==='trainer';
- document.body.classList.toggle('coach',role==='coach');
  norm=loadNorm();normManual=loadNormManual();goal=loadGoal();water=loadWater();msets=loadSets();nutFold={};
 }
 async function loadPlan(){
  let m='';
- try{const s=await db.doc('users/'+authUid).get();if(s.exists)m=String(s.data().mode||'')}catch(e){}
- applyMode(m||(isOwner()?'trainer':'client'));
+ try{const s=await db.doc('users/'+authUid).get();if(s.exists){const dd=s.data();m=String(dd.mode||'');profile={name:String(dd.name||''),birthday:String(dd.birthday||''),avatar:EIC[dd.avatar]?dd.avatar:'bolt'}}}catch(e){}
+ applyMode(m||(isOwner()?'trainer':'user'));
  planReady=true;
+ try{if(localStorage.getItem(KEY+'.fresh')){localStorage.removeItem(KEY+'.fresh');view='home'}}catch(e){}
 }
 async function loadAux(){
  linkData=null;myCode='';clients=[];
@@ -2146,7 +2256,8 @@ document.addEventListener('click',e=>{
   if(!em||!pw){err.textContent=t('fillAll');return}
   if(pw.length<6){err.textContent=t('passShort');return}
   err.textContent='';
-  firebase.auth().createUserWithEmailAndPassword(em,pw).catch(x=>{const c=x&&x.code||'';err.textContent=c==='auth/email-already-in-use'?t('emailUsed'):c==='auth/invalid-email'?t('emailBad'):c==='auth/weak-password'?t('passShort'):t('regFail')});
+  try{localStorage.setItem(KEY+'.fresh','1')}catch(e){}
+  firebase.auth().createUserWithEmailAndPassword(em,pw).catch(x=>{try{localStorage.removeItem(KEY+'.fresh')}catch(e){}const c=x&&x.code||'';err.textContent=c==='auth/email-already-in-use'?t('emailUsed'):c==='auth/invalid-email'?t('emailBad'):c==='auth/weak-password'?t('passShort'):t('regFail')});
   return;
  }
  if(e.target.closest('#bForgot')){
@@ -2176,7 +2287,7 @@ document.addEventListener('click',e=>{
     Promise.resolve(p).catch(()=>{}).then(()=>loadPlan()).then(loadAux).then(()=>{if(mode!=='client'||linkData)startCloud();render()});
    }
    render();
-  }else{isTrainer=false;authUid='';myEmail='';mode='client';viewUid='';myCode='';clients=[];linkData=null;migP=null;started=false;planReady=false;needLogin=true;render()}
+  }else{isTrainer=false;authUid='';myEmail='';mode='client';view='tabs';viewUid='';myCode='';clients=[];linkData=null;profile={name:'',birthday:'',avatar:'bolt'};migP=null;started=false;planReady=false;needLogin=true;render()}
  });
 })();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{
