@@ -1223,6 +1223,9 @@ function loadNorm(){
  return {...NORM};
 }
 let norm=loadNorm();
+const normManualKey=()=>normKey()+'.m';
+function loadNormManual(){try{return localStorage.getItem(normManualKey())==='1'}catch(e){return false}}
+let normManual=loadNormManual();
 const wKey=()=>KEY+'.water.'+role;
 function loadWater(){try{const o=JSON.parse(localStorage.getItem(wKey())||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
 let water=loadWater();
@@ -1262,6 +1265,7 @@ function applyCfg(){
  const c=cfgDoc();if(!c)return;
  if(c.goal&&GOALS[c.goal.goal])goal={goal:c.goal.goal,target:+c.goal.target||0};
  if(c.norm&&['kcal','prot','fat','carb'].every(k=>+c.norm[k]>0))norm={kcal:+c.norm.kcal,prot:+c.norm.prot,fat:+c.norm.fat,carb:+c.norm.carb};
+ if(typeof c.normManual==='boolean')normManual=c.normManual;
  if(c.water&&typeof c.water==='object')water=c.water;
 }
 function saveCfg(patch){
@@ -1286,7 +1290,7 @@ function goalCard(){
  <div class="fields" style="max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr))"><label>${t('curW')}<input name="weight" inputmode="decimal" autocomplete="off" value="${bw?qtyTxt(bw):''}" placeholder="—" maxlength="6"></label><label>${t('targW')}<input name="target" inputmode="decimal" autocomplete="off" value="${goal&&goal.target?qtyTxt(goal.target):''}" placeholder="—" maxlength="6"></label></div>
  <label style="margin-top:8px;max-width:520px">${t('goalSel')}<select name="goal">${Object.keys(GOALS).map(k=>`<option value="${k}" ${g===k?'selected':''}>${esc(t(GOALS[k][0]))}</option>`).join('')}</select></label>
  ${wCh?`<div style="margin-top:10px;max-width:520px"><p class="muted">${esc(t('mWeight'))}</p>${wCh}</div>`:''}
- ${gn?`<p class="muted" style="margin-top:8px">${esc(t('goalOut',gn.kcal,gn.prot,gn.fat,gn.carb))}</p>`:''}
+ ${gn?`<p class="muted" style="margin-top:8px">${esc(t('goalOut',(normManual?norm:gn).kcal,(normManual?norm:gn).prot,(normManual?norm:gn).fat,(normManual?norm:gn).carb))}</p>`:''}
  <div class="row" style="margin-top:10px"><button class="primary">${t('save')}</button></div></form>`;
 }
 function addSetTo(setId,key){
@@ -1404,7 +1408,7 @@ function weekSumHTML(){
  return `<div class="card"><h2>${t('wkSumT')}</h2><div class="nutsum">${box(t('wkLog'),logged.length+'/7')}${box(t('wkNorm'),inNorm+'/'+logged.length)}${box(t('avgD')+' · '+t('kcal'),av('kcal'))}${box(t('avgD')+' · '+t('prot'),rnd1(av('prot'))+' '+t('g'))}${box(t('avgD')+' · '+t('fat'),rnd1(av('fat'))+' '+t('g'))}${box(t('avgD')+' · '+t('carb'),rnd1(av('carb'))+' '+t('g'))}</div></div>`;
 }
 function nutritionHTML(){
- const gn=goalNorm();if(gn)norm=gn;
+ const gn=goalNorm();if(gn&&!normManual)norm=gn;
  const secs=nutSections(),known=new Set(secs.map(s=>s.key));
  const meals=data.meals.filter(m=>m.date===nutDay).sort((a,b)=>(a.created||0)-(b.created||0));
  const secOf=m=>known.has(m.sec)?m.sec:'breakfast';
@@ -1461,9 +1465,10 @@ function normModal(){
  const f=(n,l)=>({n,l,v:String(norm[n]),req:true});
  modal(t('normT'),[f('kcal',t('normKcal')),f('prot',t('normProt')),f('fat',t('normFat')),f('carb',t('normCarb'))],v=>{
   const o={};['kcal','prot','fat','carb'].forEach(k=>o[k]=Math.max(1,Math.round(numOf(v[k])||0)));
-  norm=o;try{localStorage.setItem(normKey(),JSON.stringify(o))}catch(e){}
-  if(goal){goal=null;try{localStorage.removeItem(goalKey())}catch(e){}}
-  saveCfg({norm:o,goal:null,water});
+  norm=o;normManual=true;try{localStorage.setItem(normKey(),JSON.stringify(o));localStorage.setItem(normManualKey(),'1')}catch(e){}
+  const patch={norm:o,water,normManual:true};
+  if(!viewUid){if(goal){goal=null;try{localStorage.removeItem(goalKey())}catch(e){}}patch.goal=null}
+  saveCfg(patch);
   toast(t('saved'));
  },t('save'),{check:v=>{if(['kcal','prot','fat','carb'].some(k=>!(numOf(v[k])>0))){toast(t('badNum'));return false}}});
 }
@@ -1529,7 +1534,7 @@ function switchData(uid){
  viewUid=(uid&&mode==='trainer')?uid:'';
  for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
  unsubs.forEach(f=>f());unsubs=[];
- seeded=false;data={tabs:[],workouts:[],items:[],measures:[],meals:[],foods:[],snacks:[]};tab='legs';view='tabs';group='all';sub='all';query='';progEx='';progSel={};nutDay=iso();norm=loadNorm();goal=loadGoal();water=loadWater();loadFolded();
+ seeded=false;data={tabs:[],workouts:[],items:[],measures:[],meals:[],foods:[],snacks:[]};tab='legs';view='tabs';group='all';sub='all';query='';progEx='';progSel={};nutDay=iso();norm=loadNorm();normManual=loadNormManual();goal=loadGoal();water=loadWater();loadFolded();
  if(db)startCloud();else{loadLocal();render()}
 }
 
@@ -1650,8 +1655,9 @@ document.addEventListener('submit',e=>{
   }
   goal={goal:GOALS[v.goal]?v.goal:'fit',target:n>0?Math.round(n*10)/10:0};
   try{localStorage.setItem(goalKey(),JSON.stringify(goal))}catch(x){}
+  normManual=false;try{localStorage.removeItem(normManualKey())}catch(x){}
   const gn=goalNorm();if(gn){norm=gn;try{localStorage.setItem(normKey(),JSON.stringify(gn))}catch(x){}}
-  saveCfg({goal,norm:gn||norm,water});
+  saveCfg({goal,norm:gn||norm,water,normManual:false});
   toast(t('goalSaved'));render();return;
  }
  if(e.target.dataset.form==='measure'){
@@ -2070,7 +2076,7 @@ function applyMode(m){
  if(r!==role){role=r;try{localStorage.setItem(LK+'.role',r)}catch(e){}}
  isTrainer=mode==='trainer';
  document.body.classList.toggle('coach',role==='coach');
- norm=loadNorm();goal=loadGoal();water=loadWater();msets=loadSets();nutFold={};
+ norm=loadNorm();normManual=loadNormManual();goal=loadGoal();water=loadWater();msets=loadSets();nutFold={};
 }
 async function loadPlan(){
  let m='';
