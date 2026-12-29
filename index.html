@@ -902,9 +902,7 @@ function progress(list){
  <div class="txt"><b>${s.pct}%</b><small>${s.done}/${s.all}</small></div></div>`;
 }
 const DRUM_SET=['1','2','3','4','5','6','7','8','9','10'];
-const DRUM_REP=['1-4 super heavy','4-6 super heavy','6-10','8-12 middle','10','10-12 middle','10-15','15','15-20','20',...Array.from({length:16},(_,k)=>String(25+k*5))];
-const REP_UK={'1-4 super heavy':'1-4 дуже важко','4-6 super heavy':'4-6 дуже важко','8-12 middle':'8-12 середньо','10-12 middle':'10-12 середньо'};
-const repLbl=v=>lang==='uk'?(REP_UK[v]||v):v;
+const DRUM_REP=['1-4','4-6','6-10','8-12','10','10-12','10-15','15','15-20','20',...Array.from({length:16},(_,k)=>String(25+k*5))];
 const DRUM_W=['0',...Array.from({length:20},(_,k)=>String((k+1)*5))];
 const DRUM_DB=['0',...Array.from({length:35},(_,k)=>String(k<10?k+1:12+(k-10)*2))];
 const DRUM_BAR=['0','1','1,5','2','2,5','5','10','15','20','25'];
@@ -969,7 +967,7 @@ const fieldsHTML=(i,x)=>{
  const kind=weightKind(x==='2'?i.name2:i.name),free=kind!=='cable',ws=kind==='db'?DRUM_DB:kind==='bar'?DRUM_BAR:DRUM_W,as=free?DRUM_ADD_F:DRUM_ADD_M;
  return `<div class="fields dr">
  <label>${t('sets')}${drumHTML('sets'+x,i['sets'+x],DRUM_SET,t('sets'))}</label>
- <label>${t('reps')}${drumHTML('reps'+x,i['reps'+x],DRUM_REP,t('reps'),repLbl)}</label>
+ <label>${t('reps')}${drumHTML('reps'+x,i['reps'+x],DRUM_REP,t('reps'))}</label>
  <label>${t('weight')}${drumHTML('weight'+x,i['weight'+x],ws,t('weight'),v=>ws.includes(v)?kgTxt(v+' кг'):v)}</label>
  <label>${t('addW')}${drumHTML('addw'+x,i['addw'+x],as,t('addW'),kgTxt)}</label></div>`;
 };
