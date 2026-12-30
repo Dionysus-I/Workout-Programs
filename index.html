@@ -499,6 +499,9 @@ body.coach .ring .pg{display:block;stroke:#ffb347;stroke-width:7;opacity:.78;str
 .pwf input{padding-right:42px}
 .pwf .cpbtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0}
 .pwf .cpbtn:active{transform:translateY(-50%) scale(.9)}
+.pwf .cpbtn{width:34px;height:32px;border-radius:10px;background:var(--card2);border:1px solid var(--line);color:var(--muted);box-shadow:none}
+.pwf .cpbtn .eic{filter:none}
+.pwf .cpbtn.ok{border-color:var(--line);color:var(--text);box-shadow:none}
 .pill .hico{display:inline-flex;vertical-align:0;margin-right:0;line-height:1;color:inherit}
 .pill .hico .ic{width:1.05em;height:1.05em;filter:drop-shadow(0 0 3px currentColor)}
 #status.live .hico .ic{animation:livepulse 1.6s ease-in-out infinite}
@@ -1665,7 +1668,7 @@ function mmSvg(i){
  const forearms=['M23.4 71.4Q26.2 68.8 29.8 70.6Q32 76 31.6 83.4Q31 91 29.4 96.4Q27.6 99 25.4 97.6Q23.4 93 23 85Q22.6 77.6 23.4 71.4Z'];
  const front=`<path class="${cls('traps')}" d="M-6.4 28.8Q0 31 6.4 28.8L13.8 34.4Q7.6 37.6 4.2 39.8H-4.2Q-7.6 37.6 -13.8 34.4Z"/>`
   +sym('delts_f',['M16.8 36.2Q21.6 35.6 24.4 38.4Q26.6 43 25 48.6Q22.6 53.4 19 52.6Q17 48 16.2 42.4Z','M24 37.8Q27.6 36.6 30.4 40.4Q32.4 45.4 31.4 51.6Q29.6 56.4 26.4 55.4Q25.2 50.4 25.2 44.6Z'])
-  +sym('chest',['M1.4 40Q9.8 36.4 17.8 38.8Q20 44.6 19.2 51.6Q18 58 12.4 60.8Q6.6 62.2 2 59.2Q0.8 50 1.4 40Z'])
+  +sym('chest',['M1.4 40Q9.8 36.4 17.8 38.8Q20 44.6 19.2 51.6Q18 58 12.4 60.8Q6.6 62.2 2 59.2Q0.8 50 1.4 40Z','M3 53.4Q9 50.8 18.6 52.6Q18.2 58.2 13 61Q7.4 62.2 3.6 59.6Q2.8 56.4 3 53.4Z'])
   +`<g transform="scale(-1 1)">${frontAbs}</g>`+frontAbs
   +sym('abs',['M5.4 64.4Q8.2 63.8 10.2 67.4Q11.8 76 11.4 85Q10.8 92 8.6 95.4Q6.2 94.6 5.6 88Q4.8 78 4.4 70Z','M11.6 58Q16 58.6 17.2 66Q17.6 76 15.4 86Q13.6 90 11.2 89.6Q11.8 80 11.6 70Q11.2 63 11.6 58Z'])
   +sym('biceps',['M20.6 52.4Q23.6 48 27.8 48.6Q31 52 30.8 58.6Q30.4 64 27.8 67Q24.6 68 22 64.4Q20.2 59.6 20.6 52.4Z'])
@@ -2786,6 +2789,7 @@ render=function(){
  $('#main').innerHTML=`<form id="login" class="card"><h2>${t('loginT')}</h2>
   <label>${t('email')}<input id="em" type="email" autocomplete="username" required></label>
   <label style="margin-top:10px">${t('pass')}<span class="pwf"><input id="pw" type="password" autocomplete="current-password" required><button class="cpbtn" type="button" id="pwEye" aria-label="${esc(t('showPass'))}" title="${esc(t('showPass'))}">${svgI('eye')}</button></span></label>
+  <p id="pwHint" class="muted" style="margin:4px 0 0;font-size:12px" aria-live="polite" hidden>${t('passShort')}</p>
   <p id="lerr" class="muted" style="margin:10px 0"></p><div class="row"><button class="primary">${t('signIn')}</button><button type="button" id="bReg">${t('signUp')}</button><button type="button" id="bForgot">${t('forgot')}</button></div><p class="muted" style="margin-top:8px">${t('regHint')}</p></form>`;
 };
 function applyMode(m){
@@ -2864,6 +2868,11 @@ document.addEventListener('submit',e=>{
    linkData=d;startCloud();render();
   }catch(x){err.textContent=t('joinFail')}
  })();
+});
+document.addEventListener('input',e=>{
+ if(e.target.id!=='pw')return;
+ const h=$('#pwHint');
+ if(h)h.hidden=!(e.target.value.length>0&&e.target.value.length<6);
 });
 document.addEventListener('click',e=>{
  if(e.target.closest('#pwEye')){
