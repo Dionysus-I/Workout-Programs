@@ -338,6 +338,63 @@ body.coach .calbtn{border-color:#ffb34777}
 .tlogo{display:inline-flex;flex:none}
 .tlogo .eic{width:1.3em;height:1.3em;filter:drop-shadow(0 0 6px #22e4ffaa)}
 body.coach .tlogo .eic{filter:drop-shadow(0 0 6px #ffb347aa)}
+/* ---- Анімації емодзі в меню ---- */
+.eic .fx{opacity:0}
+.dh .tlogo .eic{overflow:visible}
+.dh .tlogo .eic.bolt{animation:mnBolt 2.8s ease-in-out infinite}
+@keyframes mnBolt{0%,50%,100%{transform:scale(1);opacity:1}58%{transform:scale(1.08);opacity:.92}66%{transform:scale(.98);opacity:1}74%{transform:scale(1.04);opacity:.94}}
+.dh .tlogo .eic.bolt .fx{transform-box:fill-box;transform-origin:center;animation:mnSpark 2.8s ease-out infinite}
+.dh .tlogo .eic.bolt .f1{--dx:3.4px;--dy:-4px}
+.dh .tlogo .eic.bolt .f2{--dx:-3.4px;--dy:-2.2px;animation-delay:.14s}
+.dh .tlogo .eic.bolt .f3{--dx:3.4px;--dy:2px;animation-delay:.28s}
+@keyframes mnSpark{0%,52%{opacity:0;transform:translate(0,0) scale(.3)}58%{opacity:1;transform:translate(calc(var(--dx)*.25),calc(var(--dy)*.25)) scale(.9)}80%{opacity:.9;transform:translate(calc(var(--dx)*.75),calc(var(--dy)*.75)) scale(.85)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.45)}}
+.dh .tlogo .eic.gym{transform-origin:center;animation:mnGym 2.4s ease-in-out infinite}
+@keyframes mnGym{0%,100%{transform:rotate(0)}22%{transform:rotate(-7deg) translateY(-.6px)}50%{transform:rotate(0) translateY(0)}72%{transform:rotate(7deg) translateY(-.6px)}}
+.dh .tlogo .eic.home path:first-of-type{transform-box:fill-box;transform-origin:center bottom;animation:mnRoof 2.6s ease-in-out infinite}
+@keyframes mnRoof{0%,100%{transform:translateY(0)}42%,58%{transform:translateY(-1.8px)}}
+.dh .tlogo .eic.flame path{transform-box:fill-box;transform-origin:50% 100%}
+.dh .tlogo .eic.flame path:first-of-type{animation:mnFlame 1s ease-in-out infinite alternate}
+.dh .tlogo .eic.flame path:nth-of-type(2){animation:mnCore .68s ease-in-out infinite alternate}
+@keyframes mnFlame{0%{transform:scale(1,1) rotate(-2.5deg)}50%{transform:scale(1.05,.96) rotate(2deg)}100%{transform:scale(.97,1.08) rotate(-1deg) skewX(2deg)}}
+@keyframes mnCore{0%{transform:scale(.93,.88) translateY(.3px);opacity:.82}100%{transform:scale(1.09,1.12) translateY(-.1px);opacity:1}}
+.dh .tlogo .eic.star{transform-origin:center;animation:mnStar 1.8s ease-in-out infinite}
+@keyframes mnStar{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.dh .tlogo .eic.heart{transform-origin:center;animation:mnHeart 1.5s ease-in-out infinite}
+@keyframes mnHeart{0%,30%,55%,100%{transform:scale(1)}12%{transform:scale(1.18)}42%{transform:scale(1.1)}}
+.dh .tlogo .eic.trophy{transform-origin:center;animation:mnTrophy 3s ease-in-out infinite}
+@keyframes mnTrophy{0%,57%,100%{transform:scale(1) rotate(0)}62%{transform:scale(1.07) rotate(-3deg)}70%{transform:scale(1.03) rotate(2deg)}78%{transform:scale(1)}}
+.dh .tlogo .eic.trophy .fwb{transform-box:fill-box;transform-origin:center;animation:mnFw 3s ease-out infinite}
+.dh .tlogo .eic.trophy .fw2 .fwb{animation-delay:.32s}
+.dh .tlogo .eic.trophy .fw3 .fwb{animation-delay:.64s}
+@keyframes mnFw{0%,58%{opacity:0;transform:scale(.2)}63%{opacity:1;transform:scale(.8)}82%{opacity:.85;transform:scale(1.45)}100%{opacity:0;transform:scale(1.9)}}
+.dh .tlogo .eic.rocket{transform-origin:center;animation:mnRk 2.4s ease-in-out infinite}
+@keyframes mnRk{0%,100%{transform:translateY(.6px) rotate(-2deg)}45%{transform:translateY(-1.5px) rotate(2deg)}}
+.dh .tlogo .eic.rocket path:nth-of-type(3){transform-box:fill-box;transform-origin:50% 0;animation:mnRkFl .38s ease-in-out infinite alternate}
+.dh .tlogo .eic.rocket path:nth-of-type(4){transform-box:fill-box;transform-origin:50% 0;animation:mnRkCore .28s ease-in-out infinite alternate}
+@keyframes mnRkFl{0%{transform:scale(1,.82)}100%{transform:scale(1.07,1.28) translateY(-.2px)}}
+@keyframes mnRkCore{0%{transform:scale(.9,.8)}100%{transform:scale(1.1,1.18)}}
+.dh .tlogo .eic.rocket .fx{transform-box:fill-box;transform-origin:center;animation:mnTrail 1.15s linear infinite}
+.dh .tlogo .eic.rocket .rk2{animation-delay:.5s}
+@keyframes mnTrail{0%{opacity:0;transform:translateY(-1px) scale(.9)}18%{opacity:.9}100%{opacity:0;transform:translateY(3.4px) scale(.3)}}
+/* ---- Мапа мʼязів ---- */
+.mm{display:block;width:100%;height:100%}
+.mm .b{fill:#24304f;stroke:#465a8a;stroke-width:1.1}
+.mm .m{fill:#2d3b60;stroke:#53689c;stroke-width:1.05}
+.mm .m.hi{fill:#ff405c;stroke:#ffd0d8;stroke-width:1.15}
+.mm.full .b{fill:#ff405c;fill-opacity:.45;stroke:#ffd0d8}
+.mmbig{width:min(320px,100%);margin:4px auto 0}
+.mmbig .mm{height:auto}
+.mmbig .mm .m.hi{filter:drop-shadow(0 0 1.6px #ff405caa)}
+.mmcaps{display:flex;justify-content:space-around;font-size:12px;color:var(--muted);margin-top:2px}
+.mmlegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mmlegend span{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid #ff405c88;border-radius:20px;padding:3px 10px;background:#ff405c14;color:#ffd0d8}
+.mmlegend i{width:9px;height:9px;border-radius:50%;background:#ff405c;box-shadow:0 0 6px #ff405c;flex:none}
+.mmacc{font-size:13px;margin-top:8px}
+.libhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.libhead>div{min-width:0;flex:1}
+.mmth{flex:none;width:68px;height:76px;min-height:0;padding:3px 4px;border-radius:10px;border:1px solid var(--line);background:#0a1126;display:grid;place-items:center;cursor:pointer}
+.mmth .mm{height:100%;width:auto}
+@media (hover:hover){.mmth:hover{border-color:var(--cyan);box-shadow:0 0 10px #22e4ff44}}
 .dic.k-home{color:#ffd166}
 /* ---- Головна, профіль, підписка ---- */
 .feat{display:flex;flex-direction:column;gap:9px;margin-top:10px}
@@ -1530,7 +1587,7 @@ function libHTML(){
  return LIB.map((e,i)=>({e,i})).filter(({e})=>(group==='all'||e[0]===group)&&(sub==='all'||exType(e)===sub)&&(exName(e)+' '+e[1]+' '+e[2]).toLowerCase().includes(q)).map(({e,i})=>{
   const en=lang==='en'&&LIBEN[i];
   const how=(en?en[0]:e[3]).split('|');
-  return `<article class="card"><h2>${esc(exName(e))}</h2><span class="tag">${esc(grpName(e[0]))}</span><span class="tag">${esc(e[2])}</span>
+  return `<article class="card"><div class="libhead"><div><h2>${esc(exName(e))}</h2><span class="tag">${esc(grpName(e[0]))}</span><span class="tag">${esc(e[2])}</span></div><button type="button" class="mmth" data-a="mmap" data-n="${i}" aria-label="${esc(t('mmOpen'))}" title="${esc(t('mmOpen'))}">${mmSvg(i)}</button></div>
 ${positionsHTML(libPos(e),i,e)}<details><summary>${t('how')}</summary><ol>${how.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${mistakesHTML(en?en[1]:e[4])}</details>
  <button data-a="fromlib" data-n="${i}">${t('addToW')}</button></article>`;
  }).join('')||empty(t('nothing'));
@@ -1547,6 +1604,57 @@ function positionsHTML(list,i,e){
   return `<div class="foot"><label>${esc(lb)}<select data-pos="${i}">${list.map((p,n)=>`<option value="${n}" ${n===cur?'selected':''}>${esc(p[0])}</option>`).join('')}</select></label><p class="accent">${esc(t('accent'))}<span data-acc="${i}">${esc(list[cur][1])}</span></p></div>`;
  }
  return `<div class="foot"><label>${esc(lb)}<input data-free="${i}" value="${esc(posFree[i]||'')}" placeholder="${esc(t('accPh'))}" maxlength="100"></label></div>`;
+}
+/* ---------- Мапа мʼязів для вправ ---------- */
+const MMN={chest:['Груди','Chest'],delts_f:['Передні та середні дельти','Front and side delts'],delts_b:['Задні дельти','Rear delts'],biceps:['Біцепс','Biceps'],triceps:['Трицепс','Triceps'],forearms:['Передпліччя','Forearms'],abs:['Прес','Abs'],traps:['Трапеції','Traps'],lats:['Широчайші мʼязи спини','Lats'],lowerback:['Розгиначі спини','Lower back'],glutes:['Сідниці','Glutes'],quads:['Квадріцепс','Quads'],hamstrings:['Задня поверхня стегна','Hamstrings'],adductors:['Привідні мʼязи стегна','Adductors'],calves:['Литкові мʼязи','Calves'],full:['Усе тіло','Full body']};
+const MMB={
+'Жим від грудей сидячи':['chest','delts_f','triceps'],'Жим лежачи в Сміті':['chest','delts_f','triceps'],'Жим на похилій лаві в Сміті':['chest','delts_f'],'Метелик':['chest'],'Зведення в кросовері':['chest'],'Віджимання на брусах з підтримкою':['chest','triceps','delts_f'],
+'Тяга верхнього блока до грудей':['lats','biceps'],'Тяга вузьким хватом':['lats','biceps'],'Горизонтальна тяга':['lats','traps','biceps'],'Тяга в хамері':['lats','traps','biceps'],'Т-тяга з упором':['lats','traps','biceps'],'Пуловер у верхньому блоці':['lats','chest'],'Підтягування з підтримкою':['lats','biceps'],'Гіперекстензія':['lowerback','glutes','hamstrings'],
+'Жим над головою в тренажері':['delts_f','triceps'],'Жим сидячи в Сміті':['delts_f','triceps'],'Махи в тренажері':['delts_f'],'Відведення руки в кросовері':['delts_f'],'Зворотний метелик':['delts_b','traps'],'Тяга каната до обличчя':['delts_b','traps'],
+'Згинання на лаві Скотта':['biceps','forearms'],'Згинання на нижньому блоці':['biceps','forearms'],'Молот з канатом':['biceps','forearms'],'Розгинання на трицепс вниз':['triceps'],'Розгинання каната з-за голови':['triceps'],'Трицепс-машина':['triceps'],
+'Скручування в тренажері':['abs'],'Молитва на блоці':['abs'],'Підйом колін в упорі':['abs'],'Анти-ротаційний жим Паллофа':['abs'],
+'Бігова доріжка':['full'],'Еліпс':['full'],'Велотренажер':['quads','glutes','calves'],'Гребний тренажер':['lats','traps','quads'],'Степер або сходи':['quads','glutes','calves']};
+const MMG={'Ноги':['quads','glutes','hamstrings'],'Груди':['chest'],'Спина':['lats','traps'],'Плечі':['delts_f'],'Руки':['biceps','triceps'],'Прес':['abs'],'Кардіо':['full']};
+function mmAcc(i){
+ const e=LIB[i],list=e&&e[5];
+ if(typeof list==='string')return list;
+ if(Array.isArray(list)&&list.length){const cur=posSel[i]?posSel[i]:0;return (list[cur]||list[0])[1]||''}
+ return String(posFree[i]||'').trim();
+}
+function mmHi(i){
+ const e=LIB[i];if(!e)return [];
+ const list=e[5];
+ if(typeof list==='string'||(Array.isArray(list)&&list.length)){
+  const a=mmAcc(i);
+  if(a){
+   if(/камболовидн|литков|[іи]кронож/i.test(a))return ['calves'];
+   const s=[];
+   if(/квадр[іи]цепс|передню/i.test(a))s.push('quads');
+   if(/задню/i.test(a))s.push('hamstrings');
+   if(/внутрішн|привідн/i.test(a))s.push('adductors');
+   if(/сідни/i.test(a))s.push('glutes');
+   if(s.length)return [...new Set(s)];
+  }
+ }
+ return MMB[e[1]]||MMG[e[0]]||[];
+}
+const MMBODY='<g class="b"><ellipse cx="0" cy="14" rx="10.2" ry="12.2"/><path d="M-5.6 24h11.2l1.6 10h-14.4z"/><path d="M-20 36Q-12 32 0 32Q12 32 20 36L17.2 58Q15.2 72 13 82Q11.8 90 14.6 98L15.8 106H-15.8L-14.6 98Q-11.8 90 -13 82Q-15.2 72 -17.2 58Z"/><g transform="scale(-1 1)"><path d="M18 36Q26 37 28.6 46L29.8 62Q28.6 68 24 67.4Q19.6 66.6 19 60L17.8 46Z"/><path d="M28.4 62.6Q30.6 75 27.6 91.6Q25.8 97.4 22 96.6Q18.6 95.4 19 89.6L21 68Z"/><ellipse cx="22" cy="99" rx="3.2" ry="4.2"/></g><path d="M18 36Q26 37 28.6 46L29.8 62Q28.6 68 24 67.4Q19.6 66.6 19 60L17.8 46Z"/><path d="M28.4 62.6Q30.6 75 27.6 91.6Q25.8 97.4 22 96.6Q18.6 95.4 19 89.6L21 68Z"/><ellipse cx="22" cy="99" rx="3.2" ry="4.2"/><g transform="scale(-1 1)"><path d="M1.2 104H16.6Q18 118 16.2 134Q14.6 146 12.2 152H4.6Q2.6 138 1.8 122Z"/><path d="M4.4 150H12.4Q14.8 168 13 188Q11.4 200 9.6 206H5.2Q3.4 196 3.2 178Z"/><path d="M2.8 203.4H10.6Q14.8 207.6 15 213.4Q15 216 12 216H4.4Q2.4 216 2.2 212.8Z"/></g><path d="M1.2 104H16.6Q18 118 16.2 134Q14.6 146 12.2 152H4.6Q2.6 138 1.8 122Z"/><path d="M4.4 150H12.4Q14.8 168 13 188Q11.4 200 9.6 206H5.2Q3.4 196 3.2 178Z"/><path d="M2.8 203.4H10.6Q14.8 207.6 15 213.4Q15 216 12 216H4.4Q2.4 216 2.2 212.8Z"/></g>';
+function mmSvg(i){
+ const hi=new Set(mmHi(i)),full=hi.has('full');
+ const cls=k=>'m'+(full||hi.has(k)?' hi':'');
+ const sym=(k,ds)=>ds.map(d=>`<path class="${cls(k)}" d="${d}"/>`).join('')+`<g transform="scale(-1 1)">${ds.map(d=>`<path class="${cls(k)}" d="${d}"/>`).join('')}</g>`;
+ const absRows=['64.4','73.8','83.2'].map(y=>`<rect class="${cls('abs')}" x="1.5" y="${y}" width="7" height="8.2" rx="2"/>`).join('');
+ const front=sym('quads',['M3 108Q9 104.6 15.8 107L14.9 133Q14 144.4 11.2 150.4H5.2Q3.2 138 2.7 122Z'])+sym('adductors',['M1.7 109H4.8Q5.4 126 6 140L4.4 149.6H3.3Q1.8 130 1.7 109Z'])+absRows+`<g transform="scale(-1 1)">${absRows}</g>`+sym('chest',['M3.2 42.4Q10 39.4 15.8 42.4Q17.8 48.4 15.8 56.4Q13.8 62.6 8 63.4Q3.2 63.4 2.2 58.4Q1.2 50.4 3.2 42.4Z'])+sym('biceps',['M19.6 50.6Q23.4 47.4 27 50.6Q27.9 57 25.8 62.8Q23.8 66.6 20.9 65.2Q18.5 62.4 19.6 50.6Z'])+sym('forearms',['M22.4 69.2Q27.4 68 28.4 73.2Q27.6 84 25.4 91.6Q23.6 95 21.4 92.4Q20.4 86.4 21.2 78Z'])+sym('delts_f',['M17.6 37.4Q25 36.4 28.6 43.8Q30 50 26 54Q21 56 17.8 51Q15.8 45 17.6 37.4Z']);
+ const back=`<path class="${cls('traps')}" d="M-15.4 35.2Q-8 31.8 0 34.8Q8 31.8 15.4 35.2L10.8 47.6Q5.6 51 0 49.4Q-5.6 51 -10.8 47.6Z"/><path class="${cls('lowerback')}" d="M-9.4 74.6Q0 72 9.4 74.6L8.4 90.4Q0 93.2 -8.4 90.4Z"/>`+sym('lats',['M11 46.6Q16.8 47.4 16.8 57.4Q15.6 68 11.4 76.4Q7.4 72.4 6.4 64.4Q7 54.4 11 46.6Z'])+sym('glutes',['M1.6 93.6Q8 90.6 15 93.8Q18 101.8 15.4 110Q11.4 115.4 5.4 113.2Q1.8 108 1.6 93.6Z'])+sym('hamstrings',['M2.6 116.4Q9 113.4 15.2 116L14.2 140Q13 150 10.6 155.4H5.4Q2.8 144 2.6 128Z'])+sym('calves',['M4.2 160.4Q8 157 11.8 160.4Q14 172 12.8 185.6Q11.4 194 8.4 196Q5 194.4 4.2 184Z'])+sym('triceps',['M19.8 49.8Q24.2 46.8 27.4 51.4Q28.6 58.4 26 65.2Q23 68.8 20.2 65.8Q18.4 60.8 19.8 49.8Z'])+sym('forearms',['M22.4 69.2Q27.4 68 28.4 73.2Q27.6 84 25.4 91.6Q23.6 95 21.4 92.4Q20.4 86.4 21.2 78Z'])+sym('delts_b',['M17.6 37.4Q25 36.4 28.6 43.8Q30 50 26 54Q21 56 17.8 51Q15.8 45 17.6 37.4Z']);
+ return `<svg class="mm${full?' full':''}" viewBox="20 2 200 220" aria-hidden="true"><g transform="translate(60 4)">${MMBODY}${front}</g><g transform="translate(180 4)">${MMBODY}${back}</g></svg>`;
+}
+function mmOpen(i){
+ const e=LIB[i];if(!e)return;
+ const hi=mmHi(i),a=mmAcc(i),m=$('#modal');
+ const legend=hi.length?[...new Set(hi)].map(k=>{const n=MMN[k];return n?`<span><i></i>${esc(n[lang==='en'?1:0])}</span>`:''}).join(''):`<span class="muted">${esc(t('mmNone'))}</span>`;
+ m.innerHTML=`<form role="dialog" aria-modal="true" aria-label="${esc(exName(e))}"><h2>${esc(exName(e))}</h2><div class="mmbig">${mmSvg(i)}</div><div class="mmcaps"><span>${esc(t('mmFront'))}</span><span>${esc(t('mmBack'))}</span></div><div class="mmlegend">${legend}</div>${a?`<p class="muted mmacc">${esc(t('accent'))}${esc(a)}</p>`:''}<div class="row" style="margin-top:12px"><button type="button" data-close>${esc(t('closeBtn'))}</button></div></form>`;
+ modalPrev=document.activeElement;m.classList.add('open');
+ m.querySelector('button').focus({preventScroll:true});
 }
 function syncAddAcc(inp){
  const slot=inp.closest('.add').querySelector('.accslot');if(!slot)return;
@@ -1752,7 +1860,12 @@ heart:'<path d="M12 20.4l-7.4-7.1c-2-1.9-2-5.3 0-7.2 1.9-1.8 4.9-1.8 6.8 0l.6.6.
 trophy:'<path d="M8.2 4.2h7.6v4.3a3.8 3.8 0 0 1-7.6 0z" fill="#ffd166" fill-opacity=".24" stroke="#ffd166" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.2 5.4H5.4v1.5a3 3 0 0 0 2.8 2.9M15.8 5.4h2.8v1.5a3 3 0 0 1-2.8 2.9" fill="none" stroke="#ff9a3d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12.4v3.4" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round"/><path d="M8.6 20.2h6.8l-.7-3.1H9.3z" fill="#8b6cff" fill-opacity=".28" stroke="#8b6cff" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.2 20.2h9.6" stroke="#8b6cff" stroke-width="1.6" stroke-linecap="round"/>',
 rocket:'<path d="M12 2.6c3 1.9 4.4 4.9 4.4 8.4l-1.3 4.2H8.9l-1.3-4.2c0-3.5 1.4-6.5 4.4-8.4z" fill="#22e4ff" fill-opacity=".14" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.1" r="1.7" fill="#8b6cff" fill-opacity=".4" stroke="#8b6cff" stroke-width="1.4"/><path d="M9.2 13.1L6.2 16l.6 2.3 2.4-1.7M14.8 13.1l3 2.9-.6 2.3-2.4-1.7" fill="#8b6cff" fill-opacity=".28" stroke="#8b6cff" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 15.4c1.2 1.3 1.8 2.3 1.8 3.4a1.8 1.8 0 0 1-3.6 0c0-1.1.6-2.1 1.8-3.4z" fill="#ffd166" fill-opacity=".55" stroke="#ff9a3d" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 17.4c.55.55.8 1 .8 1.5a.8.8 0 0 1-1.6 0c0-.5.25-.95.8-1.5z" fill="#fff3c4" fill-opacity=".9" stroke="none"/>'
 };
-const emImg=k=>EIC[k]?`<svg class="eic ${k}" viewBox="0 0 24 24" aria-hidden="true">${EIC[k]}</svg>`:'';
+const EAN={
+bolt:'<g transform="translate(17.2 4.4) scale(1.45)"><path class="fx f1" d="M0 0l-1.4 2.2h1.1l-.6 2.1 1.9-2.7H-.5z" fill="#ffe66b" stroke="#fff6c9" stroke-width=".35" stroke-linejoin="round"/></g><g transform="translate(5.6 9.6) scale(1.35)"><path class="fx f2" d="M0 0l-1.2 2h1l-.5 1.9 1.7-2.5h-1z" fill="#ffe66b" stroke="#fff6c9" stroke-width=".3" stroke-linejoin="round"/></g><g transform="translate(17.2 15.4) scale(1.35)"><path class="fx f3" d="M0 0l-1.2 2h1l-.5 1.9 1.7-2.5h-1z" fill="#ffe66b" stroke="#fff6c9" stroke-width=".3" stroke-linejoin="round"/></g>',
+trophy:'<g transform="translate(4.4 5.4) scale(1.35)"><g class="fx fwb"><circle cx="0" cy="-2.4" r=".7" fill="#ffe66b"/><circle cx="2.1" cy="-1.2" r=".7" fill="#ff9a3d"/><circle cx="2.1" cy="1.2" r=".7" fill="#ffe66b"/><circle cx="0" cy="2.4" r=".7" fill="#ff9a3d"/><circle cx="-2.1" cy="1.2" r=".7" fill="#ffe66b"/><circle cx="-2.1" cy="-1.2" r=".7" fill="#ff9a3d"/></g></g><g transform="translate(19.6 5.4) scale(1.35)"><g class="fx fwb fw2"><circle cx="0" cy="-2.4" r=".7" fill="#ffe66b"/><circle cx="2.1" cy="-1.2" r=".7" fill="#ff9a3d"/><circle cx="2.1" cy="1.2" r=".7" fill="#ffe66b"/><circle cx="0" cy="2.4" r=".7" fill="#ff9a3d"/><circle cx="-2.1" cy="1.2" r=".7" fill="#ffe66b"/><circle cx="-2.1" cy="-1.2" r=".7" fill="#ff9a3d"/></g></g><g transform="translate(12 1.6) scale(1.35)"><g class="fx fwb fw3"><circle cx="0" cy="-2.4" r=".7" fill="#ffe66b"/><circle cx="2.1" cy="-1.2" r=".7" fill="#ff9a3d"/><circle cx="2.1" cy="1.2" r=".7" fill="#ffe66b"/><circle cx="0" cy="2.4" r=".7" fill="#ff9a3d"/><circle cx="-2.1" cy="1.2" r=".7" fill="#ffe66b"/><circle cx="-2.1" cy="-1.2" r=".7" fill="#ff9a3d"/></g></g>',
+rocket:'<g transform="translate(12 20.8)"><circle class="fx rk1" r=".85" fill="#ffb347"/></g><g transform="translate(12 20.8)"><circle class="fx rk2" r=".6" fill="#ffe66b"/></g>'
+};
+const emImg=k=>EIC[k]?`<svg class="eic ${k}" viewBox="0 0 24 24" aria-hidden="true">${EIC[k]}${EAN[k]||''}</svg>`:'';
 const icoI=k=>emImg(k)||svgI(k);
 const EMO={breakfast:'rise',lunch:'sun',dinner:'moon',snack:'cookie'};
 const emoI=k=>svgI(EMO[k]||EMO.snack);
@@ -2040,6 +2153,7 @@ document.addEventListener('click',e=>{
   case 'rentab':{const x=T(tab);modal(t('renTabT'),[{n:'name',l:t('newName'),v:x.name}],v=>{x.name=v.name.trim();persist('tabs',x,['name'])});break}
   case 'deltab':{const x=T(tab),ws=data.workouts.filter(q=>q.tab===tab);
    modal(t('delTabQ',tabName(x),ws.length),[],()=>{deleteWithUndo([['tabs',x],...ws.map(w=>['workouts',w]),...ws.flatMap(w=>itemsOf(w.id).map(i=>['items',i]))]); tab=visibleTabs()[0]?.id||''},t('delBtn'));break}
+  case 'mmap':{const n=+d.n;if(LIB[n])mmOpen(n);break}
   case 'fromlib':{
    const ex=LIB[+d.n],today=iso(),tk=GK[ex[0]],target=T(tk)?tk:(data.tabs[0]&&data.tabs[0].id);
    if(!T(target)){toast(t('noTabs'));break}
@@ -2203,7 +2317,7 @@ document.addEventListener('change',e=>{
  const el=e.target;
  if(el.dataset.a==='calm'){calM=+el.value;calHTML();return}
  if(el.dataset.a==='caly'){calY=+el.value;calHTML();return}
- if(el.dataset.pos!==undefined){const k=el.dataset.pos,p=(LIB[+k][5]||[])[+el.value],a=document.querySelector(`[data-acc="${k}"]`);posSel[k]=+el.value;if(p&&a)a.textContent=p[1];return}
+ if(el.dataset.pos!==undefined){const k=el.dataset.pos,p=(LIB[+k][5]||[])[+el.value],a=document.querySelector(`[data-acc="${k}"]`);posSel[k]=+el.value;if(p&&a)a.textContent=p[1];const th=el.closest('.card')&&el.closest('.card').querySelector('.mmth');if(th)th.innerHTML=mmSvg(+k);return}
  if(el.name==='ss'&&el.closest('.add')){const s=el.closest('.add').querySelector('input.second');s.hidden=!el.checked;if(el.checked)s.focus();return}
  if(el.dataset.f==='done'){
   const wid=el.closest('[data-w]').dataset.w,iid=el.closest('[data-i]').dataset.i;
@@ -2614,6 +2728,8 @@ Object.assign(I.uk,{langMenu:'Мова',privacy:'Політика конфіде
 Object.assign(I.en,{langMenu:'Language',privacy:'Privacy Policy',terms:'Terms and Conditions',guide:'Guide',guideOn:'Guide enabled',mHeight:'Height',unitKg:'kg',unitLb:'lb',unitCm:'cm',unitFt:'ft',unitIn:'in',wUnitL:'Weight in',hUnitL:'Height in',age:'Age',pickDate:'Pick or change your birthday'});
 Object.assign(I.uk,{expL:'Досвід у тренуваннях',actL:'Повсякденна активність',expNovice:'Початківець',expInterm:'Середній',expAdv:'Досвідчений',actLow:'Низька',actMod:'Помірна',actHigh:'Висока',actVHigh:'Дуже висока'});
 Object.assign(I.en,{expL:'Training experience',actL:'Daily activity',expNovice:'Beginner',expInterm:'Intermediate',expAdv:'Advanced',actLow:'Low',actMod:'Moderate',actHigh:'High',actVHigh:'Very high'});
+Object.assign(I.uk,{mmOpen:'Показати акцент на мʼязи',mmFront:'Спереду',mmBack:'Ззаду',mmNone:'Акцент не вибрано',closeBtn:'Закрити'});
+Object.assign(I.en,{mmOpen:'Show muscle emphasis',mmFront:'Front',mmBack:'Back',mmNone:'No emphasis selected',closeBtn:'Close'});
 let needLogin=false,started=false,seeded=false,planReady=false;
 const _render=render;
 render=function(){
