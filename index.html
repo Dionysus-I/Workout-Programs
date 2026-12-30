@@ -426,6 +426,16 @@ body.coach .tlogo .eic{filter:drop-shadow(0 0 6px #ffb347aa)}
 .modecard .cur{font-size:11px;border:1px solid var(--green);color:var(--green);border-radius:20px;padding:1px 8px}
 body.coach .modecard .price{color:#ffb347;text-shadow:0 0 8px #ffb34755}
 body.coach .modecard li::before{color:#ffb347}
+.paybox{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),#0a0f1e)}
+.paybox b{font-size:16px}
+.paybox .price{font-size:18px;font-weight:700;color:var(--cyan);text-shadow:0 0 8px #22e4ff55;white-space:nowrap}
+body.coach .paybox .price{color:#ffb347;text-shadow:0 0 8px #ffb34755}
+.paymethods{display:grid;gap:8px;margin:8px 0 12px}
+.paym{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;min-height:46px;background:linear-gradient(160deg,var(--card2),#0a1020);border-color:var(--line)}
+.paym:hover{border-color:var(--cyan);box-shadow:0 0 12px #22e4ff44}
+.payic{font-size:19px;line-height:1}
+.payic.payg{font-weight:800;font-size:18px;background:linear-gradient(90deg,#4285f4,#34a853,#fbbc05,#ea4335);-webkit-background-clip:text;background-clip:text;color:transparent}
+.paynote{font-size:12px}
 .avchips{display:flex;flex-wrap:wrap;gap:8px}
 .avchips button{width:52px;height:52px;min-height:52px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:14px}
 .avchips button.on{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px #22e4ff55}
@@ -477,13 +487,23 @@ body.coach .legal h3{color:#ffb347}
 .legal p{font-size:14px;margin-bottom:6px;overflow-wrap:anywhere}
 .legal .legaldate{font-size:12px;color:var(--muted);margin-bottom:6px}
 .bdwrap{margin-top:10px}
-.bdrow{display:flex;align-items:center;gap:8px;min-height:34px;flex-wrap:wrap}
-.bdrow b{font-size:15px;color:var(--cyan);flex:1 1 auto}
-.bdrow .cpbtn{margin-left:auto}
+.bdrow{display:flex;align-items:center;gap:10px;min-height:46px;flex-wrap:nowrap;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--card2),#0a0f1e);transition:border-color .15s,box-shadow .15s}
+.bdwrap.open .bdrow{border-color:var(--cyan);box-shadow:0 0 12px #22e4ff33}
+body.coach .bdwrap.open .bdrow{border-color:#ffb347;box-shadow:0 0 12px #ffb34733}
+.bdrow .bdic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:10px;border:1px solid var(--line);background:#0a1126;color:var(--cyan)}
+.bdrow .bdic .eic{width:19px;height:19px;filter:drop-shadow(0 0 3px #22e4ffaa)}
+body.coach .bdrow .bdic{color:#ffb347}
+.bdrow .bdtxt{display:flex;flex-direction:column;line-height:1.2;flex:1 1 auto;min-width:0}
+.bdrow .bdtxt .muted{font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.bdrow b{font-size:17px;color:var(--cyan)}
 body.coach .bdrow b{color:#ffb347}
+.bdrow .cpbtn{margin-left:auto;flex:none}
 .bdwrap .cpbtn .ic{transition:transform .2s ease}
 .bdwrap.open .cpbtn .ic{transform:rotate(180deg)}
-.bdwrap .bdinp{margin-top:8px}
+.bdpanel{margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#0a1126;animation:bdin .18s ease}
+@keyframes bdin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.bdgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+.bdgrid select{width:100%;min-width:0}
 .nutwater .dropwrap{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:17px;overflow:visible}
 .nutwater .dropwrap .dr{position:absolute;left:50%;top:78%;width:4.4px;height:5.8px;margin-left:-2.2px;border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;background:radial-gradient(circle at 36% 28%,#f2feff 0,#8ff4ff 38%,#22e4ff 100%);box-shadow:0 0 6px #22e4ffdd,0 0 2px #d6fdff;opacity:0;pointer-events:none;will-change:transform,opacity}
 .nutwater .dropwrap .dr1{--dx:-7px;--d:.02s;--t:.8s}
@@ -767,7 +787,7 @@ const FOODS=[
 const KEY='trainingDiary.v2',OLD='trainingDiary.v1',LK='trainingDiary.lang';
 const $=s=>document.querySelector(s);
 const TRAINER_EMAILS=['ibraimhelden@gmail.com','milapaliy@gmail.com'];const RESTORE_CLIENT=['milapaliy@gmail.com'];let isTrainer=false,authUid='',myEmail='',clientOwn=false;
-const MODES=['user','plus','trainer','client'];let mode='client',viewUid='',myCode='',clients=[],linkData=null;
+const MODES=['user','plus','trainer','client'];const PAID_MODES=['plus','trainer'];let mode='client',viewUid='',myCode='',clients=[],linkData=null;
 const ALLOWED={user:['home','settings','profile','sub','tabs','progress'],plus:['home','settings','profile','sub','tabs','progress','measure','nutrition','lib'],client:['home','settings','profile','sub','tabs','progress','measure','nutrition'],trainer:['home','settings','profile','sub','tabs','progress','measure','nutrition','lib']};
 const EXTRA_V=['lang','privacy','terms'];
 const canView=v=>EXTRA_V.includes(v)||(ALLOWED[mode]||ALLOWED.user).includes(v);
@@ -1237,7 +1257,7 @@ function tourTick(){
  tourList=list;tourStep=0;tourView=view;tourShow();
 }
 /* ---------- Головна, профіль, підписка ---------- */
-let profile={name:'',birthday:'',avatar:'bolt',avatars:{},experience:'interm',activity:'mod'},viewUser=null,bdOpen=false;
+let profile={name:'',birthday:'',avatar:'bolt',avatars:{},experience:'interm',activity:'mod',plan:'',planUntil:0},viewUser=null,bdOpen=false;
 const AVATARS=['bolt','gym','home','flame','star','heart','trophy','rocket'];
 const EXPS=[['novice','expNovice','#2fe38a'],['interm','expInterm','#35b8ff'],['adv','expAdv','#b06cff']];
 const ACTS=[['low','actLow','#2fe38a'],['mod','actMod','#35c9d6'],['high','actHigh','#7c8cff'],['vhigh','actVHigh','#d94bff']];
@@ -1246,8 +1266,8 @@ const actOk=v=>ACTS.some(x=>x[0]===v)?v:'mod';
 const avatarDef=()=>EIC[role==='coach'?'coach':'bolt']?(role==='coach'?'coach':'bolt'):'bolt';
 function syncAvatar(){const a=profile.avatars&&profile.avatars[mode];profile.avatar=viewUid?(viewUser&&EIC[viewUser.avatar]?viewUser.avatar:avatarDef()):(EIC[a]?a:(EIC[profile.avatar]?profile.avatar:'bolt'))}
 const profKey=()=>KEY+'.profile';
-function loadProfileLocal(){try{const o=JSON.parse(localStorage.getItem(profKey())||'null');if(o&&typeof o==='object'){const av={};if(o.avatars&&typeof o.avatars==='object')MODES.forEach(k=>{if(EIC[o.avatars[k]])av[k]=o.avatars[k]});profile={name:String(o.name||''),birthday:String(o.birthday||''),avatar:EIC[o.avatar]?o.avatar:'bolt',avatars:av,experience:expOk(o.experience),activity:actOk(o.activity)}}}catch(e){}}
-function saveProfileLocal(){try{localStorage.setItem(profKey(),JSON.stringify({name:profile.name,birthday:profile.birthday,avatar:profile.avatar,avatars:{...profile.avatars},experience:profile.experience,activity:profile.activity}))}catch(e){}}
+function loadProfileLocal(){try{const o=JSON.parse(localStorage.getItem(profKey())||'null');if(o&&typeof o==='object'){const av={};if(o.avatars&&typeof o.avatars==='object')MODES.forEach(k=>{if(EIC[o.avatars[k]])av[k]=o.avatars[k]});profile={name:String(o.name||''),birthday:String(o.birthday||''),avatar:EIC[o.avatar]?o.avatar:'bolt',avatars:av,experience:expOk(o.experience),activity:actOk(o.activity),plan:PAID_MODES.includes(String(o.plan||''))?String(o.plan):'',planUntil:+o.planUntil||0}}}catch(e){}}
+function saveProfileLocal(){try{localStorage.setItem(profKey(),JSON.stringify({name:profile.name,birthday:profile.birthday,avatar:profile.avatar,avatars:{...profile.avatars},experience:profile.experience,activity:profile.activity,plan:profile.plan,planUntil:profile.planUntil}))}catch(e){}}
 const pName=()=>viewUid?String((viewUser&&viewUser.name)||(clients.find(c=>c.uid===viewUid)||{}).email||''):profile.name;
 const pBirthday=()=>viewUid?String((viewUser&&viewUser.birthday)||''):profile.birthday;
 const pExp=()=>viewUid?expOk(viewUser&&viewUser.exp):expOk(profile.experience);
@@ -1266,6 +1286,28 @@ const numStr=v=>String(Math.round(v*10)/10);
 const fmtW=kg=>qtyTxt(wFromKg(kg));
 function ageOf(b){if(!b)return 0;const d=new Date(b+'T12:00');if(isNaN(d.getTime()))return 0;const now=new Date();let a=now.getFullYear()-d.getFullYear();const m=now.getMonth()-d.getMonth();if(m<0||(m===0&&now.getDate()<d.getDate()))a--;return a>0&&a<120?a:0}
 function yearsWord(n){if(lang==='en')return n===1?'year':'years';const m10=n%10,m100=n%100;if(m10===1&&m100!==11)return 'рік';if(m10>=2&&m10<=4&&!(m100>=12&&m100<=14))return 'роки';return 'років'}
+const bdAgeTxt=()=>{const a=ageOf(pBirthday());return a?`${a} ${yearsWord(a)}`:t('bdNone')};
+function bdSelects(){
+ const bd=pBirthday();let y,m,d;
+ if(/^\d{4}-\d{2}-\d{2}$/.test(bd)){[y,m,d]=bd.split('-').map(Number)}
+ else{const n=new Date();y=n.getFullYear()-25;m=1;d=1}
+ const cy=new Date().getFullYear(),mn=Array.from({length:12},(_,i)=>new Date(2024,i,1).toLocaleDateString(loc(),{month:'long'}));
+ const dim=new Date(y,m,0).getDate();
+ return `<label>${esc(t('bdDay'))}<select data-bd="d">${Array.from({length:dim},(_,i)=>`<option value="${i+1}" ${i+1===d?'selected':''}>${i+1}</option>`).join('')}</select></label>`+
+  `<label>${esc(t('bdMonth'))}<select data-bd="m">${mn.map((n,i)=>`<option value="${i+1}" ${i+1===m?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`+
+  `<label>${esc(t('bdYear'))}<select data-bd="y">${Array.from({length:101},(_,i)=>cy-i).map(v=>`<option value="${v}" ${v===y?'selected':''}>${v}</option>`).join('')}</select></label>`;
+}
+function bdSync(wrap){
+ const sd=wrap.querySelector('[data-bd="d"]'),sm=wrap.querySelector('[data-bd="m"]'),sy=wrap.querySelector('[data-bd="y"]');if(!sd||!sm||!sy)return;
+ const y=+sy.value,m=+sm.value,dim=new Date(y,m,0).getDate();
+ if(sd.options.length!==dim){const cur=Math.min(+sd.value||1,dim);sd.innerHTML=Array.from({length:dim},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');sd.value=String(cur)}
+ let d=+sd.value;if(d>dim){d=dim;sd.value=String(d)}
+ const bd=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+ wrap.querySelector('input[name="birthday"]').value=bd;
+ const a=ageOf(bd),el=wrap.querySelector('.bdage');if(el)el.textContent=a?`${a} ${yearsWord(a)}`:t('bdNone');
+}
+const hasPlan=m=>{const p=profile.plan;if(!PAID_MODES.includes(p))return false;if(profile.planUntil&&profile.planUntil<=Date.now())return false;return p===m||(p==='trainer'&&m==='plus')};
+const isPaid=m=>isOwner()||hasPlan(m);
 const SUBS=[
  ['user','sUserT','sUserD','',['sF1','sF2','sF3']],
  ['plus','sPlusT','sPlusD','sPlusPrice',['sF4','sF5','sF6']],
@@ -1392,8 +1434,9 @@ function profileHTML(){
   <label style="margin-top:12px">${esc(t('nameL'))}<input name="name" autocomplete="name" maxlength="60" value="${esc(pName())}"></label>
   <label style="margin-top:10px">${esc(t('email'))}<input name="email" type="email" autocomplete="email"${vu?' readonly':''} value="${esc(em)}"></label>
   <div class="bdwrap${bdOpen?' open':''}">
-   <div class="bdrow"><span class="muted">${esc(t('birthdayL'))}</span><b>${bdTxt?esc(dmy(bdTxt)):''}${bdTxt&&age?' · ':''}${age?`${esc(t('age'))}: ${age} ${esc(yearsWord(age))}`:''}</b><button type="button" class="cpbtn" data-a="bdtog" aria-expanded="${bdOpen?'true':'false'}" aria-label="${esc(t('pickDate'))}" title="${esc(t('pickDate'))}">${svgI('chev')}</button></div>
-   <input class="bdinp" name="birthday" type="${bdOpen?'date':'hidden'}" value="${esc(pBirthday())}">
+   <div class="bdrow"><span class="bdic">${emImg('calendar')}</span><span class="bdtxt"><span class="muted">${esc(t('age'))}</span><b class="bdage">${esc(bdAgeTxt())}</b></span><button type="button" class="cpbtn" data-a="bdtog" aria-expanded="${bdOpen?'true':'false'}" aria-label="${esc(t('pickDate'))}" title="${esc(t('pickDate'))}">${svgI('chev')}</button></div>
+   <input type="hidden" name="birthday" value="${esc(pBirthday())}">
+   <div class="bdpanel"${bdOpen?'':' hidden'}>${bdSelects()}<div class="row" style="margin-top:10px"><button type="button" class="primary" data-a="bddone">${esc(t('bdDone'))}</button></div></div>
   </div>
   <div class="fields" style="max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px">
    <label>${esc(t('wUnitL'))}<select name="wunit"><option value="kg" ${un.w==='kg'?'selected':''}>${esc(t('unitKg'))}</option><option value="lb" ${un.w==='lb'?'selected':''}>${esc(t('unitLb'))}</option></select></label>
@@ -2089,10 +2132,25 @@ async function joinWithCode(raw){
   mode='client';applyMode('client');navStack=[];switchData('');toast(t('subChanged'));
  }catch(e){toast(t('joinFail'))}
 }
+function payModal(m){
+ const me=$('#modal');
+ me.innerHTML=`<form role="dialog" aria-modal="true" aria-label="${esc(t('payT'))}"><h2>${esc(t('payT'))}</h2>
+ <div class="paybox"><div><b>${esc(t(m==='trainer'?'sTrainerT':'sPlusT'))}</b><p class="muted">${esc(t(m==='trainer'?'sTrainerD':'sPlusD'))}</p></div><span class="price">${esc(t(m==='trainer'?'sTrainerPrice':'sPlusPrice'))}</span></div>
+ <p class="muted" style="margin-top:12px">${esc(t('payMethod'))}</p>
+ <div class="paymethods">
+  <button type="button" class="paym" data-a="paygo" data-m="${m}"><span class="payic">🍎</span><span>${esc(t('payApple'))}</span></button>
+  <button type="button" class="paym" data-a="paygo" data-m="${m}"><span class="payic payg">G</span><span>${esc(t('payGpay'))}</span></button>
+  <button type="button" class="paym" data-a="paygo" data-m="${m}"><span class="payic">💳</span><span>${esc(t('payCard'))}</span></button>
+ </div>
+ <p class="muted paynote">${esc(t('payNote'))}</p>
+ <div class="row" style="margin-top:12px"><button type="button" data-close>${esc(t('closeBtn'))}</button></div></form>`;
+ modalPrev=document.activeElement;me.classList.add('open');
+}
 async function pickMode(m){
  if(!MODES.includes(m))return;
  if(m==='client'&&!(mode==='client'&&linkData)){joinModal();return}
  if(m===mode){toast(t('subSame'));return}
+ if(PAID_MODES.includes(m)&&!isPaid(m)){payModal(m);return}
  mode=m;applyMode(m);
   if(db){try{await db.doc('users/'+authUid).set({mode:m},{merge:true})}catch(e){toast(t('saveFail'))};linkData=null;myCode='';clients=[];await loadAux()}
  navStack=[];switchData('');toast(t('subChanged'));
@@ -2146,11 +2204,13 @@ document.addEventListener('click',e=>{
   case 'backclient':setDrawer(false);navStack=[];navBacking=false;navRestore=null;return switchData('');
   case 'profile':if(view!=='profile')navPush();setDrawer(false);view='profile';return render();
   case 'sub':if(view!=='sub')navPush();setDrawer(false);view='sub';return render();
+  case 'paygo':{const link=PAY_LINKS[d.m]||'';if(!link){toast(t('payNotSet'));break}location.href=link;break}
   case 'lang':if(view!=='lang')navPush();setDrawer(false);view='lang';return render();
   case 'privacy':if(view!=='privacy')navPush();setDrawer(false);view='privacy';return render();
   case 'terms':if(view!=='terms')navPush();setDrawer(false);view='terms';return render();
   case 'tour':{try{Object.keys(localStorage).forEach(k=>{if(k.startsWith(KEY+'.tour.'))localStorage.removeItem(k)})}catch(x){}navPush();view='tabs';setDrawer(false);toast(t('guideOn'));return render()}
-  case 'bdtog':{const wrap=b.closest('.bdwrap');if(!wrap)break;const inp=wrap.querySelector('.bdinp');bdOpen=!wrap.classList.contains('open');wrap.classList.toggle('open',bdOpen);inp.type=bdOpen?'date':'hidden';b.setAttribute('aria-expanded',bdOpen?'true':'false');break}
+  case 'bdtog':{const wrap=b.closest('.bdwrap');if(!wrap)break;const pn=wrap.querySelector('.bdpanel');bdOpen=!wrap.classList.contains('open');wrap.classList.toggle('open',bdOpen);if(pn)pn.hidden=!bdOpen;b.setAttribute('aria-expanded',bdOpen?'true':'false');break}
+  case 'bddone':{const wrap=b.closest('.bdwrap');if(!wrap)break;const pn=wrap.querySelector('.bdpanel'),tg=wrap.querySelector('[data-a="bdtog"]');bdOpen=false;wrap.classList.remove('open');if(pn)pn.hidden=true;if(tg)tg.setAttribute('aria-expanded','false');break}
   case 'pickav':{const pf=b.closest('form');if(!pf)break;const v=EIC[d.v]?d.v:'bolt';if(viewUid){if(viewUser){viewUser.avatar=v;viewUser.avatars={...(viewUser.avatars||{}),client:v}}else viewUser={name:String((clients.find(c=>c.uid===viewUid)||{}).email||''),birthday:'',avatar:v,avatars:{client:v}}}else profile.avatars[mode]=v;syncAvatar();const cur=profile.avatar;const h=pf.elements.avatar;if(h)h.value=cur;pf.querySelectorAll('.avchips button').forEach(x=>x.classList.toggle('on',x.dataset.v===cur));document.querySelectorAll('.dh .tlogo,#h1 .tlogo').forEach(tl=>{tl.innerHTML=emImg(cur)});break}
   case 'picklvl':{const pf=b.closest('form');if(!pf)break;pf.querySelectorAll(`.lvlpick button[data-f="${d.f}"]`).forEach(x=>x.classList.toggle('on',x===b));const h=pf.querySelector(`input[name="${d.f}"]`);if(h)h.value=d.v||'';break}
   case 'copycode':{const code=myCode||'';if(!code)break;const btn=b;
@@ -2330,7 +2390,6 @@ document.addEventListener('input',e=>{
  const el=e.target;
  if(el.id==='q'){query=el.value;$('#lib').innerHTML=libHTML();return}
  if(el.name==='food'||el.name==='piece'){nutHint(el.form);return}
- if(el.name==='birthday'){const b=el.closest('.bdwrap')?.querySelector('.bdrow b');if(b){const bd=el.value,a=ageOf(bd);b.textContent=(bd?dmy(bd):'')+(bd&&a?' · ':'')+(a?`${t('age')}: ${a} ${yearsWord(a)}`:'')}return}
  if(el.dataset.free!==undefined){posFree[el.dataset.free]=el.value;return}
  if(el.closest('.add')){if(el.name==='n1')syncAddAcc(el);return}
  const f=el.dataset.f;if(!f||f==='done')return;
@@ -2346,6 +2405,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target;
+ if(el.dataset.bd){const wrap=el.closest('.bdwrap');if(wrap)bdSync(wrap);return}
  if(el.dataset.a==='calm'){calM=+el.value;calHTML();return}
  if(el.dataset.a==='caly'){calY=+el.value;calHTML();return}
  if(el.dataset.pos!==undefined){const k=el.dataset.pos,p=(LIB[+k][5]||[])[+el.value],a=document.querySelector(`[data-acc="${k}"]`);posSel[k]=+el.value;if(p&&a)a.textContent=p[1];const th=el.closest('.card')&&el.closest('.card').querySelector('.mmth');if(th)th.innerHTML=mmSvg(+k);return}
@@ -2749,6 +2809,8 @@ window.addEventListener('storage',e=>{if(!db&&e.key===dkey()&&e.newValue){const 
 /* ---------- Запуск (Firebase) ---------- */
 // Встав сюди налаштування свого проєкту Firebase (Project settings → Your apps → Web).
 const FIREBASE_CONFIG={apiKey:'AIzaSyAHVWpKEeZxjIX98wlQTTD1JlFjuCCWM9c',authDomain:'training-programs-5602e.firebaseapp.com',projectId:'training-programs-5602e',storageBucket:'training-programs-5602e.firebasestorage.app',messagingSenderId:'913752877272',appId:'1:913752877272:web:83a44a72417559dde14fad'};
+/* Оплата: встав посилання на оплату LiqPay для режиму plus і trainer. У кабінеті LiqPay вкажи result_url: https://<адреса застосунку>/?paid=plus (або paid=trainer). */
+const PAY_LINKS={plus:'',trainer:''};
 Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',showPass:'Показати пароль',hidePass:'Сховати пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль. Натисни «Забув пароль» або «Зареєструватися».',loginNoAcc:'Акаунта з такою поштою немає. Натисни «Зареєструватися».',loginTooMany:'Забагато спроб входу. Спробуй пізніше.',loginNet:'Немає інтернету. Перевір зʼєднання.',loginWrongPass:'Невірний пароль. Натисни «Забув пароль», щоб змінити його.',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.',gripA:'Перетягнути вправу',wkTn:'Тоннаж, кг',wkS:'Серія днів',forgot:'Забув пароль',resetNeedEmail:'Впиши пошту, щоб відновити пароль',resetSent:'Лист для відновлення пароля надіслано на {0}',resetFail:'Не вдалося надіслати лист. Спробуй пізніше.',renEx:'Перейменувати вправу',exNameL:'Назва вправи',exName2L:'Назва другої вправи',editMT:'Редагувати замір',histT:'Історія тренувань',signUp:'Зареєструватися',regHint:'Новий користувач? Впиши пошту і пароль та натисни «Зареєструватися».',emailUsed:'Ця пошта вже зареєстрована',emailBad:'Некоректна пошта',regFail:'Не вдалося зареєструватися. Спробуй пізніше.',passShort:'Пароль має містити щонайменше 6 символів',chpass:'Змінити пароль',curPass:'Поточний пароль',newPass:'Новий пароль',repPass:'Повтори новий пароль',passWrong:'Неправильний поточний пароль',passMismatch:'Нові паролі не збігаються',passChanged:'Пароль змінено',passFail:'Не вдалося змінити пароль. Спробуй пізніше.',goalT:'Ціль і бажана вага',curW:'Зараз',targW:'Бажана вага',goalSel:'Що хочеш?',gLose:'Схуднути',gGain:'Набрати мʼязову масу',gRelief:'Підсушитися (стати рельєфним)',gFit:'ЗФП (загальна фізична підготовка)',goalOut:'БЖВ і калорії на день: {0} ккал · Б {1} г · Ж {2} г · В {3} г',goalNow:'Ціль: {0} · бажана вага: {1} {2}',goalSaved:'Ціль збережено',migrated:'Дані перенесено в твій акаунт',migFail:'Не вдалося перенести старі дані. Перевір правила доступу.',myCodeT:'Мій код тренера',codeHint:'Передай цей код клієнту. Клієнт впише його в застосунок.',noClients:'Клієнтів ще немає.',joinT:'Код тренера',joinHint:'Впиши код, який дав тренер, щоб підключитися.',codeL:'Код',joinB:'Підключитися',codeBad:'Код не знайдено',joinFail:'Не вдалося підключитися. Спробуй пізніше.'});
 Object.assign(I.uk,{calendar:'Календар',month:'Місяць',year:'Рік',tourNext:'Далі',tourSkip:'Пропустити',tourDone:'Готово',tourStep:'Крок {0} з {1}',trTabsC1:'Перемикай «Тренування в залі» та «Тренування на дому».',trTabs1c:'Це вкладки з твоєю програмою. Натисни вкладку, щоб відкрити її тренування.',trTabs2:'Вкладки груп мʼязів. Натисни вкладку, щоб побачити її тренування.',trTabs3:'Створи нову картку тренування: вибери вкладку й дату.',trTabs4:'Картка тренування: тут вправи, підходи, повтори й вага. Познач виконане галочкою.',trTabs5:'Запис підходів: впиши повтори й вагу кожного підходу.',trTabs6:'Нотатки: самопочуття, техніка, що змінити.',trProg1:'Останні 7 днів: тренування, тоннаж, серія й виконані вправи.',trProg2:'Історія тренувань: натисни дату, щоб відкрити картку.',trProg3:'Вибери вправу, щоб побачити графік ваги та найкращий результат.',trMeas1:'Записуй заміри: груди, талія, стегна, рука.',trMeas2:'Тут запиши вагу тіла, бажану вагу й ціль. Норма БЖВ порахується сама.',trMeas3:'Твої заміри. Можна змінити або видалити запис.',trNut1:'Горта́й тижні й вибирай день.',trNut2:'Додавай продукти в прийом їжі кнопкою «+».',trNut3:'Тут калорії, БЖВ і відсоток добової норми.',trNut4:'Записуй випиту воду кнопками «−» і «+».',trNut5:'Кнопка календаря: вибери місяць, рік і день.',trLib1:'Шукай вправу або тренажер.',trLib2:'Фільтруй за групою мʼязів і типом.',trLib3:'Розгорни, щоб побачити техніку й типові помилки.',trLib4:'Додай вправу у своє тренування.'});
 Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',showPass:'Show password',hidePass:'Hide password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password. Tap “Forgot password” or “Sign up”.',loginNoAcc:'No account with this email. Tap “Sign up”.',loginTooMany:'Too many sign-in attempts. Try later.',loginNet:'No internet. Check your connection.',loginWrongPass:'Wrong password. Tap “Forgot password” to change it.',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days',forgot:'Forgot password',resetNeedEmail:'Enter your email to reset the password',resetSent:'Password reset email sent to {0}',resetFail:'Could not send the email. Try later.',renEx:'Rename exercise',exNameL:'Exercise name',exName2L:'Second exercise name',editMT:'Edit measurement',histT:'Workout history',signUp:'Sign up',regHint:'New user? Enter your email and password and tap “Sign up”.',emailUsed:'This email is already registered',emailBad:'Invalid email',regFail:'Could not sign up. Try later.',passShort:'Password must have at least 6 characters',chpass:'Change password',curPass:'Current password',newPass:'New password',repPass:'Repeat new password',passWrong:'Wrong current password',passMismatch:'New passwords do not match',passChanged:'Password changed',passFail:'Could not change the password. Try later.',goalT:'Goal and target weight',curW:'Now',targW:'Target weight',goalSel:'What do you want?',gLose:'Lose weight',gGain:'Gain muscle mass',gRelief:'Get lean (definition)',gFit:'General fitness',goalOut:'Daily calories and macros: {0} kcal · P {1} g · F {2} g · C {3} g',goalNow:'Goal: {0} · target weight: {1} {2}',goalSaved:'Goal saved',migrated:'Your data moved to your account',migFail:'Could not move the old data. Check the access rules.',myCodeT:'My trainer code',codeHint:'Give this code to your client. The client enters it in the app.',noClients:'No clients yet.',joinT:'Trainer code',joinHint:'Enter the code from your trainer to connect.',codeL:'Code',joinB:'Connect',codeBad:'Code not found',joinFail:'Could not connect. Try later.'});
@@ -2760,7 +2822,9 @@ Object.assign(I.en,{langMenu:'Language',privacy:'Privacy Policy',terms:'Terms an
 Object.assign(I.uk,{expL:'Досвід у тренуваннях',actL:'Повсякденна активність',expNovice:'Початківець',expInterm:'Середній',expAdv:'Досвідчений',actLow:'Низька',actMod:'Помірна',actHigh:'Висока',actVHigh:'Дуже висока'});
 Object.assign(I.en,{expL:'Training experience',actL:'Daily activity',expNovice:'Beginner',expInterm:'Intermediate',expAdv:'Advanced',actLow:'Low',actMod:'Moderate',actHigh:'High',actVHigh:'Very high'});
 Object.assign(I.uk,{mmOpen:'Показати акцент на мʼязи',mmFront:'Спереду',mmBack:'Ззаду',mmNone:'Акцент не вибрано',mmPrimary:'Первинний',mmSecondary:'Вторинний',closeBtn:'Закрити'});
+Object.assign(I.uk,{bdDay:'День',bdMonth:'Місяць',bdYear:'Рік',bdDone:'Готово',bdNone:'Не вказано',payT:'Оплата підписки',payMethod:'Спосіб оплати',payNote:'Оплата проходить на захищеній сторінці LiqPay. Після оплати доступ відкриється автоматично.',payOk:'Оплату підтверджено. Доступ відкрито.',payNotSet:'Оплата ще не налаштована. Звернися до власника.',payApple:'Apple Pay',payGpay:'Google Pay',payCard:'Картка Visa / Mastercard'});
 Object.assign(I.en,{mmOpen:'Show muscle emphasis',mmFront:'Front',mmBack:'Back',mmNone:'No emphasis selected',mmPrimary:'Primary',mmSecondary:'Secondary',closeBtn:'Close'});
+Object.assign(I.en,{bdDay:'Day',bdMonth:'Month',bdYear:'Year',bdDone:'Done',bdNone:'Not set',payT:'Subscription payment',payMethod:'Payment method',payNote:'Payment is processed on the secure LiqPay page. Access opens automatically after payment.',payOk:'Payment confirmed. Access is open.',payNotSet:'Payment is not set up yet. Contact the owner.',payApple:'Apple Pay',payGpay:'Google Pay',payCard:'Visa / Mastercard card'});
 let needLogin=false,started=false,seeded=false,planReady=false;
 const _render=render;
 render=function(){
@@ -2798,7 +2862,7 @@ async function loadPlan(){
  try{const s=await db.doc('users/'+authUid).get();if(s.exists){const dd=s.data();m=String(dd.mode||'');restored=!!dd.clientRestored;
   const av={};if(dd.avatars&&typeof dd.avatars==='object')MODES.forEach(k=>{if(EIC[dd.avatars[k]])av[k]=dd.avatars[k]});
   if(!Object.keys(av).length&&EIC[dd.avatar])av[MODES.includes(m)?m:(isOwner()?'trainer':'user')]=dd.avatar;
-  profile={name:String(dd.name||''),birthday:String(dd.birthday||''),avatar:'bolt',avatars:av,experience:expOk(dd.exp),activity:actOk(dd.act)}
+  profile={name:String(dd.name||''),birthday:String(dd.birthday||''),avatar:'bolt',avatars:av,experience:expOk(dd.exp),activity:actOk(dd.act),plan:PAID_MODES.includes(String(dd.plan||''))?String(dd.plan):'',planUntil:+dd.planUntil||0}
   if(dd.wunit||dd.hunit){units={w:dd.wunit==='lb'?'lb':'kg',h:dd.hunit==='ft'?'ft':'cm'};saveUnits()}}}catch(e){}
  if(RESTORE_CLIENT.includes(myEmail)){
   if(restored){clientOwn=true}
@@ -2809,6 +2873,14 @@ async function loadPlan(){
     m='client';clientOwn=true;
    }catch(e){}
   }
+ }
+ const pd=(new URLSearchParams(location.search).get('paid')||'').toLowerCase();
+ if(PAID_MODES.includes(pd)){
+  const until=Date.now()+30*864e5;
+  profile.plan=pd;profile.planUntil=until;
+  try{await db.doc('users/'+authUid).set({plan:pd,planUntil:until,mode:pd},{merge:true})}catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  m=pd;toast(t('payOk'));
  }
  applyMode(m||(isOwner()?'trainer':'user'));
  planReady=true;
