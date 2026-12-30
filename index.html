@@ -96,13 +96,13 @@ label input,label select{display:block;width:100%;margin-top:3px;min-width:0}
 .add .sstog{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--violet);cursor:pointer}
 .add .sstog input{width:20px;height:20px;min-height:0;accent-color:var(--violet)}
 textarea{width:100%;margin-top:10px;resize:vertical;min-height:60px}
-.setlog{margin-top:10px;padding:4px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;background:#0a1126;font-variant-numeric:tabular-nums}
+.setlog{margin:10px -8px 0 -10px;padding:4px 6px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;background:#0a1126;font-variant-numeric:tabular-nums}
 .setlog .sl-title{font-size:12px;font-weight:600;color:var(--cyan);margin-bottom:6px}
-.setlog .sl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 4px;align-items:flex-end}
+.setlog .sl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 2px;align-items:flex-end}
 .setlog .sl{display:flex;align-items:flex-end;gap:1px;white-space:nowrap;min-width:0}
-.setlog .sl>b{display:inline-flex;align-items:center;justify-content:center;min-width:8px;height:32px;color:var(--muted);font-size:12px;flex:0 0 auto}
+.setlog .sl>b{display:inline-flex;align-items:center;justify-content:center;min-width:7px;height:32px;color:var(--muted);font-size:11px;flex:0 0 auto}
 .setlog .slc{display:flex;flex-direction:column;margin:0;font-size:10px;line-height:1.1;color:var(--muted);flex:1 1 0}
-.setlog .slc:last-child{flex:2 1 0}
+.setlog .slc:last-child{flex:2.4 1 0}
 .setlog .slc .sll{margin-bottom:2px;text-align:center;white-space:nowrap}
 .setlog input::placeholder{color:var(--muted);opacity:.55}
 @media (max-width:340px){.setlog .sl-list{grid-template-columns:minmax(0,1fr)}}
@@ -113,7 +113,7 @@ textarea{width:100%;margin-top:10px;resize:vertical;min-height:60px}
 .grid .card{margin:0}
 details summary{cursor:pointer;color:var(--cyan);padding:8px 0}
 ol{padding-left:20px;margin-bottom:8px}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:1px 9px;margin:6px 4px 0 0;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;border:1px solid #d94bff;border-radius:20px;padding:1px 9px;margin:6px 4px 0 0;color:#e79bff;background:#d94bff12}
 .empty{text-align:center;padding:34px 16px;color:var(--muted)}
 #modal{position:fixed;inset:0;background:#02040cd9;display:none;place-items:center;padding:14px;z-index:5}
 #modal.open{display:grid}
@@ -249,6 +249,7 @@ body.coach .nutsect[data-kind="snack"] .nutemj{color:#7fe8a8}
 body.coach{--cyan:#ffb347;--violet:#ff8a3d;--line:#5c4420;--card:#191306;--card2:#241b0a;--text:#fff1dc;--muted:#c9ac83}
 body.coach{background-color:#0c0903;background-image:radial-gradient(900px 500px at 10% -10%,#7a4b1666,transparent),radial-gradient(700px 500px at 100% 0,#6e2f1d55,transparent)}
 body.coach .primary{background:linear-gradient(90deg,#c9821b,#a84a1e)}
+body.coach .ring .pr{stroke:#ffb347;filter:drop-shadow(0 0 3px #ffb347) drop-shadow(0 0 8px #ffb347aa)}
 body.coach .badge,body.coach .part b,body.coach .add .sstog{color:var(--violet)}
 body.coach .badge{border-color:#b97a3d}
 #scrim{position:fixed;inset:0;background:#02040cb3;opacity:0;pointer-events:none;transition:opacity .2s;z-index:19}
@@ -280,9 +281,9 @@ body.lock{overflow:hidden}
 #drawer .pill{font-size:13px;align-self:flex-start}
 @media (max-width:640px){
  .top{position:sticky;top:0;z-index:4;background:transparent;padding:8px 0;margin:-8px 0 6px}
- .top::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(0px - max(16px,env(safe-area-inset-left,0px)));right:calc(0px - max(16px,env(safe-area-inset-right,0px)));background:transparent;pointer-events:none;transition:background-color .25s ease}
- .top.sc::before{background:var(--bg)}
- body.coach .top.sc::before{background:#0c0903}
+ .top::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(0px - max(16px,env(safe-area-inset-left,0px)));right:calc(0px - max(16px,env(safe-area-inset-right,0px)));background-color:var(--bg);background-image:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent);background-attachment:fixed;pointer-events:none;opacity:0;transition:opacity .25s ease}
+ .top.sc::before{opacity:1}
+ body.coach .top::before{background-color:#0c0903;background-image:radial-gradient(900px 500px at 10% -10%,#7a4b1666,transparent),radial-gradient(700px 500px at 100% 0,#6e2f1d55,transparent)}
  .top .muted{display:none}
  .top h1{font-size:18px}
  input,select,textarea,.setlog input{font-size:16px}
@@ -388,6 +389,27 @@ body.coach .dic.k-home{color:#22e4ff}
 .cpbtn:active{transform:scale(.9);box-shadow:0 0 12px #22e4ff99,inset 0 0 8px #22e4ff44}
 .cpbtn.ok{border-color:var(--green);color:var(--green);box-shadow:0 0 10px #38f5a499,inset 0 0 6px #38f5a433}
 .cpbtn .ic{width:16px;height:16px;filter:drop-shadow(0 0 3px currentColor)}
+/* ---- Відгук на натискання, юридичні сторінки, вік, одиниці ---- */
+button:active{transform:scale(.95);filter:brightness(1.28);border-color:var(--cyan);box-shadow:0 0 12px #22e4ff77}
+body.coach button:active{border-color:#ffb347;box-shadow:0 0 12px #ffb34777}
+.primary:active{filter:brightness(1.3);box-shadow:0 0 18px #22e4ffaa}
+body.coach .primary:active{box-shadow:0 0 18px #ffb347aa}
+.drum button:active,.mealrow button:active{transform:none;filter:none;box-shadow:none}
+.drum.ro{pointer-events:none;opacity:.9}
+.drum.ro button.on{color:var(--text)}
+.legal h3{font-size:15px;margin:14px 0 4px;color:var(--cyan)}
+body.coach .legal h3{color:#ffb347}
+.legal p{font-size:14px;margin-bottom:6px;overflow-wrap:anywhere}
+.legal .legaldate{font-size:12px;color:var(--muted);margin-bottom:6px}
+.bdwrap{margin-top:10px}
+.bdrow{display:flex;align-items:center;gap:8px;min-height:34px}
+.bdrow b{font-size:15px;color:var(--cyan)}
+body.coach .bdrow b{color:#ffb347}
+.bdwrap .cpbtn .ic{transition:transform .2s ease}
+.bdwrap.open .cpbtn .ic{transform:rotate(180deg)}
+.bdwrap .bdinp{margin-top:8px}
+.nutwater .wlab .ic.dropfx{animation:dropcut .85s ease both}
+@keyframes dropcut{0%{stroke-dasharray:2 0;transform:none}20%{stroke-dasharray:1.4 1;transform:translate(-.7px,0)}40%{stroke-dasharray:2.6 .7;transform:translate(.7px,.3px)}60%{stroke-dasharray:1.2 1.5;transform:translate(-.5px,-.3px)}80%{stroke-dasharray:2.2 .9;transform:translate(.4px,.2px)}100%{stroke-dasharray:2 0;transform:none}}
 .pwf{position:relative;display:block}
 .pwf input{padding-right:42px}
 .pwf .cpbtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0}
@@ -453,11 +475,11 @@ body.coach .hrow2:hover{border-color:#ffb347;box-shadow:0 0 11px #ffb34740}
     <span id="conn" class="conn" role="status"></span>
     <button id="bMenu" class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="ttl"><h1 id="h1"></h1><p class="muted" id="sub"></p></div>
-    <div class="topr"><button id="bBack" class="backbtn" type="button" hidden aria-label="Назад" title="Назад"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button><div class="seg"><button data-lang="uk">UA</button><button data-lang="en">EN</button></div></div>
+    <div class="topr"><button id="bBack" class="backbtn" type="button" hidden aria-label="Назад" title="Назад"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button></div>
   </header>
   <div id="warn" class="card"></div>
   <main id="main"></main>
-  <footer class="card">
+  <footer class="card" id="footcard">
     <p class="muted" id="foot"></p>
   </footer>
 </div>
@@ -542,7 +564,7 @@ const LIBEN=[["Press your lower back and pelvis to the backrest|Choose your foot
 const exType=e=>/штан|гантел/i.test(e[2])?'f':'m';
 
 const I={
-uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navTabs:'💪 Мої тренування',navProgress:'📈 Прогрес',navMeasure:'📏 Заміри',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Налаштування',cGym:'🏋️ Тренування в залі',cHome:'🏠 Тренування на дому',subM:'Тренажери',subF:'Вільна вага',undo:'↩️ Скасувати',deleted:'Видалено',noProg:'Записів прогресу ще немає. Заповни підходи, повтори або вагу в тренуваннях.',records:'Записів',best:'Найкраща вага',noM:'Замірів ще немає.',delMQ:'Видалити цей замір?',mWeight:'Вага тіла, кг',mChest:'Груди, см',mWaist:'Талія, см',mHips:'Стегна, см',mArm:'Рука, см',
+uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navTabs:'💪 Мої тренування',navProgress:'📈 Прогрес',navMeasure:'📏 Заміри',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Налаштування',cGym:'🏋️ Тренування в залі',cHome:'🏠 Тренування на дому',subM:'Тренажери',subF:'Вільна вага',undo:'↩️ Скасувати',deleted:'Видалено',noProg:'Записів прогресу ще немає. Заповни підходи, повтори або вагу в тренуваннях.',records:'Записів',best:'Найкраща вага',noM:'Замірів ще немає.',delMQ:'Видалити цей замір?',mWeight:'Вага тіла',mChest:'Груди, см',mWaist:'Талія, см',mHips:'Стегна, см',mArm:'Рука, см',
 today:'Сьогодні',date:'Дата',newW:'Нова картка тренувань',noInTab:'У цій вкладці ще немає тренувань.',noTabs:'Вкладок ще немає. Натисни «Нова вкладка».',noTabsC:'Тренер ще не додав програму.',
 ownTab:'Нова вкладка',renTab:'✏️ Перейменувати вкладку',delTab:'🗑️ Видалити вкладку',done:'✅ Зроблено',left:'⏳ Залишилось',lShort:'Ще {0}',written:'📝 Записано',repeat:'📋 Повторити',
 editT:'Змінити назву, дату, вкладку',repT:'Повторити на іншу дату',delT:'Видалити тренування',added:'додано',doneAt:'виконано',sets:'Підходи',reps:'Повтори',weight:'Вага',addW:'+Вага',logTitle:'Запис підходів: повтори й вага',
@@ -556,7 +578,7 @@ exp:'⬇️ Зберегти копію',imp:'⬆️ Відновити з ко�
 stLocal:'Лише цей пристрій',stConn:'Підключення…',stLive:'Наживо',stSlow:'Немає зв’язку, зміни можуть не зберегтися',stErr:'Спільні дані недоступні',stRO:'Лише перегляд',saveFail:'Не вдалося зберегти зміну',
 warn:'Браузер не дає зберігати дані. Відкрий файл в іншому браузері або зроби резервну копію.',lastTime:'Минулого разу',wkTitle:'Останні 7 днів',wkW:'Тренувань',wkE:'Вправ виконано',wkM:'Днів без тренування',
 navNutr:'🍎 Харчування',food:'Продукт',foodPh:'Почни вводити назву…',grams:'Грами',dayTotal:'За день',kcal:'Калорії',prot:'Білки',fat:'Жири',carb:'Вуглеводи',g:'г',kcalShort:'ккал',ownFood:'+ Свій продукт',ownFoodT:'Свій продукт',fNameL:'Назва продукту',kcal100:'Калорії на 100 г',p100:'Білки на 100 г',f100:'Жири на 100 г',c100:'Вуглеводи на 100 г',pickFood:'Обери продукт зі списку',badNum:'Впиши число більше нуля',foodHint:'На 100 г: {0} ккал · Б {1} · Ж {2} · В {3}',delMealQ:'Видалити цей запис?',ownFoodsT:'Мої продукти',editFoodT:'Редагувати продукт',delFoodQ:'Видалити продукт «{0}»?',mealBreakfast:'Сніданок',mealLunch:'Обід',mealDinner:'Вечеря',snack:'Перекус',gripSn:'Перетягнути перекус',prevWeek:'Попередній тиждень',nextWeek:'Наступний тиждень',streakL:'Серія записування їжі',daysRow:'днів поспіль',rda:'РДНС',addMeal:'Додати продукт',mealAddT:'Додати до «{0}»',normT:'Добова норма',normKcal:'Калорії, ккал',normProt:'Білки, г',normFat:'Жири, г',normCarb:'Вуглеводи, г',saved:'Збережено',fiber:'Клітковина',sugar:'Цукор',na:'Натрій',mg:'Магній',k:'Калій',ca:'Кальцій',fe:'Залізо',mgU:'мг',fiber100:'Клітковина на 100 г, г',sugar100:'Цукор на 100 г, г',na100:'Натрій на 100 г, мг',mg100:'Магній на 100 г, мг',k100:'Калій на 100 г, мг',ca100:'Кальцій на 100 г, мг',fe100:'Залізо на 100 г, мг',recent:'Останні продукти',editMealT:'Редагувати запис',editBtn:'Редагувати',amount:'Кількість',unit:'Одиниці',ml:'мл',pcs:'шт',lb:'фунт',pieceW:'Вага 1 шт, г',perKg:'г/кг',water:'Вода',wkSumT:'Тижневий підсумок',wkLog:'Днів із записами',wkNorm:'Днів у нормі',avgD:'Середнє за день',setsT:'Мої набори страв',saveSet:'Зберегти набір',setNameL:'Назва набору',setSaved:'Набір збережено',delSetQ:'Видалити набір «{0}»?',setDel:'Набір видалено',foldList:'Згорнути список',openList:'Розгорнути список'},
-en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',cGym:'🏋️ Gym workout',cHome:'🏠 Home workout',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight, kg',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mArm:'Arm, cm',
+en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',cGym:'🏋️ Gym workout',cHome:'🏠 Home workout',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mArm:'Arm, cm',
 today:'Today',date:'Date',newW:'New workout card',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “New tab”.',noTabsC:'Your trainer has not added a program yet.',
 ownTab:'New tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',lShort:'{0} left',written:'📝 Created',repeat:'📋 Repeat',
 editT:'Change name, date, tab',repT:'Repeat on another date',delT:'Delete workout',added:'added',doneAt:'done',sets:'Sets',reps:'Reps',weight:'Weight',addW:'+Weight',logTitle:'Set log: reps and weight',
@@ -655,7 +677,8 @@ const $=s=>document.querySelector(s);
 const TRAINER_EMAILS=['ibraimhelden@gmail.com','milapaliy@gmail.com'];const RESTORE_CLIENT=['milapaliy@gmail.com'];let isTrainer=false,authUid='',myEmail='',clientOwn=false;
 const MODES=['user','plus','trainer','client'];let mode='client',viewUid='',myCode='',clients=[],linkData=null;
 const ALLOWED={user:['home','settings','profile','sub','tabs','progress'],plus:['home','settings','profile','sub','tabs','progress','measure','nutrition','lib'],client:['home','settings','profile','sub','tabs','progress','measure','nutrition'],trainer:['home','settings','profile','sub','tabs','progress','measure','nutrition','lib']};
-const canView=v=>(ALLOWED[mode]||ALLOWED.user).includes(v);
+const EXTRA_V=['lang','privacy','terms'];
+const canView=v=>EXTRA_V.includes(v)||(ALLOWED[mode]||ALLOWED.user).includes(v);
 const canEdit=()=>mode!=='client';
 const isOwner=()=>TRAINER_EMAILS.includes(String(myEmail||'').toLowerCase());
 const genCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
@@ -930,10 +953,11 @@ function setDrumOpen(el,open){
  else{el.classList.remove('open');el.scrollTop=0;el.querySelectorAll('button').forEach(b=>{b.style.transform='';b.style.opacity=''})}
 }
 function setDrum(el,idx){
+ const f=el.dataset.f;
+ if(mode==='client'&&f!=='sets'&&f!=='sets2')return;
  const btns=[...el.querySelectorAll('button')];idx=Math.max(0,Math.min(btns.length-1,idx));
  if(el._idx===idx)return;
  el._idx=idx;btns.forEach((b,k)=>b.classList.toggle('on',k===idx));
- const f=el.dataset.f;
  const ex=el.closest('[data-i]');
  if(!ex){const mf=el.closest('#modal form');if(mf){if(f==='unit'){const pf=mf.querySelector('.piecef');if(pf)pf.hidden=(btns[idx].dataset.v||'g')!=='pcs'}if(f==='qty'||f==='unit')nutHint(mf)}return}
  if(!f)return;
@@ -966,14 +990,14 @@ const weightKind=n=>{
  if(db)return 'db';
  return 'cable';
 };
-const fieldsHTML=(i,x)=>{
- if(mode==='client')return '';
- const kind=weightKind(x==='2'?i.name2:i.name),free=kind!=='cable',ws=kind==='db'?DRUM_DB:kind==='bar'?DRUM_BAR:DRUM_W,as=free?DRUM_ADD_F:DRUM_ADD_M;
+function fieldsHTML(i,x){
+ const kind=weightKind(x==='2'?i.name2:i.name),free=kind!=='cable',ws=kind==='db'?DRUM_DB:kind==='bar'?DRUM_BAR:DRUM_W,as=free?DRUM_ADD_F:DRUM_ADD_M,ro=mode==='client';
+ const dr=(f,cur,opts,label,fmt,ok)=>{const h=drumHTML(f,cur,opts,label,fmt);return ro&&!ok?h.replace('class="drum"','class="drum ro" data-ro="1"'):h};
  return `<div class="fields dr">
- <label>${t('sets')}${drumHTML('sets'+x,i['sets'+x],DRUM_SET,t('sets'))}</label>
- <label>${t('reps')}${drumHTML('reps'+x,i['reps'+x],DRUM_REP,t('reps'))}</label>
- <label>${t('weight')}${drumHTML('weight'+x,i['weight'+x],ws,t('weight'),v=>ws.includes(v)?kgTxt(v+' кг'):v)}</label>
- <label>${t('addW')}${drumHTML('addw'+x,i['addw'+x],as,t('addW'),kgTxt)}</label></div>`;
+ <label>${t('sets')}${dr('sets'+x,i['sets'+x],DRUM_SET,t('sets'),null,true)}</label>
+ <label>${t('reps')}${dr('reps'+x,i['reps'+x],DRUM_REP,t('reps'))}</label>
+ <label>${t('weight')}${dr('weight'+x,i['weight'+x],ws,t('weight'),v=>ws.includes(v)?kgTxt(v+' кг'):v)}</label>
+ <label>${t('addW')}${dr('addw'+x,i['addw'+x],as,t('addW'),kgTxt)}</label></div>`;
 };
 
 const normName=s=>String(s??'').trim().replace(/\s+/g,' ').toLowerCase();
@@ -989,7 +1013,7 @@ function accCtl(name,val,field){
 }
 function itemHTML(i,n){
  const meta=`<p class="muted">${t('added')} ${stamp(i.created)}${i.doneAt?' · '+t('doneAt')+' '+stamp(i.doneAt):''}</p>`;
- const acc=(name,val,field)=>mode==='client'?'':`<label class="accl">${esc(accLabel(name))}${accCtl(name,val,field)}</label>`;
+ const acc=(name,val,field)=>`<label class="accl">${esc(accLabel(name))}${accCtl(name,val,field)}</label>`;
  const body=i.ss
   ?`<div class="name"><span class="num">${n}</span><span class="badge">${t('superset')}</span></div>${meta}
     <div class="part"><div class="pname"><b>A</b>${esc(i.name)}</div>${acc(i.name,i.acc,'acc')}${fieldsHTML(i,'')}${logHTML(i,'')} ${prevHint(i.name,i.id,i.wid)}</div>
@@ -1119,10 +1143,26 @@ function tourTick(){
  tourList=list;tourStep=0;tourView=view;tourShow();
 }
 /* ---------- Головна, профіль, підписка ---------- */
-let profile={name:'',birthday:'',avatar:'bolt',avatars:{}};
-const AVATARS=['bolt','gym','home','flame','star','heart'];
+let profile={name:'',birthday:'',avatar:'bolt',avatars:{}},viewUser=null,bdOpen=false;
+const AVATARS=['bolt','gym','home','flame','star','heart','trophy','rocket'];
 const avatarDef=()=>EIC[role==='coach'?'coach':'bolt']?(role==='coach'?'coach':'bolt'):'bolt';
-function syncAvatar(){const a=profile.avatars&&profile.avatars[mode];profile.avatar=viewUid?avatarDef():(EIC[a]?a:'bolt')}
+function syncAvatar(){const a=profile.avatars&&profile.avatars[mode];profile.avatar=viewUid?(viewUser&&EIC[viewUser.avatar]?viewUser.avatar:avatarDef()):(EIC[a]?a:'bolt')}
+const pName=()=>viewUid&&viewUser?viewUser.name:profile.name;
+const pBirthday=()=>viewUid&&viewUser?viewUser.birthday:profile.birthday;
+/* ---- Одиниці вимірювання та вік ---- */
+const LBW=2.20462262;
+const unitsKey=()=>KEY+'.units';
+function loadUnits(){try{const o=JSON.parse(localStorage.getItem(unitsKey())||'null');if(o)return {w:o.w==='lb'?'lb':'kg',h:o.h==='ft'?'ft':'cm'}}catch(e){}return {w:'kg',h:'cm'}}
+let units=loadUnits();
+function saveUnits(){try{localStorage.setItem(unitsKey(),JSON.stringify(units))}catch(e){}}
+const wUnitTxt=()=>t(units.w==='lb'?'unitLb':'unitKg');
+const hUnitTxt=()=>t(units.h==='ft'?'unitFt':'unitCm');
+const wToKg=n=>units.w==='lb'?n/LBW:n;
+const wFromKg=kg=>units.w==='lb'?kg*LBW:kg;
+const numStr=v=>String(Math.round(v*10)/10);
+const fmtW=kg=>qtyTxt(wFromKg(kg));
+function ageOf(b){if(!b)return 0;const d=new Date(b+'T12:00');if(isNaN(d.getTime()))return 0;const now=new Date();let a=now.getFullYear()-d.getFullYear();const m=now.getMonth()-d.getMonth();if(m<0||(m===0&&now.getDate()<d.getDate()))a--;return a>0&&a<120?a:0}
+function yearsWord(n){if(lang==='en')return n===1?'year':'years';const m10=n%10,m100=n%100;if(m10===1&&m100!==11)return 'рік';if(m10>=2&&m10<=4&&!(m100>=12&&m100<=14))return 'роки';return 'років'}
 const SUBS=[
  ['user','sUserT','sUserD','',['sF1','sF2','sF3']],
  ['plus','sPlusT','sPlusD','sPlusPrice',['sF4','sF5','sF6']],
@@ -1150,7 +1190,7 @@ function homeStreak(){
 function homeHTML(){
  const today=iso(),todayW=data.workouts.filter(w=>w.date===today),ts=stats(todayW);
  const latest=homeLast().slice(0,3),streak=homeStreak(),wt=Math.max(0,+water[today]||0);
- const nm=String(profile.name||'').trim(),greet=nm?t('hGreet',nm):t('hGreetNo');
+ const nm=String(pName()||'').trim(),greet=nm?t('hGreet',nm):t('hGreetNo');
  const todayTxt=todayW.length?t('hTodayDone',ts.done,ts.all):t('hNoToday');
  return `<div class="homewrap">
  <section class="card hgreet"><div class="hmain"><p class="hdate">${emImg('calendar')} ${esc(nice(today))}</p><h2>${esc(greet)}</h2><p class="muted">${esc(todayTxt)}</p>
@@ -1169,18 +1209,94 @@ function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
   <button type="button" class="ditem" data-a="sub"><span class="dlab"><span>${esc(t('subT'))}</span></span></button>
+  <button type="button" class="ditem" data-a="lang"><span class="dlab"><span>${esc(t('langMenu'))}</span></span></button>
  </div></div>
- ${db?`<div class="card"><div class="setrow"><button type="button" class="ditem" data-a="chpass">${esc(t('chpass'))}</button><button type="button" class="ditem danger" id="bOut">${esc(t('signOut'))}</button></div></div>`:''}`;
+ <div class="card"><div class="setrow">
+  <button type="button" class="ditem" data-a="privacy"><span class="dlab"><span>${esc(t('privacy'))}</span></span></button>
+  <button type="button" class="ditem" data-a="terms"><span class="dlab"><span>${esc(t('terms'))}</span></span></button>
+ </div></div>`;
+}
+function langHTML(){
+ return `<div class="card"><h2>${esc(t('langMenu'))}</h2><div class="setrow" style="margin-top:12px">
+  <button type="button" class="ditem ${lang==='uk'?'on':''}" data-lang="uk"><span class="dlab"><span>Українська</span></span>${lang==='uk'?`<span class="dic">${svgI('check')}</span>`:''}</button>
+  <button type="button" class="ditem ${lang==='en'?'on':''}" data-lang="en"><span class="dlab"><span>English</span></span>${lang==='en'?`<span class="dic">${svgI('check')}</span>`:''}</button>
+ </div></div>`;
+}
+const LEGAL={
+ privacy:{
+  uk:{title:'Політика конфіденційності',date:'Оновлено: грудень 2026',body:[
+   ['Загальні положення','Застосунок «Щоденник тренувань» допомагає вести облік тренувань, замірів тіла, цілей і харчування. Ми поважаємо твою приватність і обробляємо тільки ті дані, які потрібні для роботи застосунку.'],
+   ['Які дані ми збираємо','Пошта й пароль для входу (пароль зберігає Firebase Authentication у зашифрованому вигляді, застосунок його не бачить). Імʼя, день народження, аватар, вибрані одиниці вимірювання. Записи тренувань, вправ, підходів, ваги, замірів тіла, зросту, цілей, страв, продуктів і води. Технічні дані: ідентифікатор користувача, локальні налаштування в браузері.'],
+   ['Де зберігаються дані','Дані зберігаються в хмарній базі Google Firebase (Firestore) і локально в браузері (localStorage) для швидкості та офлайн-режиму.'],
+   ['Хто бачить дані','Ти бачиш свої дані. У режимі «Тренер» тренер бачить дані клієнтів, які підключилися за його кодом. У режимі «Клієнт» клієнт бачить програму та налаштування, які передав тренер. Сторонні користувачі доступу не мають.'],
+   ['Як ми використовуємо дані','Тільки для роботи застосунку: показ тренувань і замірів, графіки прогресу, розрахунок БЖВ, калорій і води. Ми не продаємо дані та не передаємо їх третім особам, крім хостингу Firebase.'],
+   ['Безпека','Доступ до даних обмежено правилами Firestore. Вхід захищено паролем. Не передавай свій пароль іншим особам.'],
+   ['Твої права','Ти можете переглядати, змінювати й видаляти свої записи в застосунку, вийти з акаунта будь-коли. Щоб видалити акаунт і всі дані, звернися до розробника через сторінку застосунку.'],
+   ['Діти','Застосунок не призначений для дітей віком до 13 років.'],
+   ['Зміни політики','Оновлення публікуються на цій сторінці й діють з моменту публікації.']
+  ]},
+  en:{title:'Privacy Policy',date:'Updated: December 2026',body:[
+   ['General','The Training Diary app helps you track workouts, body measurements, goals and nutrition. We respect your privacy and process only the data needed for the app to work.'],
+   ['What data we collect','Email and password for sign-in (Firebase Authentication stores the password encrypted; the app cannot see it). Name, birthday, avatar, chosen units. Workout, exercise, set, weight, measurement, height, goal, meal, food and water records. Technical data: user ID and local browser settings.'],
+   ['Where data is stored','Data is stored in the Google Firebase cloud database (Firestore) and locally in your browser (localStorage) for speed and offline use.'],
+   ['Who can see the data','You see your own data. In Trainer mode, the trainer sees the data of clients who joined with the trainer code. In Client mode, the client sees the program and settings shared by the trainer. Other users have no access.'],
+   ['How we use data','Only to run the app: show workouts and measurements, progress charts, and calculate macros, calories and water. We do not sell data or share it with third parties except Firebase hosting.'],
+   ['Security','Access is limited by Firestore rules. Sign-in is protected by a password. Do not share your password with others.'],
+   ['Your rights','You can view, edit and delete your records in the app, and sign out at any time. To delete your account and all data, contact the developer through the app page.'],
+   ['Children','The app is not intended for children under 13.'],
+   ['Policy changes','Updates are published on this page and apply from the moment of publication.']
+  ]}
+},
+ terms:{
+  uk:{title:'Правила та умови',date:'Оновлено: грудень 2026',body:[
+   ['Загальні положення','Користуючись застосунком «Щоденник тренувань», ти погоджуєшся з цими правилами. Якщо не згоден, не користуйся застосунком.'],
+   ['Обліковий запис','Для роботи потрібен акаунт з поштою й паролем. Ти відповідаєш за збереження пароля й за всі дії у своєму акаунті. Для ролей тренера й клієнта можна створити окремі акаунти.'],
+   ['Режими й підписка','Доступні режими: «Користувацький», «Користувацький +», «Тренер», «Клієнт». Ціни на сторінці є орієнтовними; умови підключення й оплати можуть уточнюватися.'],
+   ['Використання застосунку','Застосунок надається «як є» для особистого планування тренувань і харчування. Заборонено зламувати застосунок, порушувати його роботу, створювати надмірне навантаження або намагатися отримати доступ до чужих даних.'],
+   ['Здоровʼя й безпека','Інформація в застосунку має ознайомчий характер і не є медичною консультацією. Перед початком тренувань порадься з лікарем. Тренуйся з безпечною вагою та правильною технікою, зупинися за гострого болю.'],
+   ['Твій контент','Ти відповідаєш за дані, які вводиш у застосунок. Не додавай протиправний або образливий контент.'],
+   ['Відповідальність','Розробник не відповідає за травми, втрату даних через збої, відсутність інтернету, помилки синхронізації або дії третіх сервісів, зокрема Google Firebase.'],
+   ['Припинення доступу','Ти можете припинити користування застосунком будь-коли. Доступ може бути обмежено в разі порушення цих правил.'],
+   ['Зміни правил','Ми можемо оновлювати ці правила. Нова версія діє з моменту публікації на цій сторінці.']
+  ]},
+  en:{title:'Terms and Conditions',date:'Updated: December 2026',body:[
+   ['General','By using the Training Diary app, you agree to these terms. If you do not agree, do not use the app.'],
+   ['Account','An account with email and password is required. You are responsible for keeping your password safe and for all activity in your account. Separate accounts can be created for the trainer and client roles.'],
+   ['Modes and subscription','Available modes: User, User +, Trainer, Client. Prices on the page are approximate; connection and payment terms may be clarified.'],
+   ['Use of the app','The app is provided “as is” for personal workout and nutrition planning. You must not hack the app, disrupt its work, create excessive load or try to access other users’ data.'],
+   ['Health and safety','Information in the app is for reference only and is not medical advice. Consult a doctor before starting workouts. Train with safe weight and good technique, and stop if you feel sharp pain.'],
+   ['Your content','You are responsible for the data you enter. Do not add unlawful or offensive content.'],
+   ['Liability','The developer is not liable for injuries, data loss due to failures, lack of internet, sync errors or actions of third-party services, including Google Firebase.'],
+   ['Termination','You can stop using the app at any time. Access may be limited if these terms are violated.'],
+   ['Changes to the terms','We may update these terms. The new version applies from the moment it is published on this page.']
+  ]}
+ }
+};
+function legalHTML(k){
+ const o=(LEGAL[k]&&(LEGAL[k][lang]||LEGAL[k].uk))||{title:'',body:[]};
+ return `<div class="card"><h2>${esc(o.title)}</h2><p class="muted legaldate">${esc(o.date||'')}</p><div class="legal">${o.body.map(([h,p])=>`<h3>${esc(h)}</h3><p>${esc(p)}</p>`).join('')}</div></div>`;
 }
 function profileHTML(){
+ const age=ageOf(profile.birthday);
  return `<div class="card"><h2>${esc(t('profileT'))}</h2>
  <form data-form="profile" style="margin-top:10px">
   <p class="muted">${esc(t('avL'))}</p><input type="hidden" name="avatar" value="${esc(profile.avatar)}"><div class="avchips" style="margin-top:6px">${AVATARS.map(k=>`<button type="button" data-a="pickav" data-v="${k}" class="${profile.avatar===k?'on':''}" aria-label="${esc(t('avL'))} ${k}">${emImg(k)}</button>`).join('')}</div>
   <label style="margin-top:12px">${esc(t('nameL'))}<input name="name" autocomplete="name" maxlength="60" value="${esc(profile.name)}"></label>
   <label style="margin-top:10px">${esc(t('email'))}<input name="email" type="email" autocomplete="email" value="${esc(myEmail)}"></label>
-  <label style="margin-top:10px">${esc(t('birthdayL'))}<input name="birthday" type="date" value="${esc(profile.birthday)}"></label>
+  <div class="bdwrap${bdOpen?' open':''}">
+   <div class="bdrow"><span class="muted">${esc(t('birthdayL'))}</span><b>${age?`${esc(t('age'))}: ${age} ${esc(yearsWord(age))}`:''}</b><button type="button" class="cpbtn" data-a="bdtog" aria-expanded="${bdOpen?'true':'false'}" aria-label="${esc(t('pickDate'))}" title="${esc(t('pickDate'))}">${svgI('chev')}</button></div>
+   <input class="bdinp" name="birthday" type="${bdOpen?'date':'hidden'}" value="${esc(profile.birthday)}">
+  </div>
+  <div class="fields" style="max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px">
+   <label>${esc(t('wUnitL'))}<select name="wunit"><option value="kg" ${units.w==='kg'?'selected':''}>${esc(t('unitKg'))}</option><option value="lb" ${units.w==='lb'?'selected':''}>${esc(t('unitLb'))}</option></select></label>
+   <label>${esc(t('hUnitL'))}<select name="hunit"><option value="cm" ${units.h==='cm'?'selected':''}>${esc(t('unitCm'))}</option><option value="ft" ${units.h==='ft'?'selected':''}>${esc(t('unitFt'))}</option></select></label>
+  </div>
   <div class="row" style="margin-top:12px"><button class="primary">${esc(t('save'))}</button></div>
- </form></div>`;
+ </form>
+ <div class="setrow" style="margin-top:12px">
+  <button type="button" class="ditem" data-a="tour"><span class="dlab"><span class="dic">${svgI('book')}</span><span>${esc(t('guide'))}</span></span></button>
+  ${db?`<button type="button" class="ditem" data-a="chpass"><span class="dlab"><span>${esc(t('chpass'))}</span></span></button><button type="button" class="ditem danger" id="bOut">${esc(t('signOut'))}</button>`:''}
+ </div></div>`;
 }
 const subHTML=()=>`<div class="card"><h2>${esc(t('subT'))}</h2><p class="muted">${esc(t('subHint'))}</p></div>${modeCards()}`;
 function render(){
@@ -1190,6 +1306,7 @@ function render(){
  const bm=$('#bMenu');if(bm){bm.hidden=false;bm.setAttribute('aria-label',lang==='en'?'Menu':'Меню')}
  $('#h1').innerHTML='';
  $('#sub').textContent='';
+ const fc=$('#footcard');if(fc)fc.hidden=['user','plus'].includes(mode);
  $('#foot').textContent=db?t('footCloud'):t('footLocal');
  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
  $('#drawer').innerHTML=drawerHTML();
@@ -1200,6 +1317,8 @@ function render(){
  else if(view==='settings')h+=settingsHTML();
  else if(view==='profile')h+=profileHTML();
  else if(view==='sub')h+=subHTML();
+ else if(view==='lang')h+=langHTML();
+ else if(view==='privacy'||view==='terms')h+=legalHTML(view);
  else if(view==='tabs'){
   const tabs=visibleTabs();if(!tabs.some(x=>x.id===tab))tab=tabs[0]?tabs[0].id:'';
   const cur=T(tab);
@@ -1227,19 +1346,26 @@ function render(){
   }
   if(!shown&&role!=='coach')h+=empty(t('noProg'));
  }else if(view==='measure'){
-  const list=[...data.measures].filter(m=>!m.kind).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
+  const recs=[...data.measures].filter(m=>m&&!m.kind).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
+  const src=recs.find(m=>m.date===iso())||recs[0]||{};
+  const hCm=numOf(src.height)||0,ftIn=hCm?hCm/2.54:0,ft=ftIn?Math.floor(ftIn/12):0,inch=ftIn?Math.round((ftIn-ft*12)*10)/10:0;
+  const wVal=numOf(src.weight);
+  const hFields=units.h==='ft'
+   ?`<label>${esc(t('mHeight'))}, ${esc(t('unitFt'))} / ${esc(t('unitIn'))}<input name="heightFt" inputmode="decimal" autocomplete="off" value="${ft||''}" placeholder="—" maxlength="4"><input name="heightIn" inputmode="decimal" autocomplete="off" value="${inch?qtyTxt(inch):''}" placeholder="—" maxlength="4"></label>`
+   :`<label>${esc(t('mHeight'))}, ${esc(t('unitCm'))}<input name="height" inputmode="decimal" autocomplete="off" value="${hCm?qtyTxt(hCm):''}" placeholder="—" maxlength="6"></label>`;
   h=`<form class="card" data-form="measure"><h2><span class="hico gold">${svgI('ruler')}</span>${esc(navTxt('navMeasure'))}</h2><div class="fields" style="max-width:100%">
    <label>${t('date')}<input name="date" type="date" value="${iso()}" required></label>
-   <label>${t('mChest')}<input name="chest" inputmode="text"></label>
-   <label>${t('mWaist')}<input name="waist" inputmode="text"></label>
-   <label>${t('mHips')}<input name="hips" inputmode="text"></label>
-   <label>${t('mArm')}<input name="arm" inputmode="text"></label></div>
-   <div class="row" style="margin-top:10px"><button class="primary">${t('add')}</button></div></form>`;
+   <label>${esc(t('mWeight'))}, ${esc(wUnitTxt())}<input name="weight" inputmode="decimal" autocomplete="off" value="${wVal!==null?fmtW(wVal):''}" placeholder="—" maxlength="7"></label>
+   ${hFields}
+   <label>${t('mChest')}<input name="chest" inputmode="text" value="${esc(src.chest||'')}"></label>
+   <label>${t('mWaist')}<input name="waist" inputmode="text" value="${esc(src.waist||'')}"></label>
+   <label>${t('mHips')}<input name="hips" inputmode="text" value="${esc(src.hips||'')}"></label>
+   <label>${t('mArm')}<input name="arm" inputmode="text" value="${esc(src.arm||'')}"></label></div>
+   <div class="row" style="margin-top:10px"><button class="primary">${esc(src.date===iso()?t('save'):t('add'))}</button></div></form>`;
   h+=goalCard();
   const ms=[...data.measures].filter(m=>m&&m.date&&!m.kind).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.created||0)-(b.created||0));
   const mCh=measureChart(ms);
   if(mCh)h+=`<div class="card">${mCh}</div>`;
-  h+=list.map(m=>`<article class="card" data-m="${esc(m.id)}"><div class="head"><h2><span class="hico gold">${svgI('ruler')}</span>${nice(m.date)}</h2><div class="row"><button data-a="editm" title="${esc(t('editT'))}" aria-label="${esc(t('editMT'))}">${emImg('edit')}</button><button class="danger" data-a="delm" title="${esc(t('delMQ'))}" aria-label="${esc(t('delMQ'))}">${emImg('trash')}</button></div></div><div class="fields" style="max-width:100%">${[['chest','mChest'],['waist','mWaist'],['hips','mHips'],['arm','mArm']].filter(([k])=>String(m[k]||'').trim()).map(([k,l])=>`<div><span class="muted">${esc(t(l))}</span><br>${esc(m[k])}</div>`).join('')||`<span class="muted">—</span>`}</div></article>`).join('')||empty(t('noM'));
  }else if(view==='nutrition'){
   h+=`<div class="calrow"><button type="button" id="bCal" class="calbtn" aria-label="${esc(t('calendar'))}" title="${esc(t('calendar'))}">${emImg('calendar')}</button></div>`;
   h+=nutritionHTML();
@@ -1435,7 +1561,7 @@ function loadNormManual(){try{return localStorage.getItem(normManualKey())==='1'
 let normManual=loadNormManual();
 const wKey=()=>KEY+'.water.'+role;
 function loadWater(){try{const o=JSON.parse(localStorage.getItem(wKey())||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
-let water=loadWater();
+let water=loadWater(),dropFx=false,dropFxTm=0;
 const setsKey=()=>KEY+'.msets.'+role;
 function loadSets(){try{const a=JSON.parse(localStorage.getItem(setsKey())||'[]');return Array.isArray(a)?a.filter(x=>x&&x.id&&Array.isArray(x.items)):[]}catch(e){return []}}
 let msets=loadSets(),nutFold={},nutSlide=0;
@@ -1483,10 +1609,22 @@ function saveCfg(patch){
  if(i>=0)data.measures[i]=next;else data.measures.push(next);
  persist('measures',next);
 }
+function curHeight(){
+ const hs=data.measures.filter(m=>m&&!m.kind&&numOf(m.height));
+ if(!hs.length)return null;
+ const s=[...hs].sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
+ return numOf(s[0].height);
+}
 function goalNorm(){
- const bw=curWeight(),tw=goal?+goal.target||0:0,base=tw>0?tw:bw;
+ const bw=curWeight(),tw=goal?+goal.target||0:0,base=tw>0&&bw>0?(bw+tw)/2:(bw||tw);
  if(!goal||!(base>0))return null;
- const g=GOALS[goal.goal],kcal=Math.round(base*g[1]/10)*10,prot=Math.round(base*g[2]),fat=Math.round(base*g[3]);
+ const g=GOALS[goal.goal],age=ageOf(pBirthday()),h=curHeight();
+ let kcal;
+ if(age&&h){const bmr=10*base+6.25*h-5*age-78,act={lose:1.35,gain:1.5,relief:1.4,fit:1.45}[goal.goal]||1.4;
+  kcal=bmr*act*({lose:0.85,gain:1.1,relief:0.9,fit:1}[goal.goal]||1);
+ }else kcal=base*g[1];
+ kcal=Math.max(1000,Math.round(kcal/10)*10);
+ const prot=Math.round((tw>0&&goal.goal!=='gain'?tw:base)*g[2]),fat=Math.round(base*g[3]);
  return{kcal,prot,fat,carb:Math.max(50,Math.round((kcal-prot*4-fat*9)/4))};
 }
 function goalCard(){
@@ -1494,7 +1632,7 @@ function goalCard(){
  const wms=data.measures.filter(m=>m&&numOf(m.weight)).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.created||0)-(b.created||0));
  const wCh=lineChart(wms.map(m=>numOf(m.weight)));
  return `<form class="card" data-form="goal"><h2><span class="hico gold">${svgI('target')}</span>${esc(t('goalT'))}</h2>
- <div class="fields" style="max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr))"><label>${t('curW')}<input name="weight" inputmode="decimal" autocomplete="off" value="${bw?qtyTxt(bw):''}" placeholder="—" maxlength="6"></label><label>${t('targW')}<input name="target" inputmode="decimal" autocomplete="off" value="${goal&&goal.target?qtyTxt(goal.target):''}" placeholder="—" maxlength="6"></label></div>
+ <div class="fields" style="max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr))"><label>${esc(t('curW'))}, ${esc(wUnitTxt())}<input name="weight" inputmode="decimal" autocomplete="off" value="${bw?fmtW(bw):''}" placeholder="—" maxlength="7"></label><label>${esc(t('targW'))}, ${esc(wUnitTxt())}<input name="target" inputmode="decimal" autocomplete="off" value="${goal&&goal.target?fmtW(goal.target):''}" placeholder="—" maxlength="7"></label></div>
  <label style="margin-top:8px;max-width:520px">${t('goalSel')}<select name="goal">${Object.keys(GOALS).map(k=>`<option value="${k}" ${g===k?'selected':''}>${esc(t(GOALS[k][0]))}</option>`).join('')}</select></label>
  ${wCh?`<div style="margin-top:10px;max-width:520px"><p class="muted">${esc(t('mWeight'))}</p>${wCh}</div>`:''}
  ${gn?`<p class="muted" style="margin-top:8px">${esc(t('goalOut',(normManual?norm:gn).kcal,(normManual?norm:gn).prot,(normManual?norm:gn).fat,(normManual?norm:gn).carb))}</p>`:''}
@@ -1561,8 +1699,8 @@ back:'<path d="M9 3.2c1.1.7 2.1 1.5 3 2.5 1-1 2-1.8 3-2.5 2.7.4 4.6 2.1 4.6 4.6 
 shoulders:'<circle cx="6.3" cy="9.6" r="3.1" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.7"/><circle cx="17.7" cy="9.6" r="3.1" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.7"/><path d="M9.2 9.2c.9-.5 4.7-.5 5.6 0v10.2H9.2z" fill="#8b6cff" fill-opacity=".10" stroke="#8b6cff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10.4v8.8" stroke="#c9b6ff" stroke-width="1.1" stroke-linecap="round"/>',
 arms:'<path d="M8.6 3.4c2.6-.6 5 .6 5.9 2.8.8 2 .3 4.4-1.4 6.2l-3.3 3.5-3.2-3c-1.7-1.6-2.4-4-1.7-6.1.5-1.7 1.9-2.9 3.7-3.4z" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.4 20.6l1.8-5.6 3.2 1.4-1.2 4.2z" fill="#8b6cff" fill-opacity=".25" stroke="#8b6cff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.2 8.4c1.6-1 3.4-.9 4.7.3" fill="none" stroke="#b8f6ff" stroke-width="1.3" stroke-linecap="round"/>',
 backchest:'<path d="M4.8 6.6c1.4-1 2.9-1.5 4.4-1.7v13.6H6.6c-1 0-1.6-1.1-1.9-2.8L4.4 13c-.5-2 .4-4.9.4-6.4z" fill="#8b6cff" fill-opacity=".10" stroke="#8b6cff" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.8 4.9c1.5.2 3 .7 4.4 1.7 0 1.5.9 4.4.4 6.4l-.3 2.7c-.3 1.7-.9 2.8-1.9 2.8h-2.6z" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="8.2" cy="9" rx="1.5" ry="1.3" fill="none" stroke="#c9b6ff" stroke-width="1.2"/><ellipse cx="16" cy="9" rx="1.5" ry="1.3" fill="none" stroke="#b8f6ff" stroke-width="1.2"/><path d="M12 4.9v13.6" stroke="#22e4ff" stroke-width="1.2" stroke-linecap="round"/>',
-gym:'<path d="M8.2 12h7.6" stroke="#22e4ff" stroke-width="1.8" stroke-linecap="round"/><rect x="6" y="8" width="2.4" height="8" rx="1.2" fill="#22e4ff" fill-opacity=".12" stroke="#22e4ff" stroke-width="1.5"/><rect x="15.6" y="8" width="2.4" height="8" rx="1.2" fill="#22e4ff" fill-opacity=".12" stroke="#22e4ff" stroke-width="1.5"/><rect x="3.2" y="9.7" width="2.4" height="4.6" rx="1.2" fill="#8b6cff" fill-opacity=".24" stroke="#8b6cff" stroke-width="1.5"/><rect x="18.4" y="9.7" width="2.4" height="4.6" rx="1.2" fill="#8b6cff" fill-opacity=".24" stroke="#8b6cff" stroke-width="1.5"/>',
-home:'<path d="M3.2 11.4L12 3.9l8.8 7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.9 10V20h12.2V10" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity=".75"/>',
+gym:'<path d="M8.4 12h7.2" stroke="#b8f6ff" stroke-width="2" stroke-linecap="round"/><rect x="5.2" y="7.2" width="3.2" height="9.6" rx="1.5" fill="#22e4ff" fill-opacity=".16" stroke="#22e4ff" stroke-width="1.6"/><rect x="15.6" y="7.2" width="3.2" height="9.6" rx="1.5" fill="#22e4ff" fill-opacity=".16" stroke="#22e4ff" stroke-width="1.6"/><rect x="2.6" y="9.4" width="2.6" height="5.2" rx="1.3" fill="#8b6cff" fill-opacity=".3" stroke="#8b6cff" stroke-width="1.5"/><rect x="18.8" y="9.4" width="2.6" height="5.2" rx="1.3" fill="#8b6cff" fill-opacity=".3" stroke="#8b6cff" stroke-width="1.5"/><path d="M12 8.4v7.2" stroke="#22e4ff" stroke-width="1.1" opacity=".5" stroke-linecap="round"/>',
+home:'<path d="M3 11.6L12 3.8l9 7.8" fill="none" stroke="#22e4ff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M5.6 10.2V20a.8.8 0 0 0 .8.8h11.2a.8.8 0 0 0 .8-.8v-9.8" fill="#22e4ff" fill-opacity=".08" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><rect x="10" y="13.4" width="4" height="7.4" rx="1" fill="#ffd166" fill-opacity=".38" stroke="#ffd166" stroke-width="1.4"/><rect x="7.2" y="12.4" width="1.9" height="2" rx=".5" fill="#8b6cff" fill-opacity=".5" stroke="#8b6cff" stroke-width="1.1"/><rect x="14.9" y="12.4" width="1.9" height="2" rx=".5" fill="#8b6cff" fill-opacity=".5" stroke="#8b6cff" stroke-width="1.1"/>',
 edit:'<path d="M4 20l4.4-1.1L20 7.3a2.3 2.3 0 0 0-3.3-3.3L5.1 15.6z" fill="none" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.6 5.2l3.2 3.2" stroke="#8b6cff" stroke-width="1.5" stroke-linecap="round"/><path d="M4 20l1-3.8 2.8 2.8z" fill="#8b6cff" fill-opacity=".35" stroke="#8b6cff" stroke-width="1.3" stroke-linejoin="round"/>',
 copy:'<rect x="5" y="4.4" width="11.4" height="15.2" rx="1.8" fill="none" stroke="#8b6cff" stroke-width="1.6"/><rect x="8" y="8" width="12" height="14" rx="1.8" fill="#22e4ff" fill-opacity=".08" stroke="#22e4ff" stroke-width="1.7"/><path d="M10.8 11.6h6.4M10.8 14.4h6.4M10.8 17.2h4" stroke="#22e4ff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>',
 trash:'<path d="M4.6 6.6h14.8" stroke="#ff5c8a" stroke-width="1.9" stroke-linecap="round"/><path d="M9.4 6.6V4.2h5.2v2.4" fill="none" stroke="#ff8fb0" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.6 6.6l.9 13.2h9l.9-13.2" fill="#ff5c8a" fill-opacity=".10" stroke="#ff5c8a" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.2 10.2v6.4M13.8 10.2v6.4" stroke="#ff8fb0" stroke-width="1.5" stroke-linecap="round"/>',
@@ -1571,9 +1709,11 @@ note:'<rect x="4" y="3.4" width="13" height="17.2" rx="1.8" fill="#22e4ff" fill-
 calendar:'<rect x="3.4" y="5" width="17.2" height="15.6" rx="2.2" fill="#22e4ff" fill-opacity=".07" stroke="#22e4ff" stroke-width="1.7"/><path d="M3.4 9.4h17.2" stroke="#8b6cff" stroke-width="1.6"/><path d="M7.8 2.8v3.4M16.2 2.8v3.4" stroke="#22e4ff" stroke-width="1.9" stroke-linecap="round"/><g fill="#38f5a4"><circle cx="7.8" cy="12.8" r="1"/><circle cx="12" cy="12.8" r="1"/><circle cx="16.2" cy="12.8" r="1"/><circle cx="7.8" cy="16.6" r="1"/><circle cx="12" cy="16.6" r="1"/></g>',
 bolt:'<path d="M13.4 2.4L5.2 13.1h5l-.9 8.5 8.3-11.2h-5.2z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.4 2.4l-4.3 8.9M12.5 13.1l-.9 8.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".5"/>',
 coach:'<rect x="4.6" y="4" width="14.8" height="17.2" rx="2.2" fill="#ffb347" fill-opacity=".10" stroke="#ffb347" stroke-width="1.8"/><path d="M8.4 4v17.2" stroke="#ff9a3d" stroke-width="1.6"/><rect x="9.8" y="2.2" width="5.6" height="3.4" rx="1.3" fill="#ffb347" fill-opacity=".35" stroke="#ffb347" stroke-width="1.5"/><path d="M11 9.4h6M11 12.4h6M11 15.4h3.8" stroke="#22e4ff" stroke-width="1.4" stroke-linecap="round"/><path d="M2.8 19.2h18.4" stroke="#22e4ff" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>',
-flame:'<path d="M12.2 2.8c.6 2.9 2.9 4.1 3.8 6.7.9 2.5.1 5.3-1.4 7.1a5.4 5.4 0 0 1-8.2-.6c-1.5-2-1.6-4.4-.6-6.5.4 1.3 1.2 2.1 2.3 2.6.1-3.4 1.6-6.5 4.1-9.3z" fill="#ff9a3d" fill-opacity=".14" stroke="#ff9a3d" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21a3 3 0 0 0 3-3c0-1.7-1.4-2.8-3-4.6-1.6 1.8-3 2.9-3 4.6a3 3 0 0 0 3 3z" fill="#ffd166" fill-opacity=".28" stroke="#ffd166" stroke-width="1.3" stroke-linejoin="round"/>',
-star:'<path d="M12 3.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.7l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#ffd166" fill-opacity=".16" stroke="#ffd166" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.6v7.8" stroke="#fff3c4" stroke-width="1" opacity=".5" stroke-linecap="round"/>',
-heart:'<path d="M12 20.4l-7.4-7.1c-2-1.9-2-5.3 0-7.2 1.9-1.8 4.9-1.8 6.8 0l.6.6.6-.6c1.9-1.8 4.9-1.8 6.8 0 2 1.9 2 5.3 0 7.2z" fill="#ff5c8a" fill-opacity=".18" stroke="#ff5c8a" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 7.6c-1.1.2-1.9 1-2.2 2" stroke="#ffc2d4" stroke-width="1.3" stroke-linecap="round"/>'
+flame:'<path d="M12.4 2.6c.7 3.1 3 4.2 4.2 6.8 1 2.3.6 5-.9 7.1a6 6 0 0 1-4.7 2.5 5.8 5.8 0 0 1-5.6-5.6c0-2 .9-3.6 2-4.8.3 1.5 1 2.4 2.2 3 .1-3.4 1-6.5 2.8-9z" fill="#ff7a3d" fill-opacity=".2" stroke="#ff9a3d" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 21a3.4 3.4 0 0 0 3.4-3.4c0-1.7-1.4-2.9-3.4-4.9-2 2-3.4 3.2-3.4 4.9A3.4 3.4 0 0 0 12 21z" fill="#ffd166" fill-opacity=".45" stroke="#ffd166" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9.4v3.2" stroke="#fff3c4" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>',
+star:'<path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="#ffd166" fill-opacity=".3" stroke="#ffd166" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 14.7l-3.2 1.7.6-3.6L6.8 10.3l3.6-.5z" fill="#fff3c4" fill-opacity=".35" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="#fff8de" stroke="none"/>',
+heart:'<path d="M12 20.4l-7.4-7.1c-2-1.9-2-5.3 0-7.2 1.9-1.8 4.9-1.8 6.8 0l.6.6.6-.6c1.9-1.8 4.9-1.8 6.8 0 2 1.9 2 5.3 0 7.2z" fill="#ff5c8a" fill-opacity=".18" stroke="#ff5c8a" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 7.6c-1.1.2-1.9 1-2.2 2" stroke="#ffc2d4" stroke-width="1.3" stroke-linecap="round"/>',
+trophy:'<path d="M8 4h8v4.6a4 4 0 0 1-8 0z" fill="#ffd166" fill-opacity=".22" stroke="#ffd166" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 5.2H5.2v1.4A3 3 0 0 0 8 9.5M16 5.2h2.8v1.4a3 3 0 0 1-2.8 2.9" fill="none" stroke="#ff9a3d" stroke-width="1.6" stroke-linecap="round"/><path d="M12 12.6V16" stroke="#ffd166" stroke-width="1.8"/><path d="M8.4 20h7.2l-.6-3.2H9z" fill="#8b6cff" fill-opacity=".25" stroke="#8b6cff" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 20h10" stroke="#8b6cff" stroke-width="1.6" stroke-linecap="round"/>',
+rocket:'<path d="M12 3c3.2 1.8 4.6 4.7 4.6 8.3l-1.3 4.3H8.7l-1.3-4.3C7.4 7.7 8.8 4.8 12 3z" fill="#22e4ff" fill-opacity=".12" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.4" r="1.7" fill="#8b6cff" fill-opacity=".4" stroke="#8b6cff" stroke-width="1.4"/><path d="M8.7 13.6L6 16.4l.6 2.4 2.1-1.6M15.3 13.6l2.7 2.8-.6 2.4-2.1-1.6" fill="#8b6cff" fill-opacity=".25" stroke="#8b6cff" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 15.6v3.6" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round"/><path d="M10.6 19.6l1.4 2 1.4-2" fill="none" stroke="#ff9a3d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 const emImg=k=>EIC[k]?`<svg class="eic ${k}" viewBox="0 0 24 24" aria-hidden="true">${EIC[k]}</svg>`:'';
 const icoI=k=>emImg(k)||svgI(k);
@@ -1656,12 +1796,12 @@ function nutritionHTML(){
  if(data.foods.length)h+=`<div class="card"><h2>${t('ownFoodsT')}</h2>${data.foods.map(x=>`<div class="meal"><span class="mname">${esc(x.name)}</span><span class="mnut">${t('foodHint',+x.kcal||0,+x.prot||0,+x.fat||0,+x.carb||0)}</span><button data-a="editfood" data-id="${esc(x.id)}" title="${esc(t('editFoodT'))}" aria-label="${esc(t('editFoodT'))}">${svgI('pen')}</button><button class="danger" data-a="delfood" data-id="${esc(x.id)}" title="${esc(t('delFoodQ',x.name))}" aria-label="${esc(t('delFoodQ',x.name))}">${svgI('trash')}</button></div>`).join('')}</div>`;
  const pctOf=k=>(k==='kcal'?sum.kcal/norm.kcal*100:(sum[k]||0)/(norm[k]||1)*100);
  const bw=bodyWeight(),wml=Math.max(0,+water[nutDay]||0);
- const gline=goal&&gn?`<p class="muted" style="margin-top:4px">${esc(t('goalNow',t(GOALS[goal.goal][0]),goal.target?qtyTxt(goal.target):'—'))}</p>`:'';
+ const gline=goal&&gn?`<p class="muted" style="margin-top:4px">${esc(t('goalNow',t(GOALS[goal.goal][0]),goal.target?fmtW(goal.target):'—',wUnitTxt()))}</p>`:'';
  h+=`<div class="card"><h2 class="nutdd">${t('dayTotal')} · ${nice(nutDay)}<button type="button" class="nutedit" data-a="normedit" title="${esc(t('normT'))}" aria-label="${esc(t('normT'))}">${svgI('pen')}</button></h2>${gline}
   <div class="nutend"><div class="nutring">${macroRing(pctOf)}</div>
   <div class="ntab">${['prot','fat','carb','kcal'].map(k=>`<div class="nr c-${k}"><span>${t(k)}${k==='prot'&&bw?` <i class="perkg">${rnd1(sum.prot/bw)} ${esc(t('perKg'))}</i>`:''}</span><span>${k==='kcal'?Math.round(sum.kcal)+' / '+norm.kcal+' '+t('kcalShort'):rnd1(sum[k])+' / '+norm[k]+' '+t('g')}</span><span>${Math.round(pctOf(k))}%</span></div>`).join('')}</div></div>
   <div class="nutsum">${tot('fiber',rnd1(sum.fiber),'g')}${tot('sugar',rnd1(sum.sugar),'g')}${tot('na',Math.round(sum.na),'mgU')}${tot('mg',Math.round(sum.mg),'mgU')}${tot('k',Math.round(sum.k),'mgU')}${tot('ca',Math.round(sum.ca),'mgU')}${tot('fe',rnd1(sum.fe),'mgU')}</div>
-  <div class="nutwater"><span class="wlab">${svgI('drop')} ${esc(t('water'))}</span><b>${wml} / 2000 ${esc(t('ml'))}</b><span class="row"><button type="button" class="wbtn" data-a="water" data-v="-250" aria-label="−250 ${esc(t('ml'))}">${svgI('minus')}</button><button type="button" class="wbtn" data-a="water" data-v="250" aria-label="+250 ${esc(t('ml'))}">${svgI('plus')}</button></span></div></div>`;
+  <div class="nutwater"><span class="wlab">${dropFx?svgI('drop').replace('class="ic"','class="ic dropfx"'):svgI('drop')} ${esc(t('water'))}</span><b>${wml} / 2000 ${esc(t('ml'))}</b><span class="row"><button type="button" class="wbtn" data-a="water" data-v="-250" aria-label="−250 ${esc(t('ml'))}">${svgI('minus')}</button><button type="button" class="wbtn" data-a="water" data-v="250" aria-label="+250 ${esc(t('ml'))}">${svgI('plus')}</button></span></div></div>`;
  h+=weekSumHTML();
  return h;
 }
@@ -1705,7 +1845,7 @@ function mealSheet(key,label,editId){
  m.classList.add('open');
  initDrums();
  nutHint(m.querySelector('form'));
- m.querySelector('input').focus();
+ m.querySelector('input').focus({preventScroll:true});
 }
 
 /* ---------- Вікно ---------- */
@@ -1717,9 +1857,9 @@ function modal(title,fields,ok,okText,opt){
  modalPrev=document.activeElement;
  m.classList.add('open');
  m.querySelector('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(fields.some(f=>(f.req!==undefined?f.req:!(opt&&opt.any))&&!String(v[f.n]??'').trim()))return toast(t('fillAll'));if(opt&&opt.check&&opt.check(v)===false)return;close();ok(v);save();render()};
- m.querySelector('input,select,button').focus();
+ m.querySelector('input,select,button').focus({preventScroll:true});
 }
-const close=()=>{const m=$('#modal'),was=m.classList.contains('open');m.classList.remove('open');if(was&&modalPrev&&modalPrev.isConnected)try{modalPrev.focus({preventScroll:true})}catch(e){}};
+const close=()=>{const m=$('#modal'),was=m.classList.contains('open');m.classList.remove('open');if(was&&modalPrev&&modalPrev.isConnected)try{modalPrev.focus({preventScroll:true})}catch(e){}if(was){try{topSc()}catch(e){}setTimeout(()=>{try{topSc()}catch(e){}},60)}};
 const tabOptions=()=>visibleTabs().map(x=>[x.id,tabName(x)]);
 let calY=0,calM=0;
 function calHTML(){
@@ -1775,16 +1915,20 @@ async function pickMode(m){
 }
 function switchData(uid){
  viewUid=(uid&&mode==='trainer')?uid:'';
+ viewUser=null;bdOpen=false;
  setRole(viewUid?'client':baseRole);syncAvatar();
+ if(viewUid&&db){const vu=viewUid,ce=clients.find(c=>c.uid===vu);db.doc('users/'+vu).get().then(s=>{if(viewUid!==vu)return;const dd=s.exists?s.data():{},av={};if(dd.avatars&&typeof dd.avatars==='object')MODES.forEach(k=>{if(EIC[dd.avatars[k]])av[k]=dd.avatars[k]});viewUser={name:String(dd.name||(ce&&ce.email)||''),birthday:String(dd.birthday||''),avatar:EIC[dd.avatar]?dd.avatar:(EIC[av.client]?av.client:avatarDef())};syncAvatar();render()}).catch(()=>{})}
  try{lang=localStorage.getItem(langKey())==='en'?'en':'uk'}catch(e){}
  for(const k in pend){clearTimeout(pend[k].tm);delete pend[k]}
  unsubs.forEach(f=>f());unsubs=[];
- seeded=false;data={tabs:[],workouts:[],items:[],measures:[],meals:[],foods:[],snacks:[]};tab='legs';view='tabs';group='all';sub='all';query='';progEx='';progSel={};nutDay=iso();norm=loadNorm();normManual=loadNormManual();goal=loadGoal();water=loadWater();loadFolded();
+ seeded=false;data={tabs:[],workouts:[],items:[],measures:[],meals:[],foods:[],snacks:[]};tab='legs';view='tabs';group='all';sub='all';query=''; progEx='';progSel={};nutDay=iso();norm=loadNorm();normManual=loadNormManual();goal=loadGoal();water=loadWater();loadFolded();
+ if(viewUid){norm={...NORM};normManual=false;goal=null;water={};}
  if(navBacking){navBacking=false;const r=navRestore;navRestore=null;if(r){view=r.view;tab=r.tab;if(r.csub)csub=r.csub;if(!canView(view))view='tabs'}}
  if(db)startCloud();else{loadLocal();render()}
 }
 
 /* ---------- Події ---------- */
+document.addEventListener('pointerdown',e=>{if(e.target&&e.target.closest&&e.target.closest('button')&&navigator.vibrate)try{navigator.vibrate(8)}catch(x){}},{passive:true});
 document.addEventListener('click',e=>{
  if(e.target.id==='scrim'){setDrawer(false);return}
  if(e.target.id==='tourNext'){tourNext();return}
@@ -1794,7 +1938,7 @@ document.addEventListener('click',e=>{
  const card=e.target.closest('[data-w]');
  if(card&&card.classList.contains('canfold')&&!e.target.closest('button,input,textarea,select,label,form,.ex')){const id=card.dataset.w;if(folded.has(id))folded.delete(id);else folded.add(id);card.classList.toggle('fold');saveFolded();return}
  const b=e.target.closest('button');if(!b)return;
- const drum=b.closest('.drum');if(drum){if(drum._closedAt&&Date.now()-drum._closedAt<300)return;if(!drum.classList.contains('open')){document.querySelectorAll('#main .drum.open').forEach(o=>{if(o!==drum)commitDrum(o)});setDrumOpen(drum,true)}else drumPick(drum,b);return}
+ const drum=b.closest('.drum');if(drum){if(drum.dataset.ro)return;if(drum._closedAt&&Date.now()-drum._closedAt<300)return;if(!drum.classList.contains('open')){document.querySelectorAll('#main .drum.open').forEach(o=>{if(o!==drum)commitDrum(o)});setDrumOpen(drum,true)}else drumPick(drum,b);return}
  if(b.id==='bMenu'){setDrawer(!drawerOpen);return}
  if(b.id==='bBack'){navBack();return}
  if(b.id==='bCal'){calOpen();return}
@@ -1813,6 +1957,11 @@ document.addEventListener('click',e=>{
   case 'backclient':setDrawer(false);navStack=[];navBacking=false;navRestore=null;return switchData('');
   case 'profile':if(view!=='profile')navPush();setDrawer(false);view='profile';return render();
   case 'sub':if(view!=='sub')navPush();setDrawer(false);view='sub';return render();
+  case 'lang':if(view!=='lang')navPush();setDrawer(false);view='lang';return render();
+  case 'privacy':if(view!=='privacy')navPush();setDrawer(false);view='privacy';return render();
+  case 'terms':if(view!=='terms')navPush();setDrawer(false);view='terms';return render();
+  case 'tour':{try{Object.keys(localStorage).forEach(k=>{if(k.startsWith(KEY+'.tour.'))localStorage.removeItem(k)})}catch(x){}navPush();view='tabs';setDrawer(false);toast(t('guideOn'));return render()}
+  case 'bdtog':{const wrap=b.closest('.bdwrap');if(!wrap)break;const inp=wrap.querySelector('.bdinp');bdOpen=!wrap.classList.contains('open');wrap.classList.toggle('open',bdOpen);inp.type=bdOpen?'date':'hidden';b.setAttribute('aria-expanded',bdOpen?'true':'false');if(bdOpen)try{inp.focus({preventScroll:true})}catch(x){}break}
   case 'pickav':{const pf=b.closest('form');if(!pf)break;const v=EIC[d.v]?d.v:'bolt';if(!viewUid)profile.avatars[mode]=v;syncAvatar();const h=pf.elements.avatar;if(h)h.value=profile.avatar;pf.querySelectorAll('.avchips button').forEach(x=>x.classList.toggle('on',x.dataset.v===profile.avatar));document.querySelectorAll('.dh .tlogo,#h1 .tlogo').forEach(tl=>{tl.innerHTML=emImg(profile.avatar)});break}
   case 'copycode':{const code=myCode||'';if(!code)break;const btn=b;
    copyText(code).then(()=>{toast(t('codeCopied'));btn.classList.add('ok');btn.innerHTML=svgI('check');btn.title=t('codeCopied');btn.setAttribute('aria-label',t('codeCopied'));clearTimeout(btn._okTm);btn._okTm=setTimeout(()=>{if(btn.isConnected){btn.classList.remove('ok');btn.innerHTML=emImg('copy');btn.title=t('copyCode');btn.setAttribute('aria-label',t('copyCode'))}},1500)}).catch(()=>toast(t('copyFail')));break}
@@ -1866,7 +2015,16 @@ document.addEventListener('click',e=>{
   case 'mealadd':mealSheet(d.sec,d.label||t('snack'));return;
   case 'editmeal':{const id=b.closest('[data-meal]').dataset.meal,m=data.meals.find(x=>x.id===id);if(!m)break;const k=b.closest('.nutsect').dataset.kind,s=NUTSEC.find(x=>x[0]===k);mealSheet(b.closest('.nutsect').dataset.sec,s?t(s[1]):t('snack'),id);return}
   case 'nutfold':nutFold[d.sec]=!nutFold[d.sec];return render();
-  case 'water':{const v=+d.v||0;water[nutDay]=Math.max(0,(+water[nutDay]||0)+v);try{localStorage.setItem(wKey(),JSON.stringify(water))}catch(e){}saveCfg({water});return render()}
+  case 'water':{
+   const v=+d.v||0,prev=+water[nutDay]||0;
+   water[nutDay]=Math.max(0,prev+v);try{localStorage.setItem(wKey(),JSON.stringify(water))}catch(e){}
+   saveCfg({water});
+   const lab=document.querySelector('#main .nutwater b');
+   if(lab){
+    lab.textContent=`${water[nutDay]} / 2000 ${t('ml')}`;
+    if(v>0&&prev===0){dropFx=true;clearTimeout(dropFxTm);dropFxTm=setTimeout(()=>{dropFx=false;document.querySelectorAll('.nutwater .wlab .ic.dropfx').forEach(x=>x.classList.remove('dropfx'))},900);const ic=document.querySelector('#main .nutwater .wlab .ic');if(ic){ic.classList.remove('dropfx');void ic.getBoundingClientRect();ic.classList.add('dropfx')}}
+   }else render();
+   return}
   case 'pickrecent':{const f=document.querySelector('#modal form');if(f&&f.elements.food){f.elements.food.value=d.v||'';nutHint(f)}return}
   case 'addset':addSetTo(d.id,d.sec||'breakfast');return;
   case 'saveset':{
@@ -1890,13 +2048,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
  if(e.target.dataset.form==='goal'){
   e.preventDefault();
-  const v=Object.fromEntries(new FormData(e.target)),raw=String(v.target||'').trim(),n=raw?numOf(raw):0;
+  const v=Object.fromEntries(new FormData(e.target)),raw=String(v.target||'').trim(),nD=raw?numOf(raw):null,n=nD!==null?wToKg(nD):0;
   if(raw&&!(n>20&&n<400))return toast(t('badNum'));
-  const wRaw=String(v.weight||'').trim(),w=wRaw?numOf(wRaw):null,before=curWeight();
-  if(wRaw&&!(w>20&&w<400))return toast(t('badNum'));
+  const wRaw=String(v.weight||'').trim(),wD=wRaw?numOf(wRaw):null,w=wD!==null?wToKg(wD):null,before=curWeight();
+  if(wRaw&&!(w!==null&&w>20&&w<400))return toast(t('badNum'));
   if(w!==null&&(before===null||Math.abs(w-before)>0.01)){
-   const m={id:uid(),date:iso(),weight:qtyTxt(w),chest:'',waist:'',hips:'',arm:'',created:Date.now()};
-   data.measures.push(m);persist('measures',m);
+   const td=iso(),ex=data.measures.find(m=>m&&!m.kind&&m.date===td);
+   if(ex){ex.weight=numStr(w);persist('measures',ex,['weight'])}
+   else{const m={id:uid(),date:td,weight:numStr(w),height:'',chest:'',waist:'',hips:'',arm:'',created:Date.now()};data.measures.push(m);persist('measures',m)}
   }
   goal={goal:GOALS[v.goal]?v.goal:'fit',target:n>0?Math.round(n*10)/10:0};
   try{localStorage.setItem(goalKey(),JSON.stringify(goal))}catch(x){}
@@ -1908,9 +2067,11 @@ document.addEventListener('submit',e=>{
  if(e.target.dataset.form==='profile'){
   e.preventDefault();
   const v=Object.fromEntries(new FormData(e.target));
-  profile.name=String(v.name||'').trim();profile.birthday=String(v.birthday||'').trim();if(viewUid)profile.avatar=avatarDef();else if(EIC[v.avatar]){profile.avatar=v.avatar;profile.avatars[mode]=profile.avatar}
+  profile.name=String(v.name||'').trim();profile.birthday=String(v.birthday||'').trim();bdOpen=false;
+  units={w:v.wunit==='lb'?'lb':'kg',h:v.hunit==='ft'?'ft':'cm'};saveUnits();
+  if(viewUid)profile.avatar=avatarDef();else if(EIC[v.avatar]){profile.avatar=v.avatar;profile.avatars[mode]=profile.avatar}
   const em=String(v.email||'').trim().toLowerCase(),u=typeof firebase!=='undefined'&&firebase.auth?firebase.auth().currentUser:null;
-  const saveProf=()=>{if(db)db.doc('users/'+authUid).set({name:profile.name,birthday:profile.birthday,avatar:profile.avatar,avatars:{...profile.avatars}},{merge:true}).catch(()=>toast(t('saveFail')));toast(t('profileSaved'));render()};
+  const saveProf=()=>{if(db)db.doc('users/'+authUid).set({name:profile.name,birthday:profile.birthday,avatar:profile.avatar,avatars:{...profile.avatars},wunit:units.w,hunit:units.h},{merge:true}).catch(()=>toast(t('saveFail')));toast(t('profileSaved'));render()};
   if(em&&em!==myEmail&&u){
    if(!db)return toast(t('emailChFail'));
    u.updateEmail(em).then(()=>{myEmail=em;if(db)db.doc('users/'+authUid).set({email:em},{merge:true}).catch(()=>{});saveProf()}).catch(()=>toast(t('emailChFail')));
@@ -1920,10 +2081,20 @@ document.addEventListener('submit',e=>{
  }
  if(e.target.dataset.form==='measure'){
   e.preventDefault();
-  const v=Object.fromEntries(new FormData(e.target)),date=String(v.date||'').trim(),vals=['chest','waist','hips','arm'].map(k=>String(v[k]||'').trim());
-  if(!date||!vals.some(Boolean))return toast(t('fillAll'));
-  const m={id:uid(),date,weight:'',chest:vals[0],waist:vals[1],hips:vals[2],arm:vals[3],created:Date.now()};
-  data.measures.push(m);persist('measures',m);toast(t('added'));render();return;
+  const v=Object.fromEntries(new FormData(e.target)),date=String(v.date||'').trim();
+  const wk=String(v.weight||'').trim();let wt='';
+  if(wk){const n=numOf(wk);if(n===null||!(n>0))return toast(t('badNum'));wt=numStr(wToKg(n))}
+  let ht='';
+  if(units.h==='ft'){
+   const f=numOf(v.heightFt),i=numOf(v.heightIn);
+   if(f!==null||i!==null){const cm=(f||0)*30.48+(i||0)*2.54;if(cm>=50&&cm<=260)ht=numStr(cm)}
+  }else{const n=numOf(v.height);if(n!==null){if(n<50||n>260)return toast(t('badNum'));ht=numStr(n)}}
+  const vals=['chest','waist','hips','arm'].map(k=>String(v[k]||'').trim());
+  if(!date||(!wt&&!ht&&!vals.some(Boolean)))return toast(t('fillAll'));
+  const ex=data.measures.find(m=>m&&!m.kind&&m.date===date);
+  if(ex){Object.assign(ex,{weight:wt,height:ht,chest:vals[0],waist:vals[1],hips:vals[2],arm:vals[3]});persist('measures',ex,['weight','height','chest','waist','hips','arm']);toast(t('saved'));}
+  else{const m={id:uid(),date,weight:wt,height:ht,chest:vals[0],waist:vals[1],hips:vals[2],arm:vals[3],created:Date.now()};data.measures.push(m);persist('measures',m);toast(t('added'));}
+  render();return;
  }
  if(e.target.dataset.form==='meal'){
   e.preventDefault();
@@ -2374,12 +2545,14 @@ window.addEventListener('storage',e=>{if(!db&&e.key===dkey()&&e.newValue){const 
 /* ---------- Запуск (Firebase) ---------- */
 // Встав сюди налаштування свого проєкту Firebase (Project settings → Your apps → Web).
 const FIREBASE_CONFIG={apiKey:'AIzaSyAHVWpKEeZxjIX98wlQTTD1JlFjuCCWM9c',authDomain:'training-programs-5602e.firebaseapp.com',projectId:'training-programs-5602e',storageBucket:'training-programs-5602e.firebasestorage.app',messagingSenderId:'913752877272',appId:'1:913752877272:web:83a44a72417559dde14fad'};
-Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',showPass:'Показати пароль',hidePass:'Сховати пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль. Натисни «Забув пароль» або «Зареєструватися».',loginNoAcc:'Акаунта з такою поштою немає. Натисни «Зареєструватися».',loginTooMany:'Забагато спроб входу. Спробуй пізніше.',loginNet:'Немає інтернету. Перевір зʼєднання.',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.',gripA:'Перетягнути вправу',wkTn:'Тоннаж, кг',wkS:'Серія днів',forgot:'Забув пароль',resetNeedEmail:'Впиши пошту, щоб відновити пароль',resetSent:'Лист для відновлення пароля надіслано на {0}',resetFail:'Не вдалося надіслати лист. Спробуй пізніше.',renEx:'Перейменувати вправу',exNameL:'Назва вправи',exName2L:'Назва другої вправи',editMT:'Редагувати замір',histT:'Історія тренувань',signUp:'Зареєструватися',regHint:'Новий користувач? Впиши пошту і пароль та натисни «Зареєструватися».',emailUsed:'Ця пошта вже зареєстрована',emailBad:'Некоректна пошта',regFail:'Не вдалося зареєструватися. Спробуй пізніше.',passShort:'Пароль має містити щонайменше 6 символів',chpass:'Змінити пароль',curPass:'Поточний пароль',newPass:'Новий пароль',repPass:'Повтори новий пароль',passWrong:'Неправильний поточний пароль',passMismatch:'Нові паролі не збігаються',passChanged:'Пароль змінено',passFail:'Не вдалося змінити пароль. Спробуй пізніше.',goalT:'Ціль і бажана вага',curW:'Зараз, кг',targW:'Бажана вага, кг',goalSel:'Що хочеш?',gLose:'Схуднути',gGain:'Набрати мʼязову масу',gRelief:'Підсушитися (стати рельєфним)',gFit:'ЗФП (загальна фізична підготовка)',goalOut:'БЖВ і калорії на день: {0} ккал · Б {1} г · Ж {2} г · В {3} г',goalNow:'Ціль: {0} · бажана вага: {1} кг',goalSaved:'Ціль збережено',migrated:'Дані перенесено в твій акаунт',migFail:'Не вдалося перенести старі дані. Перевір правила доступу.',myCodeT:'Мій код тренера',codeHint:'Передай цей код клієнту. Клієнт впише його в застосунок.',noClients:'Клієнтів ще немає.',joinT:'Код тренера',joinHint:'Впиши код, який дав тренер, щоб підключитися.',codeL:'Код',joinB:'Підключитися',codeBad:'Код не знайдено',joinFail:'Не вдалося підключитися. Спробуй пізніше.'});
+Object.assign(I.uk,{loginT:'Вхід',email:'Пошта',pass:'Пароль',showPass:'Показати пароль',hidePass:'Сховати пароль',signIn:'Увійти',signOut:'Вийти',loginFail:'Невірна пошта або пароль. Натисни «Забув пароль» або «Зареєструватися».',loginNoAcc:'Акаунта з такою поштою немає. Натисни «Зареєструватися».',loginTooMany:'Забагато спроб входу. Спробуй пізніше.',loginNet:'Немає інтернету. Перевір зʼєднання.',loadFail:'Не вдалося завантажити сервіс. Перевір інтернет.',gripA:'Перетягнути вправу',wkTn:'Тоннаж, кг',wkS:'Серія днів',forgot:'Забув пароль',resetNeedEmail:'Впиши пошту, щоб відновити пароль',resetSent:'Лист для відновлення пароля надіслано на {0}',resetFail:'Не вдалося надіслати лист. Спробуй пізніше.',renEx:'Перейменувати вправу',exNameL:'Назва вправи',exName2L:'Назва другої вправи',editMT:'Редагувати замір',histT:'Історія тренувань',signUp:'Зареєструватися',regHint:'Новий користувач? Впиши пошту і пароль та натисни «Зареєструватися».',emailUsed:'Ця пошта вже зареєстрована',emailBad:'Некоректна пошта',regFail:'Не вдалося зареєструватися. Спробуй пізніше.',passShort:'Пароль має містити щонайменше 6 символів',chpass:'Змінити пароль',curPass:'Поточний пароль',newPass:'Новий пароль',repPass:'Повтори новий пароль',passWrong:'Неправильний поточний пароль',passMismatch:'Нові паролі не збігаються',passChanged:'Пароль змінено',passFail:'Не вдалося змінити пароль. Спробуй пізніше.',goalT:'Ціль і бажана вага',curW:'Зараз',targW:'Бажана вага',goalSel:'Що хочеш?',gLose:'Схуднути',gGain:'Набрати мʼязову масу',gRelief:'Підсушитися (стати рельєфним)',gFit:'ЗФП (загальна фізична підготовка)',goalOut:'БЖВ і калорії на день: {0} ккал · Б {1} г · Ж {2} г · В {3} г',goalNow:'Ціль: {0} · бажана вага: {1} {2}',goalSaved:'Ціль збережено',migrated:'Дані перенесено в твій акаунт',migFail:'Не вдалося перенести старі дані. Перевір правила доступу.',myCodeT:'Мій код тренера',codeHint:'Передай цей код клієнту. Клієнт впише його в застосунок.',noClients:'Клієнтів ще немає.',joinT:'Код тренера',joinHint:'Впиши код, який дав тренер, щоб підключитися.',codeL:'Код',joinB:'Підключитися',codeBad:'Код не знайдено',joinFail:'Не вдалося підключитися. Спробуй пізніше.'});
 Object.assign(I.uk,{calendar:'Календар',month:'Місяць',year:'Рік',tourNext:'Далі',tourSkip:'Пропустити',tourDone:'Готово',tourStep:'Крок {0} з {1}',trTabsC1:'Перемикай «Тренування в залі» та «Тренування на дому».',trTabs1c:'Це вкладки з твоєю програмою. Натисни вкладку, щоб відкрити її тренування.',trTabs2:'Вкладки груп мʼязів. Натисни вкладку, щоб побачити її тренування.',trTabs3:'Створи нову картку тренування: вибери вкладку й дату.',trTabs4:'Картка тренування: тут вправи, підходи, повтори й вага. Познач виконане галочкою.',trTabs5:'Запис підходів: впиши повтори й вагу кожного підходу.',trTabs6:'Нотатки: самопочуття, техніка, що змінити.',trProg1:'Останні 7 днів: тренування, тоннаж, серія й виконані вправи.',trProg2:'Історія тренувань: натисни дату, щоб відкрити картку.',trProg3:'Вибери вправу, щоб побачити графік ваги та найкращий результат.',trMeas1:'Записуй заміри: груди, талія, стегна, рука.',trMeas2:'Тут запиши вагу тіла, бажану вагу й ціль. Норма БЖВ порахується сама.',trMeas3:'Твої заміри. Можна змінити або видалити запис.',trNut1:'Горта́й тижні й вибирай день.',trNut2:'Додавай продукти в прийом їжі кнопкою «+».',trNut3:'Тут калорії, БЖВ і відсоток добової норми.',trNut4:'Записуй випиту воду кнопками «−» і «+».',trNut5:'Кнопка календаря: вибери місяць, рік і день.',trLib1:'Шукай вправу або тренажер.',trLib2:'Фільтруй за групою мʼязів і типом.',trLib3:'Розгорни, щоб побачити техніку й типові помилки.',trLib4:'Додай вправу у своє тренування.'});
-Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',showPass:'Show password',hidePass:'Hide password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password. Tap “Forgot password” or “Sign up”.',loginNoAcc:'No account with this email. Tap “Sign up”.',loginTooMany:'Too many sign-in attempts. Try later.',loginNet:'No internet. Check your connection.',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days',forgot:'Forgot password',resetNeedEmail:'Enter your email to reset the password',resetSent:'Password reset email sent to {0}',resetFail:'Could not send the email. Try later.',renEx:'Rename exercise',exNameL:'Exercise name',exName2L:'Second exercise name',editMT:'Edit measurement',histT:'Workout history',signUp:'Sign up',regHint:'New user? Enter your email and password and tap “Sign up”.',emailUsed:'This email is already registered',emailBad:'Invalid email',regFail:'Could not sign up. Try later.',passShort:'Password must have at least 6 characters',chpass:'Change password',curPass:'Current password',newPass:'New password',repPass:'Repeat new password',passWrong:'Wrong current password',passMismatch:'New passwords do not match',passChanged:'Password changed',passFail:'Could not change the password. Try later.',goalT:'Goal and target weight',curW:'Now, kg',targW:'Target weight, kg',goalSel:'What do you want?',gLose:'Lose weight',gGain:'Gain muscle mass',gRelief:'Get lean (definition)',gFit:'General fitness',goalOut:'Daily calories and macros: {0} kcal · P {1} g · F {2} g · C {3} g',goalNow:'Goal: {0} · target weight: {1} kg',goalSaved:'Goal saved',migrated:'Your data moved to your account',migFail:'Could not move the old data. Check the access rules.',myCodeT:'My trainer code',codeHint:'Give this code to your client. The client enters it in the app.',noClients:'No clients yet.',joinT:'Trainer code',joinHint:'Enter the code from your trainer to connect.',codeL:'Code',joinB:'Connect',codeBad:'Code not found',joinFail:'Could not connect. Try later.'});
+Object.assign(I.en,{loginT:'Sign in',email:'Email',pass:'Password',showPass:'Show password',hidePass:'Hide password',signIn:'Sign in',signOut:'Sign out',loginFail:'Wrong email or password. Tap “Forgot password” or “Sign up”.',loginNoAcc:'No account with this email. Tap “Sign up”.',loginTooMany:'Too many sign-in attempts. Try later.',loginNet:'No internet. Check your connection.',loadFail:'Could not load the service. Check your internet.',gripA:'Drag exercise',wkTn:'Tonnage, kg',wkS:'Streak, days',forgot:'Forgot password',resetNeedEmail:'Enter your email to reset the password',resetSent:'Password reset email sent to {0}',resetFail:'Could not send the email. Try later.',renEx:'Rename exercise',exNameL:'Exercise name',exName2L:'Second exercise name',editMT:'Edit measurement',histT:'Workout history',signUp:'Sign up',regHint:'New user? Enter your email and password and tap “Sign up”.',emailUsed:'This email is already registered',emailBad:'Invalid email',regFail:'Could not sign up. Try later.',passShort:'Password must have at least 6 characters',chpass:'Change password',curPass:'Current password',newPass:'New password',repPass:'Repeat new password',passWrong:'Wrong current password',passMismatch:'New passwords do not match',passChanged:'Password changed',passFail:'Could not change the password. Try later.',goalT:'Goal and target weight',curW:'Now',targW:'Target weight',goalSel:'What do you want?',gLose:'Lose weight',gGain:'Gain muscle mass',gRelief:'Get lean (definition)',gFit:'General fitness',goalOut:'Daily calories and macros: {0} kcal · P {1} g · F {2} g · C {3} g',goalNow:'Goal: {0} · target weight: {1} {2}',goalSaved:'Goal saved',migrated:'Your data moved to your account',migFail:'Could not move the old data. Check the access rules.',myCodeT:'My trainer code',codeHint:'Give this code to your client. The client enters it in the app.',noClients:'No clients yet.',joinT:'Trainer code',joinHint:'Enter the code from your trainer to connect.',codeL:'Code',joinB:'Connect',codeBad:'Code not found',joinFail:'Could not connect. Try later.'});
 Object.assign(I.en,{calendar:'Calendar',month:'Month',year:'Year',tourNext:'Next',tourSkip:'Skip',tourDone:'Done',tourStep:'Step {0} of {1}',trTabsC1:'Switch between “Gym workout” and “Home workout”.',trTabs1c:'Tabs with your program. Tap a tab to open its workouts.',trTabs2:'Muscle group tabs. Tap a tab to see its workouts.',trTabs3:'Create a new workout card: choose a tab and a date.',trTabs4:'Workout card: exercises, sets, reps and weight. Tick the box when done.',trTabs5:'Set log: enter reps and weight for each set.',trTabs6:'Notes: how you felt, technique, what to change.',trProg1:'Last 7 days: workouts, tonnage, streak and exercises done.',trProg2:'Workout history: tap a date to open the card.',trProg3:'Pick an exercise to see its weight chart and best result.',trMeas1:'Log measurements: chest, waist, hips, arm.',trMeas2:'Enter your body weight, target weight and goal. Daily macros are calculated for you.',trMeas3:'Your measurements. You can edit or delete a record.',trNut1:'Swipe the weeks and pick a day.',trNut2:'Add foods to a meal with the “+” button.',trNut3:'Calories, macros and the percentage of your daily target.',trNut4:'Log the water you drink with the “−” and “+” buttons.',trNut5:'Calendar button: pick a month, year and day.',trLib1:'Search for an exercise or machine.',trLib2:'Filter by muscle group and type.',trLib3:'Expand to see the technique and common mistakes.',trLib4:'Add the exercise to your workout.'});
 Object.assign(I.uk,{navHome:'Головна',backT:'Назад',homeT:'Щоденник тренувань',homeLead:'Плануй тренування, стеж за прогресом, харчуванням і замірами.',f1:'План і картки тренувань',f2:'Прогрес: тоннаж, серія днів, графіки',f3:'Заміри, вага, ціль і норма БЖВ',f4:'Харчування: калорії, БЖВ, вода, календар',f5:'Довідник вправ: техніка й типові помилки',f6:'Тренажери й вільна вага',f7:'Вода й денний підсумок',f8:'Українська та англійська мови',subT:'Керування Моєю Підпискою',subHint:'Обери режим, який тобі підходить.',subCur:'Твій режим',subPick:'Обрати',subSame:'Цей режим уже активний',subChanged:'Режим змінено',sUserT:'Користувацький',sUserD:'Базовий щоденник для себе.',sF1:'План і картки тренувань',sF2:'Прогрес: тоннаж, серія днів',sF3:'Власні вкладки та вправи',sPlusT:'Користувацький +',sPlusD:'Більше можливостей для себе.',sPlusPrice:'99 ₴ / міс',sF4:'Усе з «Користувацького»',sF5:'Прогрес: тоннаж, серія, графіки',sF6:'Довідник вправ і фільтри',sTrainerT:'Тренер',sTrainerD:'Свої тренування і клієнти наживо.',sTrainerPrice:'299 ₴ / міс',sF7:'Усе з «Користувацького +»',sF8:'Окремий щоденник тренера',sF9:'Клієнти й зміни наживо',sF10:'Код тренера для клієнтів',sClientT:'Клієнт',sClientD:'Програма від тренера наживо.',sF11:'Програма від тренера',sF12:'Звіт про тренування',sF13:'Заміри, харчування й вода',profileT:'Налаштування Профілю',myProfile:'Мій Профіль',avL:'Аватар',nameL:'Імʼя',birthdayL:'День народження',profileSaved:'Профіль збережено',emailChFail:'Не вдалося змінити пошту. Увійди знову і спробуй.',codeCopied:'Код скопійовано',copyFail:'Не вдалося скопіювати',copyCode:'Скопіювати код',trainerMode:'Режим «Тренер»',hGreet:'Привіт, {0}!',hGreetNo:'Привіт!',hTodayDone:'Виконано {0} з {1} вправ',hNoToday:'Сьогодні тренувань немає',hQuick:'Швидкі дії',hCont:'Продовжити тренування',hAddEx:'Додати вправу',hLast:'Останні тренування',hNoW:'Тренувань ще немає'});
 Object.assign(I.en,{navHome:'Home',backT:'Back',homeT:'Training Programs',homeLead:'Plan workouts and track progress, nutrition and measurements.',f1:'Workout plan and cards',f2:'Progress: tonnage, streak, charts',f3:'Measurements, weight, goal and macro target',f4:'Nutrition: calories, macros, water, calendar',f5:'Exercise library: technique and common mistakes',f6:'Machines and free weights',f7:'Water and daily total',f8:'Ukrainian and English',subT:'Manage My Subscription',subHint:'Pick the mode that fits you.',subCur:'Current mode',subPick:'Choose',subSame:'This mode is already active',subChanged:'Mode changed',sUserT:'User',sUserD:'A basic diary for yourself.',sF1:'Workout plan and cards',sF2:'Progress: tonnage, streak',sF3:'Your own tabs and exercises',sPlusT:'User +',sPlusD:'More features for yourself.',sPlusPrice:'99 ₴ / month',sF4:'Everything from “User”',sF5:'Progress: tonnage, streak, charts',sF6:'Exercise library and filters',sTrainerT:'Trainer',sTrainerD:'Your own workouts and live clients.',sTrainerPrice:'299 ₴ / month',sF7:'Everything from “User +”',sF8:'A separate trainer diary',sF9:'Clients and live changes',sF10:'Trainer code for clients',sClientT:'Client',sClientD:'A live program from a trainer.',sF11:'Program from a trainer',sF12:'Workout reports',sF13:'Measurements, nutrition and water',profileT:'Profile Settings',myProfile:'My Profile',avL:'Avatar',nameL:'Name',birthdayL:'Birthday',profileSaved:'Profile saved',emailChFail:'Could not change the email. Sign in again and try.',codeCopied:'Code copied',copyFail:'Could not copy',copyCode:'Copy code',trainerMode:'Trainer mode',hGreet:'Hi, {0}!',hGreetNo:'Hi!',hTodayDone:'{0} of {1} exercises done',hNoToday:'No workouts today',hQuick:'Quick actions',hCont:'Continue workout',hAddEx:'Add exercise',hLast:'Recent workouts',hNoW:'No workouts yet'});
+Object.assign(I.uk,{langMenu:'Мова',privacy:'Політика конфіденційності',terms:'Правила та умови',guide:'Гід',guideOn:'Гід увімкнено',mHeight:'Зріст',unitKg:'кг',unitLb:'фунт',unitCm:'см',unitFt:'фут',unitIn:'дюйм',wUnitL:'Вага в',hUnitL:'Зріст у',age:'Вік',pickDate:'Обрати або змінити дату народження',daysRow1:'день поспіль',daysRow2:'дні поспіль'});
+Object.assign(I.en,{langMenu:'Language',privacy:'Privacy Policy',terms:'Terms and Conditions',guide:'Guide',guideOn:'Guide enabled',mHeight:'Height',unitKg:'kg',unitLb:'lb',unitCm:'cm',unitFt:'ft',unitIn:'in',wUnitL:'Weight in',hUnitL:'Height in',age:'Age',pickDate:'Pick or change your birthday'});
 let needLogin=false,started=false,seeded=false,planReady=false;
 const _render=render;
 render=function(){
@@ -2405,6 +2578,7 @@ function applyMode(m){
  mode=MODES.includes(m)?m:'user';
  baseRole=mode==='trainer'?'coach':'client';
  setRole(baseRole);
+ units=loadUnits();
  syncAvatar();
  isTrainer=mode==='trainer';
  norm=loadNorm();normManual=loadNormManual();goal=loadGoal();water=loadWater();msets=loadSets();nutFold={};
@@ -2415,7 +2589,8 @@ async function loadPlan(){
  try{const s=await db.doc('users/'+authUid).get();if(s.exists){const dd=s.data();m=String(dd.mode||'');restored=!!dd.clientRestored;
   const av={};if(dd.avatars&&typeof dd.avatars==='object')MODES.forEach(k=>{if(EIC[dd.avatars[k]])av[k]=dd.avatars[k]});
   if(!Object.keys(av).length&&EIC[dd.avatar])av[MODES.includes(m)?m:(isOwner()?'trainer':'user')]=dd.avatar;
-  profile={name:String(dd.name||''),birthday:String(dd.birthday||''),avatar:'bolt',avatars:av}}}catch(e){}
+  profile={name:String(dd.name||''),birthday:String(dd.birthday||''),avatar:'bolt',avatars:av}
+  if(dd.wunit||dd.hunit){units={w:dd.wunit==='lb'?'lb':'kg',h:dd.hunit==='ft'?'ft':'cm'};saveUnits()}}}catch(e){}
  if(RESTORE_CLIENT.includes(myEmail)){
   if(restored){clientOwn=true}
   else{
@@ -2521,7 +2696,7 @@ document.addEventListener('click',e=>{
     Promise.resolve(p).catch(()=>{}).then(()=>loadPlan()).then(loadAux).then(()=>{if(mode!=='client'||linkData||clientOwn)startCloud();render()});
    }
    render();
-  }else{isTrainer=false;authUid='';myEmail='';mode='client';clientOwn=false;view='tabs';viewUid='';myCode='';clients=[];linkData=null;profile={name:'',birthday:'',avatar:'bolt',avatars:{}};migP=null;started=false;planReady=false;needLogin=true;navStack=[];navRestore=null;navBacking=false;render()}
+  }else{isTrainer=false;authUid='';myEmail='';mode='client';clientOwn=false;view='tabs';viewUid='';myCode='';clients=[];linkData=null;profile={name:'',birthday:'',avatar:'bolt',avatars:{}};viewUser=null;migP=null;started=false;planReady=false;needLogin=true;navStack=[];navRestore=null;navBacking=false;render()}
  });
 })();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{
