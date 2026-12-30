@@ -1735,7 +1735,7 @@ const wKey=()=>KEY+'.water.'+role;
 function loadWater(){try{const o=JSON.parse(localStorage.getItem(wKey())||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
 let water=loadWater(),dropFxTm=0;
 let wFx={at:0,v:0};
-const wFxOf=(k,v)=>{const e=Date.now()-wFx.at,on=k==='drop'?(wFx.v>0&&e<1300):(wFx.v===v&&e<420);return on?{c:k==='drop'?' dripping':' tap',s:`--el:${e}ms`}:{c:'',s:''}};
+const wFxOf=(k,v)=>{const e=Date.now()-wFx.at,on=k==='drop'?(wFx.v!==0&&e<1300):(wFx.v===v&&e<420);return on?{c:k==='drop'?' dripping':' tap',s:`--el:${e}ms`}:{c:'',s:''}};
 const setsKey=()=>KEY+'.msets.'+role;
 function loadSets(){try{const a=JSON.parse(localStorage.getItem(setsKey())||'[]');return Array.isArray(a)?a.filter(x=>x&&x.id&&Array.isArray(x.items)):[]}catch(e){return []}}
 let msets=loadSets(),nutFold={},nutSlide=0;
@@ -2211,8 +2211,8 @@ document.addEventListener('click',e=>{
    const lab=document.querySelector('#main .nutwater b');
    if(lab){
     lab.textContent=`${water[nutDay]} / 2000 ${t('ml')}`;
-    if(v>0){const wl=document.querySelector('#main .nutwater .wlab');if(wl){wl.classList.remove('dripping');void wl.offsetWidth;wl.classList.add('dripping');clearTimeout(dropFxTm);dropFxTm=setTimeout(()=>wl.classList.remove('dripping'),1300)}}
-    b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');clearTimeout(b._tapTm);b._tapTm=setTimeout(()=>b.classList.remove('tap'),450);
+    const wl=document.querySelector('#main .nutwater .wlab');if(wl){wl.classList.remove('dripping');void wl.offsetWidth;wl.classList.add('dripping');clearTimeout(dropFxTm);dropFxTm=setTimeout(()=>{const w=document.querySelector('#main .nutwater .wlab');if(w)w.classList.remove('dripping')},1300)}
+    b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');clearTimeout(b._tapTm);b._tapTm=setTimeout(()=>{const w=document.querySelector('#main .nutwater .wbtn[data-v="'+v+'"]');if(w)w.classList.remove('tap')},450);
    }else render();
    return}
   case 'pickrecent':{const f=document.querySelector('#modal form');if(f&&f.elements.food){f.elements.food.value=d.v||'';nutHint(f)}return}
