@@ -2988,7 +2988,10 @@ document.addEventListener('click',e=>{
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{
  const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;reloaded=true;location.reload()});
+ const check=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update().catch(()=>{})).catch(()=>{});
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update().catch(()=>{})).catch(()=>{});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+ window.addEventListener('online',check);
 });
 
 </script>
