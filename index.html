@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b1a"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><style>[hidden]{display:none!important}/* ---- Кольори режимів: користувач (зелений) і плюс (фіолетовий) ---- */
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b1a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><style>[hidden]{display:none!important}/* ---- Кольори режимів: користувач (зелений) і плюс (фіолетовий) ---- */
 body.user{--cyan:#39e58c;--violet:#a6f05b;--line:#1d4a36;--card:#0b1a13;--card2:#12261b;--text:#eafff3;--muted:#9bc9b1}
 body.plus{--cyan:#b388ff;--violet:#e77bff;--line:#3d2a63;--card:#130d24;--card2:#1d1435;--text:#f4ecff;--muted:#b9a6dc}
 body.user{background-color:#06150d;background-image:radial-gradient(900px 500px at 10% -10%,#1c7a4d66,transparent),radial-gradient(700px 500px at 100% 0,#2a8f5a44,transparent)}
@@ -26,11 +26,14 @@ body.user .primary:active,body.plus .primary:active{box-shadow:0 0 18px color-mi
 /* ---- Перетягування групи мʼязів ---- */
 .tabrow{position:relative}
 .tabrow button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.tabrow button.tdrag{position:fixed;z-index:80;margin:0;pointer-events:none;transform:scale(1.06);border-color:var(--cyan);box-shadow:0 0 16px color-mix(in srgb,var(--cyan) 55%,transparent);opacity:.96;will-change:left,top}
-.tabpad{flex:0 0 auto;border-radius:12px;border:1px dashed color-mix(in srgb,var(--cyan) 55%,transparent);background:color-mix(in srgb,var(--cyan) 8%,transparent)}
+.tabrow button.tdrag{position:fixed;left:0;top:0;z-index:80;margin:0;pointer-events:none;transform-origin:0 0;border-color:var(--cyan);box-shadow:0 8px 22px #000a,0 0 16px color-mix(in srgb,var(--cyan) 55%,transparent);opacity:.97;will-change:transform;transition:none!important}
+.tabpad{flex:0 0 auto;border-radius:12px;border:1px dashed color-mix(in srgb,var(--cyan) 55%,transparent);background:color-mix(in srgb,var(--cyan) 8%,transparent);will-change:transform}
 body.tablock{user-select:none;-webkit-user-select:none}
 .sheetbtns{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .sheetbtns button{width:100%;justify-content:center}
+/* ---- Червоне світіння корзин у «Харчуванні» ---- */
+button.danger:active,body.coach button.danger:active,body.user button.danger:active,body.plus button.danger:active{color:var(--red);border-color:var(--red);box-shadow:0 0 12px #ff5c8acc,inset 0 0 8px #ff5c8a66}
+.msacts .msact.mdel:active,.mealrow .msact.mdel:active{box-shadow:inset 0 0 0 2px var(--red),0 0 12px #ff5c8acc;filter:brightness(1.15)}
 </style>
 </head><body>
 <title>Щоденник тренувань</title>
@@ -38,8 +41,9 @@ body.tablock{user-select:none;-webkit-user-select:none}
 <style>
 :root{--bg:#070b1a;--card:#0d1428;--card2:#152041;--line:#1e2a52;--text:#e8eeff;--muted:#8f9fce;--cyan:#22e4ff;--violet:#8b6cff;--green:#38f5a4;--red:#ff5c8a;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--text);line-height:1.45;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;background:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent),var(--bg);background-color:var(--bg);background-attachment:fixed}
-.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+html{background-color:#070b1a}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--text);line-height:1.45;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;background:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent),var(--bg);background-color:var(--bg)}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 16px;align-items:start;margin-bottom:16px}
 .burger{width:44px;height:44px;min-height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
 .burger span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}
@@ -314,8 +318,8 @@ body.lock{overflow:hidden}
 .dout{margin-top:auto}
 #drawer .pill{font-size:13px;align-self:flex-start}
 @media (max-width:640px){
- .top{position:sticky;top:0;z-index:4;background:transparent;padding:8px 0;margin:-8px 0 6px}
- .top::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(0px - max(16px,env(safe-area-inset-left,0px)));right:calc(0px - max(16px,env(safe-area-inset-right,0px)));background-color:var(--bg);background-image:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent);pointer-events:none;opacity:0;transition:opacity .25s ease}
+ .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:transparent;padding:8px 0;margin:-8px 0 6px}
+ .top::before{content:'';position:absolute;z-index:-1;top:calc(0px - env(safe-area-inset-top,0px));bottom:0;left:calc(0px - max(16px,env(safe-area-inset-left,0px)));right:calc(0px - max(16px,env(safe-area-inset-right,0px)));background-color:var(--bg);background-image:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent);pointer-events:none;opacity:0;transition:opacity .25s ease}
  .top.sc::before{opacity:1}
  body.coach .top::before{background-color:#0c0903;background-image:radial-gradient(900px 500px at 10% -10%,#7a4b1666,transparent),radial-gradient(700px 500px at 100% 0,#6e2f1d55,transparent)}
  body.user .top::before{background-color:#06150d;background-image:radial-gradient(900px 500px at 10% -10%,#1c7a4d66,transparent),radial-gradient(700px 500px at 100% 0,#2a8f5a44,transparent)}
@@ -569,10 +573,12 @@ body.coach .ring .pg{display:block;stroke:#ffb347;stroke-width:7;opacity:.78;str
 .wrap{touch-action:pan-y pinch-zoom}
 .wrap input,.wrap textarea,.wrap select{touch-action:pan-y pinch-zoom}
 body.bswiping{overflow-x:hidden;-webkit-user-select:none;user-select:none}
-body.bswiping > .wrap{will-change:transform;box-shadow:-16px 0 30px #000c,0 0 0 1px #ffffff12;border-radius:0 18px 18px 0}
-#bswPrev{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none;background:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent),var(--bg);background-attachment:fixed}
+body.bswiping > .wrap{will-change:transform;box-shadow:-16px 0 30px #000c,0 0 0 1px #ffffff12;border-radius:0 18px 18px 0;backface-visibility:hidden}
+#bswPrev{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none;background:transparent}
 #bswPrev.on{display:block}
 #bswPrev .wrap{transform-origin:0 0;pointer-events:none}
+#bswPrev .wrap *,#bswPrev .wrap *::before,#bswPrev .wrap *::after{animation:none!important;transition:none!important}
+#bswPrev .top .burger,#bswPrev .top .backbtn{visibility:hidden!important}
 #pwRules{display:flex;flex-direction:column;gap:2px;line-height:1.35}
 .homewrap > *{animation:homeUp .34s cubic-bezier(.2,.7,.3,1) both}
 .homewrap > :nth-child(2){animation-delay:.04s}
@@ -717,7 +723,7 @@ const LIBEN=[["Press your lower back and pelvis to the backrest|Choose your foot
 const exType=e=>/штан|гантел/i.test(e[2])?'f':'m';
 
 const I={
-uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navTabs:'💪 Мої тренування',navProgress:'📈 Прогрес',navMeasure:'📏 Заміри',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Налаштування',cGym:'🏋️ Тренування в залі',cHome:'🏠 Тренування на дому',subM:'Тренажери',subF:'Вільна вага',undo:'↩️ Скасувати',deleted:'Видалено',noProg:'Записів прогресу ще немає. Заповни підходи, повтори або вагу в тренуваннях.',records:'Записів',best:'Найкраща вага',noM:'Замірів ще немає.',delMQ:'Видалити цей замір?',mWeight:'Вага тіла',mChest:'Груди, см',mWaist:'Талія, см',mHips:'Стегна, см',mArm:'Рука, см',
+uk:{sub:'План, виконання та довідник вправ.',subCoach:'Твої особисті тренування.',navTabs:'💪 Мої тренування',navProgress:'📈 Прогрес',navMeasure:'📏 Заміри',navLib:'📖 Вправи на тренажерах/з вільною вагою',navMenu:'⚙️ Налаштування',cGym:'🏋️ Тренування в залі',cHome:'🏠 Тренування на дому',subM:'Тренажери',subF:'Вільна вага',undo:'↩️ Скасувати',deleted:'Видалено',noProg:'Записів прогресу ще немає. Заповни підходи, повтори або вагу в тренуваннях.',records:'Записів',best:'Найкраща вага',noM:'Замірів ще немає.',delMQ:'Видалити цей замір?',mWeight:'Вага тіла',mChest:'Груди, см',mWaist:'Талія, см',mHips:'Стегна, см',mHipsL:'Стегна ліва, см',mHipsR:'Стегна права, см',mArm:'Рука, см',mArmL:'Рука ліва, см',mArmR:'Рука права, см',
 today:'Сьогодні',date:'Дата',newW:'Нова картка тренувань',noInTab:'У цій вкладці ще немає тренувань.',noTabs:'Вкладок ще немає. Натисни «Нова вкладка».',noTabsC:'Тренер ще не додав програму.',
 ownTab:'Нова вкладка',renTab:'✏️ Перейменувати вкладку',delTab:'🗑️ Видалити вкладку',done:'✅ Зроблено',left:'⏳ Залишилось',lShort:'Ще {0}',written:'📝 Записано',repeat:'📋 Повторити',
 editT:'Змінити назву, дату, вкладку',repT:'Повторити на іншу дату',delT:'Видалити тренування',added:'додано',doneAt:'виконано',sets:'Підходи',reps:'Повтори',weight:'Вага',addW:'+Вага',logTitle:'Запис підходів: повтори й вага',
@@ -731,7 +737,7 @@ exp:'⬇️ Зберегти копію',imp:'⬆️ Відновити з ко�
 stLocal:'Лише цей пристрій',stConn:'Підключення…',stLive:'Наживо',stSlow:'Немає зв’язку, зміни можуть не зберегтися',stErr:'Спільні дані недоступні',stRO:'Лише перегляд',saveFail:'Не вдалося зберегти зміну',
 warn:'Браузер не дає зберігати дані. Відкрий файл в іншому браузері або зроби резервну копію.',lastTime:'Минулого разу',wkTitle:'Останні 7 днів',wkW:'Тренувань',wkE:'Вправ виконано',wkM:'Днів без тренування',
 navNutr:'🍎 Харчування',food:'Продукт',foodPh:'Почни вводити назву…',grams:'Грами',dayTotal:'За день',kcal:'Калорії',prot:'Білки',fat:'Жири',carb:'Вуглеводи',g:'г',kcalShort:'ккал',ownFood:'+ Свій продукт',ownFoodT:'Свій продукт',fNameL:'Назва продукту',kcal100:'Калорії на 100 г',p100:'Білки на 100 г',f100:'Жири на 100 г',c100:'Вуглеводи на 100 г',pickFood:'Обери продукт зі списку',badNum:'Впиши число більше нуля',foodHint:'На 100 г: {0} ккал · Б {1} · Ж {2} · В {3}',delMealQ:'Видалити цей запис?',ownFoodsT:'Мої продукти',editFoodT:'Редагувати продукт',delFoodQ:'Видалити продукт «{0}»?',mealBreakfast:'Сніданок',mealLunch:'Обід',mealDinner:'Вечеря',snack:'Перекус',gripSn:'Перетягнути перекус',prevWeek:'Попередній тиждень',nextWeek:'Наступний тиждень',streakL:'Серія записування їжі',daysRow:'днів поспіль',rda:'РДНС',addMeal:'Додати продукт',mealAddT:'Додати до «{0}»',normT:'Добова норма',normKcal:'Калорії, ккал',normProt:'Білки, г',normFat:'Жири, г',normCarb:'Вуглеводи, г',saved:'Збережено',fiber:'Клітковина',sugar:'Цукор',na:'Натрій',mg:'Магній',k:'Калій',ca:'Кальцій',fe:'Залізо',mgU:'мг',fiber100:'Клітковина на 100 г, г',sugar100:'Цукор на 100 г, г',na100:'Натрій на 100 г, мг',mg100:'Магній на 100 г, мг',k100:'Калій на 100 г, мг',ca100:'Кальцій на 100 г, мг',fe100:'Залізо на 100 г, мг',recent:'Останні продукти',editMealT:'Редагувати запис',editBtn:'Редагувати',amount:'Кількість',unit:'Одиниці',ml:'мл',pcs:'шт',lb:'фунт',pieceW:'Вага 1 шт, г',perKg:'г/кг',water:'Вода',wkSumT:'Тижневий підсумок',wkLog:'Днів із записами',wkNorm:'Днів у нормі',avgD:'Середнє за день',setsT:'Мої набори страв',saveSet:'Зберегти набір',setNameL:'Назва набору',setSaved:'Набір збережено',delSetQ:'Видалити набір «{0}»?',setDel:'Набір видалено',foldList:'Згорнути список',openList:'Розгорнути список'},
-en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',cGym:'🏋️ Gym workout',cHome:'🏠 Home workout',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mArm:'Arm, cm',
+en:{sub:'Plan, track and look up exercises.',subCoach:'Your own workouts.',navTabs:'💪 My workouts',navProgress:'📈 Progress',navMeasure:'📏 Measurements',navLib:'📖 Machine / free-weight exercises',navMenu:'⚙️ Settings',cGym:'🏋️ Gym workout',cHome:'🏠 Home workout',subM:'Machines',subF:'Free weight',undo:'↩️ Undo',deleted:'Deleted',noProg:'No progress records yet. Fill in sets, reps or weight in your workouts.',records:'Records',best:'Best weight',noM:'No measurements yet.',delMQ:'Delete this measurement?',mWeight:'Body weight',mChest:'Chest, cm',mWaist:'Waist, cm',mHips:'Hips, cm',mHipsL:'Left thigh, cm',mHipsR:'Right thigh, cm',mArm:'Arm, cm',mArmL:'Left arm, cm',mArmR:'Right arm, cm',
 today:'Today',date:'Date',newW:'New workout card',noInTab:'No workouts in this tab yet.',noTabs:'No tabs yet. Tap “New tab”.',noTabsC:'Your trainer has not added a program yet.',
 ownTab:'New tab',renTab:'✏️ Rename tab',delTab:'🗑️ Delete tab',done:'✅ Done',left:'⏳ Left',lShort:'{0} left',written:'📝 Created',repeat:'📋 Repeat',
 editT:'Change name, date, tab',repT:'Repeat on another date',delT:'Delete workout',added:'added',doneAt:'done',sets:'Sets',reps:'Reps',weight:'Weight',addW:'+Weight',logTitle:'Set log: reps and weight',
@@ -1411,7 +1417,7 @@ function homeHTML(){
   <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico ${FCLS[ic]||''}">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
 </div>`;
 }
-const APP_VER='8';
+const APP_VER='9';
 function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
@@ -1554,7 +1560,7 @@ function render(){
   if(role==='coach')h=`<div class="row csub">${[['gym','cGym'],['home','cHome']].map(([v,k])=>`<button data-csub="${v}" class="${csub===v?'on':''}"><span class="hico">${icoI(v)}</span>${esc(navTxt(k))}</button>`).join('')}</div>`;
   h+=`<div class="row tabrow" style="margin-top:10px">${tabs.map(x=>`<button data-tab="${esc(x.id)}" class="${x.id===tab?'on':''}">${esc(tabName(x))} <span class="muted">${subCount(x.id)}</span></button>`).join('')}${mode!=='client'?`<button data-a="newtab">${t('ownTab')}</button>`:''}</div>`;
   if(cur){
-   if(mode!=='client')h+=`<div class="row" style="margin-top:12px"><button class="primary" data-a="new">${t('newW')}</button>${cur.custom?`<button data-a="rentab">${emImg('edit')}${esc(navTxt('renTab'))}</button><button class="danger" data-a="deltab">${emImg('trash')}${esc(navTxt('delTab'))}</button>`:''}</div>`;
+   if(mode!=='client')h+=`<div class="row" style="margin-top:12px"><button class="primary" data-a="new">${t('newW')}</button></div>`;
    h+=list.map(workoutHTML).join('')||empty(t('noInTab'));
   }else h+=empty(t(mode==='client'?'noTabsC':'noTabs'));
  }else if(view==='progress'){
@@ -1585,8 +1591,10 @@ function render(){
    ${hFields}
    <label>${t('mChest')}<input name="chest" inputmode="text" value="${esc(src.chest||'')}"></label>
    <label>${t('mWaist')}<input name="waist" inputmode="text" value="${esc(src.waist||'')}"></label>
-   <label>${t('mHips')}<input name="hips" inputmode="text" value="${esc(src.hips||'')}"></label>
-   <label>${t('mArm')}<input name="arm" inputmode="text" value="${esc(src.arm||'')}"></label></div>
+   <label>${t('mHipsL')}<input name="hipsL" inputmode="text" value="${esc(src.hipsL??src.hips??'')}"></label>
+   <label>${t('mHipsR')}<input name="hipsR" inputmode="text" value="${esc(src.hipsR??'')}"></label>
+   <label>${t('mArmL')}<input name="armL" inputmode="text" value="${esc(src.armL??src.arm??'')}"></label>
+   <label>${t('mArmR')}<input name="armR" inputmode="text" value="${esc(src.armR??'')}"></label></div>
    <div class="row" style="margin-top:10px"><button class="primary">${esc(src.date===iso()?t('save'):t('add'))}</button></div></form>`;
   h+=goalCard();
   const ms=[...data.measures].filter(m=>m&&m.date&&!m.kind).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.created||0)-(b.created||0));
@@ -1639,9 +1647,9 @@ function lineChart(vals){
  return `<svg viewBox="0 0 600 150" style="width:100%;height:150px;color:var(--cyan)" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="3" points="${xy.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>${xy.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="currentColor"/>`).join('')}</svg>`;
 }
 function measureChart(ms){
- const keys=[['chest','mChest'],['waist','mWaist'],['hips','mHips'],['arm','mArm']];
- return keys.map(([k,l])=>{
-  const vals=ms.map(m=>numOf(m[k])).filter(v=>v!==null);
+ const keys=[['chest','mChest'],['waist','mWaist'],['hipsL','mHipsL','hips'],['hipsR','mHipsR','hips'],['armL','mArmL','arm'],['armR','mArmR','arm']];
+ return keys.map(([k,l,leg])=>{
+  const vals=ms.map(m=>{const v=numOf(m[k]);if(v!==null)return v;return leg?numOf(m[leg]):null}).filter(v=>v!==null);
   if(vals.length<2)return '';
   return `<div style="margin-top:10px"><p class="muted">${esc(t(l))}: ${vals[vals.length-1]}</p>${lineChart(vals)}</div>`;
  }).join('');
@@ -2248,23 +2256,73 @@ function tabSheet(id){
  modalPrev=document.activeElement;m.classList.add('open');
 }
 function tabCancelHold(){if(tabHold){clearTimeout(tabHold.t1);clearTimeout(tabHold.t2);tabHold=null}}
+function tabOrderFor(d,target){
+ const arr=d.tabs.slice(),from=arr.indexOf(d.b);
+ if(from<0)return arr;
+ arr.splice(from,1);arr.splice(Math.max(0,Math.min(arr.length,target)),0,d.b);
+ return arr;
+}
 function tabStopDrag(commit){
  if(!tabDrag)return [];
- const d=tabDrag;let ids=[];
- if(commit)ids=[...d.row.children].map(el=>el===d.pad?d.b.dataset.tab:(el!==d.b&&el.matches&&el.matches('button[data-tab]')?el.dataset.tab:null)).filter(Boolean);
+ const d=tabDrag;if(d.raf){cancelAnimationFrame(d.raf);d.raf=0}
+ let ids=[];
+ if(commit)ids=tabOrderFor(d,d.target).map(el=>el.dataset.tab);
  d.pad.remove();d.b.classList.remove('tdrag');d.b.removeAttribute('style');document.body.classList.remove('tablock');tabDrag=null;
  return ids;
 }
+function tabPos(el){return {x:el.offsetLeft,y:el.offsetTop}}
+function tabAnimIn(el,from){
+ const to=tabPos(el),dx=from.x-to.x,dy=from.y-to.y;
+ if(Math.abs(dx)>0.5||Math.abs(dy)>0.5){el.style.transition='none';el.style.transform=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0)`;return true}
+ return false;
+}
+function tabAnimGo(el){el.style.transition='transform .19s cubic-bezier(.2,.75,.25,1)';el.style.transform=''}
+function tabPadMove(d,target){
+ const arr=tabOrderFor(d,target),idx=arr.indexOf(d.b);
+ const others=d.tabs.filter(el=>el!==d.b);
+ const bPad=tabPos(d.pad),bOther=new Map(others.map(el=>[el,tabPos(el)]));
+ let ref=idx<arr.length-1?arr[idx+1]:(d.row.querySelector('[data-a="newtab"]')||null);
+ if(ref)d.row.insertBefore(d.pad,ref);else d.row.appendChild(d.pad);
+ const todo=[];
+ if(tabAnimIn(d.pad,bPad))todo.push(d.pad);
+ others.forEach(el=>{if(tabAnimIn(el,bOther.get(el)))todo.push(el)});
+ if(!todo.length)return;
+ void d.row.offsetWidth;
+ todo.forEach(tabAnimGo);
+}
 function tabStartDrag(h){
  if(!h.b.isConnected||mode==='user')return;
- const r=h.b.getBoundingClientRect(),row=h.b.parentNode;
+ const b=h.b,row=b.parentNode,rr=row.getBoundingClientRect();
+ const box=el=>{const w=el.offsetWidth,ht=el.offsetHeight,l=rr.left+el.offsetLeft,t=rr.top+el.offsetTop;return {left:l,top:t,right:l+w,bottom:t+ht,width:w,height:ht}};
+ const r=box(b);
+ const tabs=[...row.querySelectorAll('button[data-tab]')];
+ const rects=new Map(tabs.map(el=>[el,box(el)]));
  const pad=document.createElement('div');pad.className='tabpad';pad.style.width=r.width+'px';pad.style.height=r.height+'px';
- row.insertBefore(pad,h.b);
- h.b.classList.add('tdrag');h.b.style.width=r.width+'px';h.b.style.height=r.height+'px';h.b.style.left=r.left+'px';h.b.style.top=r.top+'px';
+ row.insertBefore(pad,b);
+ b.classList.add('tdrag');b.style.width=r.width+'px';b.style.height=r.height+'px';b.style.transition='none';
+ b.style.transform=`translate3d(${r.left}px,${r.top}px,0) scale(1)`;
+ void b.offsetWidth;
+ b.style.transition='transform .12s ease-out';
+ b.style.transform=`translate3d(${r.left}px,${r.top}px,0) scale(1.04)`;
  document.body.classList.add('tablock');
- tabDrag={b:h.b,pad,row,h,id:h.id,sx:h.sx,sy:h.sy,left:r.left,top:r.top,moved:false};
- tabHold=null;
- vib(15);
+ tabDrag={b,pad,row,h,id:h.id,sx:h.sx,sy:h.sy,px:r.left,py:r.top,x:r.left,y:r.top,tx:r.left,ty:r.top,tabs,rects,target:tabs.indexOf(b),moved:false,finishing:false,raf:0};
+ tabHold=null;vib(15);
+}
+function tabTargetAt(d,x,y){
+ const dist=r=>{const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);return Math.hypot(dx,dy)};
+ let best=d.target,bd=Infinity;
+ for(let i=0;i<d.tabs.length;i++){const r=d.rects.get(d.tabs[i]);if(!r)continue;const q=dist(r);if(q<bd){bd=q;best=i}}
+ if(best===d.target)return best;
+ const cd=dist(d.rects.get(d.tabs[d.target]));
+ return bd+1.5<cd?best:d.target;
+}
+function tabDragFrame(){
+ if(!tabDrag)return;const d=tabDrag;d.raf=0;
+ if(!d.moved||d.finishing)return;
+ const k=0.5;d.x+=(d.tx-d.x)*k;d.y+=(d.ty-d.y)*k;
+ if(Math.abs(d.tx-d.x)<0.2)d.x=d.tx;if(Math.abs(d.ty-d.y)<0.2)d.y=d.ty;
+ d.b.style.transform=`translate3d(${d.x.toFixed(2)}px,${d.y.toFixed(2)}px,0) scale(1.04)`;
+ if(Math.abs(d.tx-d.x)>0.15||Math.abs(d.ty-d.y)>0.15)d.raf=requestAnimationFrame(tabDragFrame);
 }
 function tabApplyOrder(ids){
  if(!ids.length)return;
@@ -2279,31 +2337,35 @@ function tabApplyOrder(ids){
  ch.forEach(x=>persist('tabs',x,['order']));
 }
 document.addEventListener('pointerdown',e=>{
- if(view!=='tabs'||(e.pointerType==='mouse'&&e.button!==0))return;
+ if(tabDrag||view!=='tabs'||(e.pointerType==='mouse'&&e.button!==0))return;
  const b=e.target.closest&&e.target.closest('.tabrow button[data-tab]');
  if(!b||!b.closest('#main'))return;
  const x=T(b.dataset.tab),canDrag=mode!=='user',canSheet=!!(x&&x.custom&&mode!=='client');
  if(!canDrag&&!canSheet)return;
  tabCancelHold();
  const h={b,x,id:e.pointerId,sx:e.clientX,sy:e.clientY,t1:null,t2:null,moved:false};
- if(canDrag)h.t1=setTimeout(()=>{if(tabHold===h&&!tabDrag)tabStartDrag(h)},1000);
+ if(canDrag)h.t1=setTimeout(()=>{if(tabHold===h&&!tabDrag)tabStartDrag(h)},500);
  if(canSheet)h.t2=setTimeout(()=>{
-  if(!tabHold&&tabDrag&&tabDrag.h===h&&!tabDrag.moved){tabStopDrag(false);tabLast=Date.now();render();tabSheet(x.id);return}
+  if(!tabHold&&tabDrag&&tabDrag.h===h&&!tabDrag.moved){tabLast=Date.now();tabStopDrag(false);render();tabSheet(x.id);return}
   if(tabHold!==h)return;
   tabCancelHold();tabLast=Date.now();vib(15);tabSheet(x.id);
- },2000);
+ },1000);
  tabHold=h;
 },{passive:true});
 document.addEventListener('pointermove',e=>{
  if(tabHold&&e.pointerId===tabHold.id&&!tabDrag){if(Math.hypot(e.clientX-tabHold.sx,e.clientY-tabHold.sy)>10)tabCancelHold();return}
- if(!tabDrag||e.pointerId!==tabDrag.id)return;
+ if(!tabDrag||tabDrag.finishing||e.pointerId!==tabDrag.id)return;
  e.preventDefault();
- if(!tabDrag.moved&&Math.hypot(e.clientX-tabDrag.sx,e.clientY-tabDrag.sy)>5){tabDrag.moved=true;if(tabDrag.h.t2)clearTimeout(tabDrag.h.t2)}
- tabDrag.b.style.left=(tabDrag.left+e.clientX-tabDrag.sx)+'px';
- tabDrag.b.style.top=(tabDrag.top+e.clientY-tabDrag.sy)+'px';
- const {row,b,pad}=tabDrag;let ref=null;
- for(const s of row.querySelectorAll('button[data-tab]')){if(s===b)continue;const r=s.getBoundingClientRect();const aft=(e.clientY>r.bottom-1)||(e.clientY>=r.top&&e.clientY<=r.bottom&&e.clientX>r.left+r.width/2);if(!aft){ref=s;break}}
- if(ref)row.insertBefore(pad,ref);else{const nb=row.querySelector('[data-a="newtab"]');if(nb)row.insertBefore(pad,nb);else row.appendChild(pad)}
+ const d=tabDrag,dx=e.clientX-d.sx,dy=e.clientY-d.sy;
+ if(!d.moved){
+  if(Math.hypot(dx,dy)<=5)return;
+  d.moved=true;if(d.h.t2){clearTimeout(d.h.t2);d.h.t2=null}
+  d.b.style.transition='none';
+ }
+ d.tx=d.px+dx;d.ty=d.py+dy;
+ if(!d.raf)d.raf=requestAnimationFrame(tabDragFrame);
+ const nt=tabTargetAt(d,e.clientX,e.clientY);
+ if(nt!==d.target){d.target=nt;tabPadMove(d,nt)}
 },{passive:false});
 document.addEventListener('touchmove',e=>{if(tabDrag)e.preventDefault()},{passive:false});
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.tabrow'))e.preventDefault()});
@@ -2311,17 +2373,29 @@ function tabEnd(e){
  if(e&&e.pointerType==='mouse'&&e.button!==0)return;
  if(tabHold){if(e&&e.pointerId!==undefined&&e.pointerId!==tabHold.id)return;tabCancelHold()}
  if(!tabDrag)return;
- if(e&&e.pointerId!==tabDrag.id)return;
- const h=tabDrag.h;tabLast=Date.now();
- const ids=tabStopDrag(true);
- clearTimeout(h.t1);if(h.t2)clearTimeout(h.t2);
- tabApplyOrder(ids);
- render();
+ const d=tabDrag;
+ if(e&&e.pointerId!==d.id)return;
+ if(d.finishing)return;
+ if(d.raf){cancelAnimationFrame(d.raf);d.raf=0}
+ clearTimeout(d.h.t1);if(d.h.t2)clearTimeout(d.h.t2);
+ tabLast=Date.now();
+ if(!d.moved){tabStopDrag(false);render();return}
+ d.finishing=true;
+ const ids=tabOrderFor(d,d.target).map(el=>el.dataset.tab);
+ const rr=d.row.getBoundingClientRect(),pr={x:rr.left+d.pad.offsetLeft,y:rr.top+d.pad.offsetTop};
+ d.b.style.transition='transform .16s cubic-bezier(.2,.75,.25,1)';
+ d.b.style.transform=`translate3d(${pr.x}px,${pr.y}px,0) scale(1)`;
+ setTimeout(()=>{
+  if(tabDrag!==d)return;
+  tabStopDrag(false);
+  tabApplyOrder(ids);
+  render();
+ },170);
 }
 document.addEventListener('pointerup',tabEnd,{passive:true});
 document.addEventListener('pointercancel',e=>{
  if(tabHold&&e.pointerId===tabHold.id)tabCancelHold();
- if(tabDrag&&e.pointerId===tabDrag.id){const h=tabDrag.h;tabStopDrag(false);if(h.t2)clearTimeout(h.t2);render()}
+ if(tabDrag&&e.pointerId===tabDrag.id){const d=tabDrag;if(d.raf){cancelAnimationFrame(d.raf);d.raf=0}clearTimeout(d.h.t1);if(d.h.t2)clearTimeout(d.h.t2);tabStopDrag(false);render()}
 },{passive:true});
 document.addEventListener('click',e=>{if(tabLast&&Date.now()-tabLast<450){if(e.target.closest&&e.target.closest('[data-close]'))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();tabLast=0;return}},true);
 document.addEventListener('click',e=>{
@@ -2382,9 +2456,9 @@ document.addEventListener('click',e=>{
    break}
   case 'delm':{const id=b.closest('[data-m]').dataset.m,m=data.measures.find(x=>x.id===id);modal(t('delMQ'),[],()=>m&&deleteWithUndo([['measures',m]]),t('delBtn'));break}
   case 'editm':{const id=b.closest('[data-m]').dataset.m,m=data.measures.find(x=>x.id===id);if(!m)break;
-   modal(t('editMT'),[{n:'date',l:t('date'),type:'date',v:m.date||iso(),req:true},{n:'chest',l:t('mChest'),v:m.chest||''},{n:'waist',l:t('mWaist'),v:m.waist||''},{n:'hips',l:t('mHips'),v:m.hips||''},{n:'arm',l:t('mArm'),v:m.arm||''}],v=>{
-    m.date=String(v.date).trim();['chest','waist','hips','arm'].forEach(k=>m[k]=String(v[k]||'').trim());persist('measures',m,['date','chest','waist','hips','arm']);
-   },t('save'),{any:true,check:v=>{if(!['chest','waist','hips','arm'].some(k=>String(v[k]||'').trim())){toast(t('fillAll'));return false}}});break}
+   modal(t('editMT'),[{n:'date',l:t('date'),type:'date',v:m.date||iso(),req:true},{n:'chest',l:t('mChest'),v:m.chest||''},{n:'waist',l:t('mWaist'),v:m.waist||''},{n:'hipsL',l:t('mHipsL'),v:m.hipsL??m.hips??''},{n:'hipsR',l:t('mHipsR'),v:m.hipsR??''},{n:'armL',l:t('mArmL'),v:m.armL??m.arm??''},{n:'armR',l:t('mArmR'),v:m.armR??''}],v=>{
+    m.date=String(v.date).trim();['chest','waist','hipsL','hipsR','armL','armR'].forEach(k=>m[k]=String(v[k]||'').trim());persist('measures',m,['date','chest','waist','hipsL','hipsR','armL','armR']);
+   },t('save'),{any:true,check:v=>{if(!['chest','waist','hipsL','hipsR','armL','armR'].some(k=>String(v[k]||'').trim())){toast(t('fillAll'));return false}}});break}
   case 'delw':if(!canEdit())break;modal(t('delWQ',wTitle(w)),[],()=>deleteWithUndo([['workouts',w],...itemsOf(w.id).map(i=>['items',i])]),t('delBtn'));break;
   case 'deli':{if(!canEdit())break;const id=b.closest('[data-i]').dataset.i,it=data.items.find(x=>x.id===id);modal(t('delExQ'),[],()=>it&&deleteWithUndo([['items',it]]),t('delBtn'));break}
   case 'reni':{if(!canEdit())break;const id=b.closest('[data-i]').dataset.i,it=data.items.find(x=>x.id===id);if(!it)break;
@@ -2501,11 +2575,13 @@ document.addEventListener('submit',e=>{
    const f=numOf(v.heightFt),i=numOf(v.heightIn);
    if(f!==null||i!==null){const cm=(f||0)*30.48+(i||0)*2.54;if(cm>=50&&cm<=260)ht=numStr(cm)}
   }else{const n=numOf(v.height);if(n!==null){if(n<50||n>260)return toast(t('badNum'));ht=numStr(n)}}
-  const vals=['chest','waist','hips','arm'].map(k=>String(v[k]||'').trim());
+  const keys=['chest','waist','hipsL','hipsR','armL','armR'];
+  const vals=keys.map(k=>String(v[k]||'').trim());
   if(!date||(!ht&&!vals.some(Boolean)))return toast(t('fillAll'));
   const ex=data.measures.find(m=>m&&!m.kind&&m.date===date);
-  if(ex){Object.assign(ex,{height:ht,chest:vals[0],waist:vals[1],hips:vals[2],arm:vals[3]});persist('measures',ex,['height','chest','waist','hips','arm']);toast(t('saved'));}
-  else{const m={id:uid(),date,weight:'',height:ht,chest:vals[0],waist:vals[1],hips:vals[2],arm:vals[3],created:Date.now()};data.measures.push(m);persist('measures',m);toast(t('added'));}
+  const o={height:ht,chest:vals[0],waist:vals[1],hipsL:vals[2],hipsR:vals[3],armL:vals[4],armR:vals[5]};
+  if(ex){Object.assign(ex,o);persist('measures',ex,['height',...keys]);toast(t('saved'));}
+  else{const m={id:uid(),date,weight:'',...o,created:Date.now()};data.measures.push(m);persist('measures',m);toast(t('added'));}
   render();return;
  }
  if(e.target.dataset.form==='meal'){
@@ -2857,13 +2933,16 @@ document.addEventListener('pointerup',e=>{if(wsw&&e.pointerId===wsw.pid)wswEnd(t
 document.addEventListener('pointercancel',e=>{if(wsw&&e.pointerId===wsw.pid)wswEnd(false)});
 document.addEventListener('click',e=>{if(Date.now()-wswLast<350&&e.target.closest('.nutweek')){e.stopPropagation();e.preventDefault()}},true);
 /* ---------- Свайп вправо з лівого краю: назад ---------- */
-let bsw=null,bswAnim=null,bswRaf=0;
+let bsw=null,bswAnim=null,bswRaf=0,bswLastX=0;
 const bswWrap=()=>document.querySelector('body > .wrap');
-function bswShowPrev(shot){
+function bswPrepPrev(shot){
  const p=document.getElementById('bswPrev');if(!p)return;
- p.innerHTML='';
- if(shot&&shot.nodeType===1){p.appendChild(shot);p.classList.add('on')}
- else p.classList.remove('on');
+ p.classList.remove('on');p.innerHTML='';
+ if(shot&&shot.nodeType===1)p.appendChild(shot);
+}
+function bswShowPrev(){
+ const p=document.getElementById('bswPrev');if(!p)return;
+ p.classList.toggle('on',!!p.firstChild);
 }
 function bswHidePrev(){
  const p=document.getElementById('bswPrev');if(!p)return;
@@ -2880,31 +2959,39 @@ function bswReset(animate){
  if(bswAnim){clearTimeout(bswAnim);bswAnim=null}
  if(bswRaf){cancelAnimationFrame(bswRaf);bswRaf=0}
  if(!animate){bswClear(w);return}
- let cur=w.style.transform;
- if(!cur||cur==='none')cur=`translate3d(0,0,0)`;
- w.style.transition='none';w.style.transform=cur;
- requestAnimationFrame(()=>{
-  w.style.transition='transform .22s cubic-bezier(.22,.7,.28,1)';
+ w.style.transition='none';w.style.transform=`translate3d(${bswLastX.toFixed(1)}px,0,0)`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  w.style.transition='transform .28s cubic-bezier(.22,.75,.22,1)';
   w.style.transform='translate3d(0,0,0)';
-  bswAnim=setTimeout(()=>{bswAnim=null;if(w.isConnected)bswClear(w)},240);
- });
+  bswAnim=setTimeout(()=>{bswAnim=null;if(w.isConnected)bswClear(w)},300);
+ }));
 }
-function bswSlideBack(x){
+function bswSlideBack(x,vx){
  const w=bswWrap();if(!w)return;
  if(bswAnim){clearTimeout(bswAnim);bswAnim=null}
  if(bswRaf){cancelAnimationFrame(bswRaf);bswRaf=0}
  const vw=innerWidth||1,from=Math.max(0,Math.min(vw,+x||0));
- const dur=Math.round(Math.max(150,Math.min(250,170+(1-from/vw)*80)));
+ const rem=Math.max(1,vw-from);
+ const dur=Math.round(Math.max(200,Math.min(340,vx>0.35?rem/Math.max(vx,0.35):rem*0.34)));
  w.style.transition='none';w.style.transform=`translate3d(${from.toFixed(1)}px,0,0)`;
- requestAnimationFrame(()=>{
-  w.style.transition=`transform ${dur}ms cubic-bezier(.32,.72,0,1)`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  w.style.transition=`transform ${dur}ms cubic-bezier(.22,.75,.22,1)`;
   w.style.transform='translate3d(100%,0,0)';
   bswAnim=setTimeout(()=>{
    bswAnim=null;
    navBack();
    bswClear(w);
   },dur+10);
- });
+ }));
+}
+function bswTick(){
+ bswRaf=0;
+ if(!bsw||!bsw.on)return;
+ const w=bswWrap(),d=bsw.tx-bsw.x;
+ if(Math.abs(d)<0.12)bsw.x=bsw.tx;else bsw.x+=d*0.38;
+ bswLastX=bsw.x;
+ if(w)w.style.transform=`translate3d(${bsw.x.toFixed(2)}px,0,0)`;
+ if(Math.abs(bsw.tx-bsw.x)>0.12)bswRaf=requestAnimationFrame(bswTick);
 }
 document.addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'||e.isPrimary===false)return;
@@ -2912,7 +2999,8 @@ document.addEventListener('pointerdown',e=>{
  if(e.clientX>36)return;
  if(e.target.closest('.mealrow,.nutweek,.drum,.ex,.nutwkr'))return;
  if(!(navStack.length||drawerOpen))return;
- bsw={pid:e.pointerId,sx:e.clientX,sy:e.clientY,on:false,x:0,lx:e.clientX,lt:performance.now(),vx:0};
+ bsw={pid:e.pointerId,sx:e.clientX,sy:e.clientY,on:false,x:0,tx:0,lx:e.clientX,lt:performance.now(),vx:0,shown:false};
+ bswPrepPrev((navStack[navStack.length-1]||{}).shot||null);
 });
 document.addEventListener('pointermove',e=>{
  if(!bsw||e.pointerId!==bsw.pid)return;
@@ -2920,39 +3008,38 @@ document.addEventListener('pointermove',e=>{
  const dx=e.clientX-bsw.sx,dy=e.clientY-bsw.sy;
  if(!bsw.on){
   if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
-  if(dx<=8||Math.abs(dy)>Math.abs(dx)){bsw=null;return}
+  if(dx<=8||Math.abs(dy)>Math.abs(dx)){bsw=null;bswHidePrev();return}
   bsw.on=true;bsw.lx=e.clientX;bsw.lt=performance.now();bsw.vx=0;
   document.body.classList.add('bswiping');
-  const w=bswWrap();if(w){w.style.transition='none';w.style.willChange='transform'}
+  const w=bswWrap();if(w){w.style.transition='none';w.style.willChange='transform';w.style.transform='translate3d(0,0,0)'}
+  if(!drawerOpen)bswShowPrev();
  }
  if(e.cancelable)e.preventDefault();
  const now=performance.now(),dt=now-bsw.lt;
- if(dt>0){bsw.vx=(e.clientX-bsw.lx)/dt;bsw.lx=e.clientX;bsw.lt=now}
+ if(dt>0){const inst=(e.clientX-bsw.lx)/dt;bsw.vx=bsw.vx*0.65+inst*0.35;bsw.lx=e.clientX;bsw.lt=now}
  if(drawerOpen)return;
- if(!bsw.shown){bsw.shown=true;bswShowPrev((navStack[navStack.length-1]||{}).shot||null)}
  const lim=(innerWidth||360)*.62;
  let x=Math.max(0,Math.min(dx,lim));
  if(dx>lim)x=lim+(dx-lim)*.12;
- bsw.x=x;
- if(!bswRaf)bswRaf=requestAnimationFrame(()=>{
-  bswRaf=0;const w=bswWrap();
-  if(w&&bsw&&bsw.on)w.style.transform=`translate3d(${bsw.x.toFixed(1)}px,0,0)`;
- });
+ bsw.tx=x;
+ if(!bswRaf)bswRaf=requestAnimationFrame(bswTick);
 });
 document.addEventListener('pointerup',e=>{
  if(!bsw||e.pointerId!==bsw.pid)return;
  const s=bsw;bsw=null;
- if(!s.on)return;
+ if(!s.on){bswHidePrev();return}
+ if(bswRaf){cancelAnimationFrame(bswRaf);bswRaf=0}
  const dx=e.clientX-s.sx,dy=e.clientY-s.sy;
- const fling=(s.vx>0.45||e.clientX-s.lx>0.45)&&dx>28;
+ const fling=(s.vx>0.35)&&dx>24;
  const thr=Math.max(64,Math.min(110,(innerWidth||360)*.18));
+ bswLastX=s.x;
  if((dx>=thr||fling)&&Math.abs(dy)<Math.max(70,dx*.85)&&(navStack.length||drawerOpen)){
   if(drawerOpen){bswReset(true);navBack();return}
-  bswSlideBack(s.x||dx);
+  bswSlideBack(s.x,s.vx);
  }else bswReset(true);
 });
 document.addEventListener('pointercancel',e=>{
- if(bsw&&e.pointerId===bsw.pid){bsw=null;bswReset(true)}
+ if(bsw&&e.pointerId===bsw.pid){bswLastX=bsw.x;bsw=null;bswReset(true)}
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){close();setDrawer(false);return}
