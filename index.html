@@ -6,7 +6,7 @@
 :root{--bg:#070b1a;--card:#0d1428;--card2:#152041;--line:#1e2a52;--text:#e8eeff;--muted:#8f9fce;--cyan:#22e4ff;--violet:#8b6cff;--green:#38f5a4;--red:#ff5c8a;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--text);line-height:1.45;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;background:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent),var(--bg);background-color:var(--bg);background-attachment:fixed}
-.wrap{max-width:1000px;margin:auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 16px;align-items:start;margin-bottom:16px}
 .burger{width:44px;height:44px;min-height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
 .burger span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}
@@ -223,8 +223,9 @@ body.coach .nutsect[data-kind="snack"] .nutemj{color:#7fe8a8}
 .nutedit .ic{width:15px;height:15px}
 .meal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;border-top:1px solid var(--line);padding:8px 0;font-size:14px}
 .meal .mname{font-weight:600;overflow-wrap:anywhere;min-width:0}
-.meal .mnut{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;margin-left:auto;text-align:right}
-.meal button{min-height:34px;padding:4px 10px}
+.meal .mnut{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;text-align:left}
+.meal .mfood{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+.meal button{flex:none;min-height:34px;padding:4px 10px}
 .meal button .ic{width:15px;height:15px}
 .mwrap{position:relative;overflow:hidden;border-top:1px solid var(--line);background:var(--card)}
 .mealrow{position:relative;border-top:0;touch-action:pan-y;transition:transform .2s cubic-bezier(.2,.7,.3,1);background:var(--card);will-change:transform}
@@ -532,8 +533,12 @@ body.coach .ring .pg{display:block;stroke:#ffb347;stroke-width:7;opacity:.78;str
 @keyframes livepulse{0%,100%{opacity:1}50%{opacity:.55}}
 .wrap{touch-action:pan-y pinch-zoom}
 .wrap input,.wrap textarea,.wrap select{touch-action:pan-y pinch-zoom}
-body.bswiping{-webkit-user-select:none;user-select:none}
-body.bswiping .wrap{will-change:transform;box-shadow:-16px 0 30px #000c,0 0 0 1px #ffffff12;border-radius:0 18px 18px 0}
+body.bswiping{overflow-x:hidden;-webkit-user-select:none;user-select:none}
+body.bswiping > .wrap{will-change:transform;box-shadow:-16px 0 30px #000c,0 0 0 1px #ffffff12;border-radius:0 18px 18px 0}
+#bswPrev{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none;background:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent),var(--bg);background-attachment:fixed}
+#bswPrev.on{display:block}
+#bswPrev .wrap{transform-origin:0 0;pointer-events:none}
+#pwRules{display:flex;flex-direction:column;gap:2px;line-height:1.35}
 .homewrap > *{animation:homeUp .34s cubic-bezier(.2,.7,.3,1) both}
 .homewrap > :nth-child(2){animation-delay:.04s}
 .homewrap > :nth-child(3){animation-delay:.08s}
@@ -582,6 +587,7 @@ body.coach .hrow2:hover{border-color:#ffb347;box-shadow:0 0 11px #ffb34740}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 </style>
+<div id="bswPrev" aria-hidden="true"></div>
 <div class="wrap">
   <header class="top">
     <span id="conn" class="conn" role="status"></span>
@@ -1149,14 +1155,29 @@ function workoutHTML(w){
   <button class="primary">${t('add')}</button>
   <label class="sstog"><input type="checkbox" id="ss-${id}" name="ss">${t('superset')}</label>
      <input type="text" class="second" id="n2-${id}" name="n2" list="dl-${id}" placeholder="${esc(t('secondPh'))}" maxlength="100" autocomplete="off" hidden>
-   <div class="second accslot"></div>
+
   </form>
   <datalist id="dl-${id}">${exForTab(w.tab).map(e=>`<option value="${esc(exName(e))}">`).join('')}</datalist>
  </article>`;
 }
 const empty=x=>`<div class="card empty">${x}</div>`;
 const titleText=()=>role==='coach'?(lang==='en'?'Trainer diary':'Щоденник тренера'):(lang==='en'?'Training Programs':'Щоденник тренувань');
-const navSnap=()=>({view,viewUid,tab,csub});
+function navShot(){
+ const w=document.querySelector('body > .wrap');if(!w)return null;
+ try{
+  const sy=window.scrollY||0,c=w.cloneNode(true);
+  const m=c.querySelector('#main');if(m)m.style.marginTop='14px';
+  const wn=c.querySelector('#warn');if(wn)wn.style.display='none';
+  c.querySelectorAll('script').forEach(n=>n.remove());
+  c.querySelectorAll('.tourhl').forEach(n=>n.classList.remove('tourhl'));
+  c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  c.querySelectorAll('.top').forEach(t=>{t.style.transform=`translate3d(0,${sy}px,0)`});
+  c.style.transform=`translate3d(0,${-sy}px,0)`;
+  c.style.pointerEvents='none';
+  return c;
+ }catch(e){return null}
+}
+const navSnap=()=>({view,viewUid,tab,csub,shot:navShot()});
 function navPush(){navStack.push(navSnap())}
 function navBack(){
  if(drawerOpen){setDrawer(false);return true}
@@ -1350,7 +1371,7 @@ function homeHTML(){
   <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico ${FCLS[ic]||''}">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
 </div>`;
 }
-const APP_VER='6';
+const APP_VER='7';
 function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
@@ -1731,16 +1752,6 @@ function mmOpen(i){
  m.querySelector('button').focus({preventScroll:true});
 }
 
-function syncAddAcc(inp){
- const slot=inp.closest('.add').querySelector('.accslot');if(!slot)return;
- const old=(slot.querySelector('[data-f="acc"]')||{}).value||'',name=inp.value.trim(),e=libOf(name);
- if(!name){slot.innerHTML='';return}
- const lb=accLabel(name);
- if(e&&typeof e[5]==='string')slot.innerHTML=`<label>${esc(lb)}<input data-f="acc" value="${esc(old||libPos(e))}" placeholder="${esc(t('accPh'))}" maxlength="100"></label>`;
- else if(e&&Array.isArray(e[5])&&e[5].length)slot.innerHTML=`<label>${esc(lb)}<select data-f="acc">${accOpts(e,old)}</select></label>`;
- else slot.innerHTML=`<label>${esc(lb)}<input data-f="acc" value="${esc(old)}" placeholder="${esc(t('accPh'))}" maxlength="100"></label>`;
-}
-
 /* ---------- Харчування ---------- */
 const rnd1=v=>Math.round(v*10)/10;
 const NUTSEC=[['breakfast','mealBreakfast'],['lunch','mealLunch'],['dinner','mealDinner']];
@@ -2020,7 +2031,7 @@ function nutritionHTML(){
   ${list.map(m=>`<div class="mwrap" data-meal="${esc(m.id)}"><div class="msacts"><button type="button" class="msact medit" data-a="editmeal" title="${esc(t('editMealT'))}" aria-label="${esc(t('editMealT'))}">${svgI('pen')}<span>${esc(t('editBtn'))}</span></button><button type="button" class="msact mdel" data-a="delmeal" data-id="${esc(m.id)}" aria-label="${esc(t('delMealQ'))}">${svgI('trash')}<span>${esc(t('delBtn'))}</span></button></div><div class="meal mealrow"><span class="mname">${esc(mealName(m))} · ${esc(qtyTxt(m.grams))} ${t(nutUnit(m.unit))}</span><span class="mnut">${nutLine(m)}</span></div></div>`).join('')}</article>`;
  }
  h+=`</div>`;
- if(data.foods.length)h+=`<div class="card"><h2>${t('ownFoodsT')}</h2>${data.foods.map(x=>`<div class="meal"><span class="mname">${esc(x.name)}</span><span class="mnut">${t('foodHint',+x.kcal||0,+x.prot||0,+x.fat||0,+x.carb||0)}</span><button data-a="editfood" data-id="${esc(x.id)}" title="${esc(t('editFoodT'))}" aria-label="${esc(t('editFoodT'))}">${svgI('pen')}</button><button class="danger" data-a="delfood" data-id="${esc(x.id)}" title="${esc(t('delFoodQ',x.name))}" aria-label="${esc(t('delFoodQ',x.name))}">${svgI('trash')}</button></div>`).join('')}</div>`;
+ if(data.foods.length)h+=`<div class="card"><h2>${t('ownFoodsT')}</h2>  ${data.foods.map(x=>`<div class="meal"><div class="mfood"><span class="mname">${esc(x.name)}</span><span class="mnut">${t('foodHint',+x.kcal||0,+x.prot||0,+x.fat||0,+x.carb||0)}</span></div><button data-a="editfood" data-id="${esc(x.id)}" title="${esc(t('editFoodT'))}" aria-label="${esc(t('editFoodT'))}">${svgI('pen')}</button><button class="danger" data-a="delfood" data-id="${esc(x.id)}" title="${esc(t('delFoodQ',x.name))}" aria-label="${esc(t('delFoodQ',x.name))}">${svgI('trash')}</button></div>`).join('')}</div>`;
  const pctOf=k=>(k==='kcal'?sum.kcal/norm.kcal*100:(sum[k]||0)/(norm[k]||1)*100);
  const bw=bodyWeight(),wml=Math.max(0,+water[nutDay]||0);
  const gline=goal&&gn?`<p class="muted" style="margin-top:4px">${esc(t('goalNow',t(GOALS[goal.goal][0]),goal.target?fmtW(goal.target):'—',wUnitTxt()))}</p>`:'';
@@ -2393,7 +2404,7 @@ document.addEventListener('input',e=>{
  if(el.id==='q'){query=el.value;$('#lib').innerHTML=libHTML();return}
  if(el.name==='food'||el.name==='piece'){nutHint(el.form);return}
  if(el.dataset.free!==undefined){posFree[el.dataset.free]=el.value;return}
- if(el.closest('.add')){if(el.name==='n1')syncAddAcc(el);return}
+ if(el.closest('.add'))return
  const f=el.dataset.f;if(!f||f==='done')return;
  if(f==='log'){
   const lie=el.closest('[data-i]'),li=lie&&data.items.find(x=>x.id===lie.dataset.i);if(!li)return;
@@ -2711,11 +2722,22 @@ document.addEventListener('pointercancel',e=>{if(wsw&&e.pointerId===wsw.pid)wswE
 document.addEventListener('click',e=>{if(Date.now()-wswLast<350&&e.target.closest('.nutweek')){e.stopPropagation();e.preventDefault()}},true);
 /* ---------- Свайп вправо з лівого краю: назад ---------- */
 let bsw=null,bswAnim=null,bswRaf=0;
-const bswWrap=()=>document.querySelector('.wrap');
+const bswWrap=()=>document.querySelector('body > .wrap');
+function bswShowPrev(shot){
+ const p=document.getElementById('bswPrev');if(!p)return;
+ p.innerHTML='';
+ if(shot&&shot.nodeType===1){p.appendChild(shot);p.classList.add('on')}
+ else p.classList.remove('on');
+}
+function bswHidePrev(){
+ const p=document.getElementById('bswPrev');if(!p)return;
+ p.classList.remove('on');p.innerHTML='';
+}
 function bswClear(w){
  if(!w)return;
  w.style.transition='';w.style.transform='';w.style.opacity='';w.style.willChange='';
  document.body.classList.remove('bswiping');
+ bswHidePrev();
 }
 function bswReset(animate){
  const w=bswWrap();if(!w)return;
@@ -2771,6 +2793,7 @@ document.addEventListener('pointermove',e=>{
  const now=performance.now(),dt=now-bsw.lt;
  if(dt>0){bsw.vx=(e.clientX-bsw.lx)/dt;bsw.lx=e.clientX;bsw.lt=now}
  if(drawerOpen)return;
+ if(!bsw.shown){bsw.shown=true;bswShowPrev((navStack[navStack.length-1]||{}).shot||null)}
  const lim=(innerWidth||360)*.62;
  let x=Math.max(0,Math.min(dx,lim));
  if(dx>lim)x=lim+(dx-lim)*.12;
@@ -2846,7 +2869,7 @@ render=function(){
  $('#main').innerHTML=`<form id="login" class="card"><h2>${t('loginT')}</h2>
   <label>${t('email')}<input id="em" type="email" autocomplete="username" required></label>
   <label style="margin-top:10px">${t('pass')}<span class="pwf"><input id="pw" type="password" autocomplete="current-password" required><button class="cpbtn" type="button" id="pwEye" aria-label="${esc(t('showPass'))}" title="${esc(t('showPass'))}">${svgI('eye')}</button></span></label>
-  <p id="pwRules" class="muted" style="margin:4px 0 0;font-size:12px">${esc(t('passRules'))}</p>
+  <p id="pwRules" class="muted" style="margin:4px 0 0;font-size:12px">${t('passRules').split('; ').map(r=>`<span>${esc(r)}</span>`).join('')}</p>
   <p id="pwHint" class="muted" style="margin:4px 0 0;font-size:12px" aria-live="polite" hidden>${t('passShort')}</p>
   <p id="lerr" class="muted" style="margin:10px 0"></p><div class="row"><button class="primary">${t('signIn')}</button><button type="button" id="bReg">${t('signUp')}</button><button type="button" id="bForgot">${t('forgot')}</button></div><p class="muted" style="margin-top:8px">${t('regHint')}</p></form>`;
 };
