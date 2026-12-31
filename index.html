@@ -1,5 +1,38 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b1a"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><style>[hidden]{display:none!important}</style></head><body>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b1a"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><style>[hidden]{display:none!important}/* ---- Кольори режимів: користувач (зелений) і плюс (фіолетовий) ---- */
+body.user{--cyan:#39e58c;--violet:#a6f05b;--line:#1d4a36;--card:#0b1a13;--card2:#12261b;--text:#eafff3;--muted:#9bc9b1}
+body.plus{--cyan:#b388ff;--violet:#e77bff;--line:#3d2a63;--card:#130d24;--card2:#1d1435;--text:#f4ecff;--muted:#b9a6dc}
+body.user{background-color:#06150d;background-image:radial-gradient(900px 500px at 10% -10%,#1c7a4d66,transparent),radial-gradient(700px 500px at 100% 0,#2a8f5a44,transparent)}
+body.plus{background-color:#0b0618;background-image:radial-gradient(900px 500px at 10% -10%,#4b2a8a66,transparent),radial-gradient(700px 500px at 100% 0,#6a3fa844,transparent)}
+body.user .primary{background:linear-gradient(90deg,#1f9d61,#2f8f4a)}
+body.plus .primary{background:linear-gradient(90deg,#6b3fd4,#a34ae0)}
+body.user #drawer{background:linear-gradient(160deg,#0b1a13,#06150d)}
+body.plus #drawer{background:linear-gradient(160deg,#130d24,#0b0618)}
+body.user .eic{filter:drop-shadow(0 0 2px #39e58ccc) drop-shadow(0 0 6px #39e58c66)}
+body.plus .eic{filter:drop-shadow(0 0 2px #b388ffcc) drop-shadow(0 0 6px #b388ff66)}
+body.user .eic.home,body.user .eic.bolt{color:#39e58c;filter:drop-shadow(0 0 2px #39e58cdd) drop-shadow(0 0 6px #39e58c77)}
+body.plus .eic.home,body.plus .eic.bolt{color:#b388ff;filter:drop-shadow(0 0 2px #b388ffdd) drop-shadow(0 0 6px #b388ff77)}
+body.user .ring .pr{stroke:#39e58c;filter:drop-shadow(0 0 3px #39e58c) drop-shadow(0 0 8px #39e58caa)}
+body.plus .ring .pr{stroke:#b388ff;filter:drop-shadow(0 0 3px #b388ff) drop-shadow(0 0 8px #b388ffaa)}
+body.user .ring .pg{display:block;stroke:#39e58c;stroke-width:7;opacity:.78;stroke-linecap:round;filter:url(#rglow)}
+body.plus .ring .pg{display:block;stroke:#b388ff;stroke-width:7;opacity:.78;stroke-linecap:round;filter:url(#rglow)}
+body.user .on,body.plus .on{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 6px color-mix(in srgb,var(--cyan) 36%,transparent)}
+body.user .avchips button.on,body.plus .avchips button.on{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px color-mix(in srgb,var(--cyan) 36%,transparent)}
+body.user .calday.sel,body.plus .calday.sel{background:var(--cyan);border-color:var(--cyan);color:#03121a;box-shadow:0 0 10px color-mix(in srgb,var(--cyan) 42%,transparent)}
+body.user .calbtn,body.plus .calbtn{border-color:color-mix(in srgb,var(--cyan) 47%,transparent)}
+body.user .backbtn,body.plus .backbtn{border-color:var(--cyan);color:var(--text);background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--cyan) 26%,transparent),var(--card2) 72%);box-shadow:0 0 6px color-mix(in srgb,var(--cyan) 34%,transparent),inset 0 0 5px color-mix(in srgb,var(--cyan) 18%,transparent)}
+body.user button:active,body.plus button:active{border-color:var(--cyan);box-shadow:0 0 12px color-mix(in srgb,var(--cyan) 47%,transparent)}
+body.user .primary:active,body.plus .primary:active{box-shadow:0 0 18px color-mix(in srgb,var(--cyan) 60%,transparent)}
+/* ---- Перетягування групи мʼязів ---- */
+.tabrow{position:relative}
+.tabrow button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.tabrow button.tdrag{position:fixed;z-index:80;margin:0;pointer-events:none;transform:scale(1.06);border-color:var(--cyan);box-shadow:0 0 16px color-mix(in srgb,var(--cyan) 55%,transparent);opacity:.96;will-change:left,top}
+.tabpad{flex:0 0 auto;border-radius:12px;border:1px dashed color-mix(in srgb,var(--cyan) 55%,transparent);background:color-mix(in srgb,var(--cyan) 8%,transparent)}
+body.tablock{user-select:none;-webkit-user-select:none}
+.sheetbtns{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.sheetbtns button{width:100%;justify-content:center}
+</style>
+</head><body>
 <title>Щоденник тренувань</title>
 <meta name="description" content="Темний неоновий щоденник тренувань: план на день, вкладки груп м'язів, довідник вправ на тренажерах, суперсети, нумерація вправ. Тренер і клієнт редагують разом наживо. Українська та англійська мови. Workout log, gym tracker, training planner.">
 <style>
@@ -282,9 +315,11 @@ body.lock{overflow:hidden}
 #drawer .pill{font-size:13px;align-self:flex-start}
 @media (max-width:640px){
  .top{position:sticky;top:0;z-index:4;background:transparent;padding:8px 0;margin:-8px 0 6px}
- .top::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(0px - max(16px,env(safe-area-inset-left,0px)));right:calc(0px - max(16px,env(safe-area-inset-right,0px)));background-color:var(--bg);background-image:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent);background-attachment:fixed;pointer-events:none;opacity:0;transition:opacity .25s ease}
+ .top::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(0px - max(16px,env(safe-area-inset-left,0px)));right:calc(0px - max(16px,env(safe-area-inset-right,0px)));background-color:var(--bg);background-image:radial-gradient(900px 500px at 10% -10%,#1b2a6b66,transparent),radial-gradient(700px 500px at 100% 0,#3b1d7a55,transparent);pointer-events:none;opacity:0;transition:opacity .25s ease}
  .top.sc::before{opacity:1}
  body.coach .top::before{background-color:#0c0903;background-image:radial-gradient(900px 500px at 10% -10%,#7a4b1666,transparent),radial-gradient(700px 500px at 100% 0,#6e2f1d55,transparent)}
+ body.user .top::before{background-color:#06150d;background-image:radial-gradient(900px 500px at 10% -10%,#1c7a4d66,transparent),radial-gradient(700px 500px at 100% 0,#2a8f5a44,transparent)}
+ body.plus .top::before{background-color:#0b0618;background-image:radial-gradient(900px 500px at 10% -10%,#4b2a8a66,transparent),radial-gradient(700px 500px at 100% 0,#6a3fa844,transparent)}
  .top .muted{display:none}
  .top h1{font-size:18px}
  input,select,textarea,.setlog input{font-size:16px}
@@ -813,9 +848,14 @@ const iso=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return `${d.ge
 const loc=()=>lang==='en'?'en-GB':'uk-UA';
 const nice=d=>new Date(d+'T12:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'long',year:'numeric'});
 const stamp=x=>new Date(x).toLocaleString(loc(),{dateStyle:'short',timeStyle:'short'});
-const tabName=x=>{if(!x)return '';if(x.custom)return x.name;if(role==='coach'&&CTAB[x.id])return x.id==='legs'&&csub==='gym'?(lang==='en'?'Legs #1':'Ноги №1'):CTAB[x.id][lang==='en'?1:0];return TABNAME[x.id]?TABNAME[x.id][lang==='en'?1:0]:x.name};
+const tabName=x=>{if(!x)return '';if(x.custom)return x.name;if(mode==='client'&&x.id==='legs'&&String(myEmail||'').toLowerCase()==='milapaliy@gmail.com')return lang==='en'?'Legs':'Ноги';if(role==='coach'&&CTAB[x.id])return x.id==='legs'&&csub==='gym'?(lang==='en'?'Legs #1':'Ноги №1'):CTAB[x.id][lang==='en'?1:0];return TABNAME[x.id]?TABNAME[x.id][lang==='en'?1:0]:x.name};
 const seededTabs=()=>role!=='coach'&&!data.workouts.length&&!data.items.length&&!data.measures.length&&!data.meals.length;
-const visibleTabs=()=>role==='coach'?data.tabs.filter(x=>x.custom||CSUB[csub].includes(x.id)):(seededTabs()?data.tabs.filter(x=>x.custom||!DEFTABS.includes(x.id)):data.tabs);
+const visibleTabs=()=>{
+ const ownerHome=role==='coach'&&mode==='trainer'&&isOwner()&&csub==='home';
+ if(ownerHome&&!data.tabs.some(x=>x.id==='legs2')){const x={id:'legs2',name:'Ноги №2',custom:false,order:3};data.tabs.push(x);sortTabs();persist('tabs',x)}
+ if(role==='coach'){const ids=ownerHome?[...CSUB[csub],'legs2']:CSUB[csub];return data.tabs.filter(x=>x.custom||ids.includes(x.id))}
+ return seededTabs()?data.tabs.filter(x=>x.custom||!DEFTABS.includes(x.id)):data.tabs;
+};
 const inSub=w=>role!=='coach'||(w.sub||'gym')===csub;
 const subCount=id=>data.workouts.filter(w=>w.tab===id&&inSub(w)).length;
 const exName=e=>(lang==='en'&&EN[e[1]])||e[1];
@@ -1371,7 +1411,7 @@ function homeHTML(){
   <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico ${FCLS[ic]||''}">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
 </div>`;
 }
-const APP_VER='7';
+const APP_VER='8';
 function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
@@ -1475,9 +1515,21 @@ function profileHTML(){
  </div></div>`;
 }
 const subHTML=()=>`<div class="card"><h2>${esc(t('subT'))}</h2><p class="muted">${esc(t('subHint'))}</p></div>${modeCards()}`;
+let curTheme='';
+const THEME_BG={trainer:'#0c0903',user:'#06150d',plus:'#0b0618',client:'#070b1a'};
+function themeName(){return role==='coach'?'trainer':(mode==='user'?'user':(mode==='plus'?'plus':'client'))}
+function syncTheme(){
+ const th=themeName(),prev=curTheme;curTheme=th;
+ document.body.classList.toggle('coach',th==='trainer');
+ document.body.classList.toggle('user',th==='user');
+ document.body.classList.toggle('plus',th==='plus');
+ document.documentElement.style.backgroundColor=THEME_BG[th];
+ const mt=document.querySelector('meta[name="theme-color"]');if(mt&&mt.getAttribute('content')!==THEME_BG[th])mt.setAttribute('content',THEME_BG[th]);
+ if(prev&&prev!==th){document.body.style.backgroundImage='none';void document.body.offsetHeight;document.body.style.backgroundImage=''}
+}
 function render(){
  document.documentElement.lang=lang;
- document.body.classList.toggle('coach',role==='coach');
+ syncTheme();
  if(!canView(view))view='tabs';
  const bm=$('#bMenu');if(bm){bm.hidden=false;bm.setAttribute('aria-label',lang==='en'?'Menu':'Меню')}
  $('#h1').innerHTML='';
@@ -1500,7 +1552,7 @@ function render(){
   const cur=T(tab);
   const list=data.workouts.filter(w=>w.tab===tab&&inSub(w)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
   if(role==='coach')h=`<div class="row csub">${[['gym','cGym'],['home','cHome']].map(([v,k])=>`<button data-csub="${v}" class="${csub===v?'on':''}"><span class="hico">${icoI(v)}</span>${esc(navTxt(k))}</button>`).join('')}</div>`;
-  h+=`<div class="row" style="margin-top:10px">${tabs.map(x=>`<button data-tab="${esc(x.id)}" class="${x.id===tab?'on':''}">${esc(tabName(x))} <span class="muted">${subCount(x.id)}</span></button>`).join('')}${mode!=='client'?`<button data-a="newtab">${t('ownTab')}</button>`:''}</div>`;
+  h+=`<div class="row tabrow" style="margin-top:10px">${tabs.map(x=>`<button data-tab="${esc(x.id)}" class="${x.id===tab?'on':''}">${esc(tabName(x))} <span class="muted">${subCount(x.id)}</span></button>`).join('')}${mode!=='client'?`<button data-a="newtab">${t('ownTab')}</button>`:''}</div>`;
   if(cur){
    if(mode!=='client')h+=`<div class="row" style="margin-top:12px"><button class="primary" data-a="new">${t('newW')}</button>${cur.custom?`<button data-a="rentab">${emImg('edit')}${esc(navTxt('renTab'))}</button><button class="danger" data-a="deltab">${emImg('trash')}${esc(navTxt('delTab'))}</button>`:''}</div>`;
    h+=list.map(workoutHTML).join('')||empty(t('noInTab'));
@@ -2127,8 +2179,7 @@ function addItem(w,name,name2,acc){const it=newItem(w.id,name,name2);it.acc=acc|
 function setRole(r){
  const changed=r!==role;
  if(changed){role=r;try{localStorage.setItem(LK+'.role',r)}catch(e){}}
- document.body.classList.toggle('coach',role==='coach');
- if(changed){document.body.style.backgroundImage='none';void document.body.offsetHeight;document.body.style.backgroundImage=''}
+ syncTheme();
 }
 let baseRole=role;
 function joinModal(){
@@ -2185,9 +2236,94 @@ function switchData(uid){
 }
 
 /* ---------- Події ---------- */
-const vib=ms=>{try{if(navigator.vibrate)navigator.vibrate(ms)}catch(x){}};
+let hapEl=null;try{hapEl=document.createElement('input');hapEl.type='checkbox';hapEl.setAttribute('switch','');hapEl.setAttribute('aria-hidden','true');hapEl.tabIndex=-1;hapEl.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';hapEl.addEventListener('focus',()=>{try{hapEl.blur()}catch(x){}});hapEl.addEventListener('click',e=>e.stopPropagation());document.body.appendChild(hapEl)}catch(x){}
+const vib=ms=>{let done=false;try{if(navigator.vibrate){navigator.vibrate(ms);done=true}}catch(x){}if(done)return;try{if(hapEl)hapEl.click()}catch(x){}};
 let lastVib=0;
 document.addEventListener('pointerdown',e=>{if(!e.target||!e.target.closest||!e.target.closest('button'))return;const n=Date.now();if(n-lastVib<40)return;lastVib=n;vib(20)},{passive:true});
+let tabHold=null,tabDrag=null,tabLast=0;
+function tabSheet(id){
+ const x=T(id);if(!x||!x.custom||mode==='client')return;
+ const m=$('#modal');
+ m.innerHTML=`<form role="dialog" aria-modal="true" aria-label="${esc(tabName(x))}"><h2>${esc(tabName(x))}</h2><div class="sheetbtns"><button type="button" data-a="rentab" data-t="${esc(x.id)}">${emImg('edit')}${esc(navTxt('renTab'))}</button><button type="button" class="danger" data-a="deltab" data-t="${esc(x.id)}">${emImg('trash')}${esc(navTxt('delTab'))}</button><button type="button" data-close>${t('cancel')}</button></div></form>`;
+ modalPrev=document.activeElement;m.classList.add('open');
+}
+function tabCancelHold(){if(tabHold){clearTimeout(tabHold.t1);clearTimeout(tabHold.t2);tabHold=null}}
+function tabStopDrag(commit){
+ if(!tabDrag)return [];
+ const d=tabDrag;let ids=[];
+ if(commit)ids=[...d.row.children].map(el=>el===d.pad?d.b.dataset.tab:(el!==d.b&&el.matches&&el.matches('button[data-tab]')?el.dataset.tab:null)).filter(Boolean);
+ d.pad.remove();d.b.classList.remove('tdrag');d.b.removeAttribute('style');document.body.classList.remove('tablock');tabDrag=null;
+ return ids;
+}
+function tabStartDrag(h){
+ if(!h.b.isConnected||mode==='user')return;
+ const r=h.b.getBoundingClientRect(),row=h.b.parentNode;
+ const pad=document.createElement('div');pad.className='tabpad';pad.style.width=r.width+'px';pad.style.height=r.height+'px';
+ row.insertBefore(pad,h.b);
+ h.b.classList.add('tdrag');h.b.style.width=r.width+'px';h.b.style.height=r.height+'px';h.b.style.left=r.left+'px';h.b.style.top=r.top+'px';
+ document.body.classList.add('tablock');
+ tabDrag={b:h.b,pad,row,h,id:h.id,sx:h.sx,sy:h.sy,left:r.left,top:r.top,moved:false};
+ tabHold=null;
+ vib(15);
+}
+function tabApplyOrder(ids){
+ if(!ids.length)return;
+ const full=data.tabs.slice().sort((a,b)=>(a.order??0)-(b.order??0)||String(a.id).localeCompare(String(b.id)));
+ const set=new Set(ids),slots=full.map((x,i)=>set.has(x.id)?i:-1).filter(i=>i>=0),items=ids.map(id=>full.find(x=>x.id===id)).filter(Boolean);
+ if(items.length!==slots.length)return;
+ const next=full.slice();items.forEach((x,j)=>{next[slots[j]]=x});
+ const ch=[];next.forEach((x,i)=>{if(x.order!==i){x.order=i;ch.push(x)}});
+ sortTabs();
+ if(!ch.length)return;
+ if(!db){save();return}
+ ch.forEach(x=>persist('tabs',x,['order']));
+}
+document.addEventListener('pointerdown',e=>{
+ if(view!=='tabs'||(e.pointerType==='mouse'&&e.button!==0))return;
+ const b=e.target.closest&&e.target.closest('.tabrow button[data-tab]');
+ if(!b||!b.closest('#main'))return;
+ const x=T(b.dataset.tab),canDrag=mode!=='user',canSheet=!!(x&&x.custom&&mode!=='client');
+ if(!canDrag&&!canSheet)return;
+ tabCancelHold();
+ const h={b,x,id:e.pointerId,sx:e.clientX,sy:e.clientY,t1:null,t2:null,moved:false};
+ if(canDrag)h.t1=setTimeout(()=>{if(tabHold===h&&!tabDrag)tabStartDrag(h)},1000);
+ if(canSheet)h.t2=setTimeout(()=>{
+  if(!tabHold&&tabDrag&&tabDrag.h===h&&!tabDrag.moved){tabStopDrag(false);tabLast=Date.now();render();tabSheet(x.id);return}
+  if(tabHold!==h)return;
+  tabCancelHold();tabLast=Date.now();vib(15);tabSheet(x.id);
+ },2000);
+ tabHold=h;
+},{passive:true});
+document.addEventListener('pointermove',e=>{
+ if(tabHold&&e.pointerId===tabHold.id&&!tabDrag){if(Math.hypot(e.clientX-tabHold.sx,e.clientY-tabHold.sy)>10)tabCancelHold();return}
+ if(!tabDrag||e.pointerId!==tabDrag.id)return;
+ e.preventDefault();
+ if(!tabDrag.moved&&Math.hypot(e.clientX-tabDrag.sx,e.clientY-tabDrag.sy)>5){tabDrag.moved=true;if(tabDrag.h.t2)clearTimeout(tabDrag.h.t2)}
+ tabDrag.b.style.left=(tabDrag.left+e.clientX-tabDrag.sx)+'px';
+ tabDrag.b.style.top=(tabDrag.top+e.clientY-tabDrag.sy)+'px';
+ const {row,b,pad}=tabDrag;let ref=null;
+ for(const s of row.querySelectorAll('button[data-tab]')){if(s===b)continue;const r=s.getBoundingClientRect();const aft=(e.clientY>r.bottom-1)||(e.clientY>=r.top&&e.clientY<=r.bottom&&e.clientX>r.left+r.width/2);if(!aft){ref=s;break}}
+ if(ref)row.insertBefore(pad,ref);else{const nb=row.querySelector('[data-a="newtab"]');if(nb)row.insertBefore(pad,nb);else row.appendChild(pad)}
+},{passive:false});
+document.addEventListener('touchmove',e=>{if(tabDrag)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.tabrow'))e.preventDefault()});
+function tabEnd(e){
+ if(e&&e.pointerType==='mouse'&&e.button!==0)return;
+ if(tabHold){if(e&&e.pointerId!==undefined&&e.pointerId!==tabHold.id)return;tabCancelHold()}
+ if(!tabDrag)return;
+ if(e&&e.pointerId!==tabDrag.id)return;
+ const h=tabDrag.h;tabLast=Date.now();
+ const ids=tabStopDrag(true);
+ clearTimeout(h.t1);if(h.t2)clearTimeout(h.t2);
+ tabApplyOrder(ids);
+ render();
+}
+document.addEventListener('pointerup',tabEnd,{passive:true});
+document.addEventListener('pointercancel',e=>{
+ if(tabHold&&e.pointerId===tabHold.id)tabCancelHold();
+ if(tabDrag&&e.pointerId===tabDrag.id){const h=tabDrag.h;tabStopDrag(false);if(h.t2)clearTimeout(h.t2);render()}
+},{passive:true});
+document.addEventListener('click',e=>{if(tabLast&&Date.now()-tabLast<450){if(e.target.closest&&e.target.closest('[data-close]'))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();tabLast=0;return}},true);
 document.addEventListener('click',e=>{
  if(e.target.id==='scrim'){setDrawer(false);return}
  if(e.target.id==='tourNext'){tourNext();return}
@@ -2255,9 +2391,9 @@ document.addEventListener('click',e=>{
    const fs=[{n:'name',l:t('exNameL'),v:it.name}];if(it.ss)fs.push({n:'name2',l:t('exName2L'),v:it.name2||''});
    modal(t('renEx'),fs,v=>{it.name=v.name.trim();if(it.ss)it.name2=v.name2.trim();persist('items',it,it.ss?['name','name2']:['name'])});break}
   case 'newtab':modal(t('newTabT'),[{n:'name',l:t('tabNameL')}],v=>{const x={id:uid(),name:v.name.trim(),custom:true,order:Date.now()};data.tabs.push(x);sortTabs();persist('tabs',x);tab=x.id},t('create'));break;
-  case 'rentab':{const x=T(tab);modal(t('renTabT'),[{n:'name',l:t('newName'),v:x.name}],v=>{x.name=v.name.trim();persist('tabs',x,['name'])});break}
-  case 'deltab':{const x=T(tab),ws=data.workouts.filter(q=>q.tab===tab);
-   modal(t('delTabQ',tabName(x),ws.length),[],()=>{deleteWithUndo([['tabs',x],...ws.map(w=>['workouts',w]),...ws.flatMap(w=>itemsOf(w.id).map(i=>['items',i]))]); tab=visibleTabs()[0]?.id||''},t('delBtn'));break}
+  case 'rentab':{const id=d.t||tab,x=T(id);if(!x)break;modal(t('renTabT'),[{n:'name',l:t('newName'),v:x.name}],v=>{x.name=v.name.trim();persist('tabs',x,['name'])});break}
+  case 'deltab':{const id=d.t||tab,x=T(id),ws=data.workouts.filter(q=>q.tab===id);if(!x)break;
+   modal(t('delTabQ',tabName(x),ws.length),[],()=>{deleteWithUndo([['tabs',x],...ws.map(w=>['workouts',w]),...ws.flatMap(w=>itemsOf(w.id).map(i=>['items',i]))]);if(tab===id)tab=visibleTabs()[0]?.id||''},t('delBtn'));break}
   case 'mmap':{const n=+d.n;if(LIB[n])mmOpen(n);break}
   case 'fromlib':{
    const ex=LIB[+d.n],today=iso(),tk=GK[ex[0]],target=T(tk)?tk:(data.tabs[0]&&data.tabs[0].id);
@@ -2455,7 +2591,7 @@ function dragGo(){
  ex.style.width=r.width+'px';ex.style.height=r.height+'px';
  ex.style.transform=`translate(${r.left}px,${r.top}px) scale(1.015)`;
  document.body.classList.add('dragging');
- try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
+ vib(15);
  dragRaf=requestAnimationFrame(dragLoop);
 }
 function dragFollow(){
@@ -2538,7 +2674,7 @@ function snackDragGo(){
  ex.style.width=r.width+'px';ex.style.height=r.height+'px';
  ex.style.transform=`translate(${r.left}px,${r.top}px) scale(1.015)`;
  document.body.classList.add('dragging');
- try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
+ vib(15);
  sdragRaf=requestAnimationFrame(snackDragLoop);
 }
 function snackDragFollow(){
@@ -2853,7 +2989,7 @@ Object.assign(I.en,{bdDay:'Day',bdMonth:'Month',bdYear:'Year',bdDone:'Done',bdNo
 let needLogin=false,started=false,seeded=false,planReady=false;
 const _render=render;
 render=function(){
- document.body.classList.toggle('coach',role==='coach');
+ syncTheme();
  if(!needLogin){
   if(db&&!planReady)return;
   const live=!!db&&(mode==='trainer'||mode==='client');
