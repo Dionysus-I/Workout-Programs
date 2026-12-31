@@ -419,18 +419,18 @@ body.coach .tlogo .eic{filter:drop-shadow(0 0 6px #ffb347aa)}
 @keyframes mnTrail{0%{opacity:0;transform:translateY(-1px) scale(.9)}18%{opacity:.9}100%{opacity:0;transform:translateY(3.4px) scale(.3)}}
 /* ---- Мапа мʼязів ---- */
 .mm{display:block;width:100%;height:100%}
-.mm .bg{fill:#f4f1e9}
-.mm .b path{fill:#4a1e18;stroke:#22100c;stroke-width:1.25;stroke-linejoin:round}
-.mm .sk,.mm .b .sk{fill:#ecdfc8;stroke:#22100c;stroke-width:1.2;stroke-linejoin:round}
-.mm .m{fill:url(#mmg);stroke:#2b100c;stroke-width:.5;stroke-linejoin:round}
-.mm .m.pri{fill:#d83b2f;stroke:#4a0d08}
-.mm .m.sec{fill:#e0903d;stroke:#4a2608}
-.mm .tn{fill:#efe3cd;stroke:#7a6650;stroke-width:.42;stroke-linejoin:round}
-.mm .ln{fill:none;stroke:#2a140f;stroke-width:.45;stroke-linecap:round;opacity:.78}
-.mm .fb{fill:none;stroke:#3a1712;stroke-width:.26;stroke-linecap:round;opacity:.55}
-.mm .sh{fill:#1e0b08;opacity:.22;stroke:none}
-.mm.full .m{fill:#d83b2f;stroke:#4a0d08}
-.mm.full .m.sec{fill:#e0903d;stroke:#4a2608}
+.mm .bg{display:none}
+.mm .b path{fill:#1c2744;stroke:#3d5080;stroke-width:1.1;stroke-linejoin:round}
+.mm .sk,.mm .b .sk{fill:#1c2744;stroke:#3d5080;stroke-width:1.1;stroke-linejoin:round}
+.mm .m{fill:#2b3757;stroke:#0b1226;stroke-width:.6;stroke-linejoin:round}
+.mm .m.pri{fill:#ff405c;stroke:#3a0a14}
+.mm .m.sec{fill:#ffa53d;stroke:#3d2206}
+.mm .tn{fill:#1c2744;stroke:#3d5080;stroke-width:.5;stroke-linejoin:round}
+.mm .ln{fill:none;stroke:#0b1226;stroke-width:.5;stroke-linecap:round;opacity:.55}
+.mm .fb{fill:none;stroke:#0b1226;stroke-width:.34;stroke-linecap:round;opacity:.55}
+.mm .sh{fill:#0b1226;opacity:.35;stroke:none}
+.mm.full .m{fill:#ff405c;stroke:#3a0a14}
+.mm.full .tn,.mm.full .sk,.mm.full .b .sk{fill:#ff405c;stroke:#3a0a14}
 .mmbig{display:flex;justify-content:center;margin:6px auto 0}
 .mmbig .mm{height:min(56vh,400px);width:auto;max-width:100%}
 .mmbig .mm .m.pri{filter:drop-shadow(0 0 2px #ff405cb3)}
@@ -1420,7 +1420,7 @@ function homeHTML(){
   <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico ${FCLS[ic]||''}">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
 </div>`;
 }
-const APP_VER='10';
+const APP_VER='11';
 function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
