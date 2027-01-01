@@ -37,7 +37,7 @@ button.danger:active,body.coach button.danger:active,body.user button.danger:act
 *{box-sizing:border-box;margin:0;padding:0}
 html{background-color:#070b1a}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--text);line-height:1.45;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;background-color:var(--bg);background-image:var(--tbg);background-attachment:fixed}
-.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(92px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(132px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 16px;align-items:start;margin-bottom:16px}
 .burger{width:44px;height:44px;min-height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
 .burger span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}
@@ -1232,7 +1232,7 @@ document.addEventListener('scroll',e=>{
  const el=e.target;if(!el||!el.classList||!el.classList.contains('drum')||!el.classList.contains('open'))return;
  paintDrum(el);
 },true);
-const BNAV=[['home','navHome','home'],['tabs','navTabs','gym'],['nutrition','navNutr','apple'],['lib','navLib','book'],['settings','navMenu','gear']];
+const BNAV=[['home','navHome','home'],['tabs','navTabs','gym'],['nutrition','navNutr','apple'],['lib','navLib','book'],['settings','navMenu','settings']];
 let bnavDrag=null,bnavSkip=false;
 function bnavSlide(anim){
  const el=$('#bnav'),sl=el&&el.querySelector('.bnsl');if(!sl)return;
@@ -1249,7 +1249,7 @@ function renderBnav(){
  if(!show){el.hidden=true;el.innerHTML='';return}
  const old=el.querySelector('button[data-bnav].on'),oldSlide=old?{v:old.dataset.bnav,x:old.offsetLeft,w:old.offsetWidth}:null;
  el.hidden=false;
- el.innerHTML=`<span class="bnsl" aria-hidden="true"></span>`+BNAV.map(([v,k,ic])=>`<button type="button" data-bnav="${v}" class="${view===v?'on':''}${canView(v)?'':' locked'}" aria-label="${esc(t(k))}" title="${esc(t(k))}">${emImg(ic)}</button>`).join('');
+ el.innerHTML=`<span class="bnsl" aria-hidden="true"></span>`+BNAV.map(([v,k,ic])=>`<button type="button" data-bnav="${v}" class="${view===v?'on':''}${canView(v)?'':' locked'}" aria-label="${esc(t(k))}" title="${esc(t(k))}">${icoI(ic)}</button>`).join('');
  const nb=el.querySelector('button[data-bnav].on');
  if(oldSlide&&nb&&oldSlide.v!==nb.dataset.bnav){bnavSlide(false);el.querySelector('.bnsl').style.transform=`translateX(${oldSlide.x}px)`;void el.offsetWidth;bnavSlide(true)}
  else bnavSlide(false);
@@ -1632,7 +1632,7 @@ function homeHTML(){
   <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico ${FCLS[ic]||''}">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
 </div>`;
 }
-const APP_VER='14';
+const APP_VER='15';
 function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
@@ -2269,6 +2269,7 @@ eyeOff:'<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12
 };
 const svgI=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
 const EIC={
+settings:'<path d="M10.0 4.7 L10.3 2.2 L13.7 2.2 L14.0 4.7 L15.7 5.4 L17.7 3.8 L20.2 6.3 L18.6 8.3 L19.3 10.0 L21.8 10.3 L21.8 13.7 L19.3 14.0 L18.6 15.7 L20.2 17.7 L17.7 20.2 L15.7 18.6 L14.0 19.3 L13.7 21.8 L10.3 21.8 L10.0 19.3 L8.3 18.6 L6.3 20.2 L3.8 17.7 L5.4 15.7 L4.7 14.0 L2.2 13.7 L2.2 10.3 L4.7 10.0 L5.4 8.3 L3.8 6.3 L6.3 3.8 L8.3 5.4 Z" fill="#6ea8ff" fill-opacity=".16" stroke="#6ea8ff" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.3" fill="#0a1126" fill-opacity=".55" stroke="#6ea8ff" stroke-width="1.7"/>',
 legs:'<path d="M7 2.6h3.4l.9 6.6c.2 1.5-.3 2.4-.3 3.9v8.3H8.4v-7.6c0-1.2-.5-2-.7-3.1z" fill="#22e4ff" fill-opacity=".10" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.6 2.6H17l.7 5.2c.2 1.4-.3 2.3-.3 3.7v9h-2.7v-8.3c0-1.4-.5-2.3-.7-3.8z" fill="#8b6cff" fill-opacity=".10" stroke="#8b6cff" stroke-width="1.7" stroke-linejoin="round"/>',
 chest:'<path d="M4.6 6.4C7 4.8 9.4 4.4 12 4.4s5 .4 7.4 2v4.3c0 3.5-2.4 5.6-4.7 6.6L12 19.1l-2.7-1.8c-2.3-1-4.7-3.1-4.7-6.6z" fill="#22e4ff" fill-opacity=".08" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="8.5" cy="9.9" rx="2.3" ry="1.9" fill="none" stroke="#8b6cff" stroke-width="1.4"/><ellipse cx="15.5" cy="9.9" rx="2.3" ry="1.9" fill="none" stroke="#8b6cff" stroke-width="1.4"/><path d="M12 5.2v5.6M12 14v4.7" stroke="#b8f6ff" stroke-width="1.2" stroke-linecap="round"/>',
 back:'<path d="M9 3.2c1.1.7 2.1 1.5 3 2.5 1-1 2-1.8 3-2.5 2.7.4 4.6 2.1 4.6 4.6 0 2.7-1.4 4.1-2 6.3-.5 1.9-.4 5.9-2.1 5.9H8.5c-1.7 0-1.6-4-2.1-5.9-.6-2.2-2-3.6-2-6.3 0-2.5 1.9-4.2 4.6-4.6z" fill="#22e4ff" fill-opacity=".08" stroke="#22e4ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6v12.4M7.7 7.3c1.3.7 2.7 1 4.3 1M16.3 7.3c-1.3.7-2.7 1-4.3 1" fill="none" stroke="#8b6cff" stroke-width="1.3" stroke-linecap="round"/>',
