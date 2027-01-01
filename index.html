@@ -344,7 +344,7 @@ body.lock{overflow:hidden}
 #bDel{justify-content:center;text-align:center}
 @media (max-width:640px){
  .top{position:sticky;top:calc(0px - env(safe-area-inset-top,0px));z-index:4;background:transparent;padding:calc(8px + env(safe-area-inset-top,0px)) 0 8px;margin:-8px 0 6px}
- .top::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(0px - max(16px,env(safe-area-inset-left,0px)));right:calc(0px - max(16px,env(safe-area-inset-right,0px)));background-color:var(--bg);background-image:var(--tbg);pointer-events:none}
+ .top::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(0px - max(16px,env(safe-area-inset-left,0px)));right:calc(0px - max(16px,env(safe-area-inset-right,0px)));background-color:var(--bg);background-image:none;pointer-events:none}
  .top .muted{display:none}
  .top h1{font-size:18px}
  input,select,textarea,.setlog input{font-size:16px}
@@ -1632,7 +1632,7 @@ function homeHTML(){
   <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico ${FCLS[ic]||''}">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
 </div>`;
 }
-const APP_VER='15';
+const APP_VER='16';
 function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
