@@ -28,6 +28,7 @@ body.tablock{user-select:none;-webkit-user-select:none}
 button.danger:active,body.coach button.danger:active,body.user button.danger:active,body.plus button.danger:active{color:var(--red);border-color:var(--red);box-shadow:0 0 12px #ff5c8acc,inset 0 0 8px #ff5c8a66}
 #bOut,#bOut:hover,#bOut:active{box-shadow:none!important;border-color:var(--line)!important}
 .msacts .msact.mdel:active,.mealrow .msact.mdel:active{box-shadow:inset 0 0 0 2px var(--red),0 0 12px #ff5c8acc;filter:brightness(1.15)}
+.msacts .msact.medit:active,.mwrap .msact.medit:active{box-shadow:inset 0 0 0 2px var(--cyan),0 0 12px #22e4ffaa;filter:brightness(1.15)}
 </style>
 </head><body>
 <title>Щоденник тренувань</title>
@@ -174,9 +175,9 @@ ol{padding-left:20px;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chips button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:16px;border-color:#22e4ff66;color:var(--text)}
 .perkg{font-style:normal;color:var(--green);font-size:11px;opacity:.9;white-space:nowrap}
-.ntab .nr.c-prot span:first-child{color:var(--green)}
-.ntab .nr.c-fat span:first-child{color:#ffcf5c}
-.ntab .nr.c-carb span:first-child{color:var(--violet)}
+.ntab .nr.c-prot span:first-child{color:#3dffa6;text-shadow:0 0 10px #3dffa6aa}
+.ntab .nr.c-fat span:first-child{color:#ffe64d;text-shadow:0 0 10px #ffe64daa}
+.ntab .nr.c-carb span:first-child{color:#b06bff;text-shadow:0 0 10px #b06bffaa}
 .nutwater{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px}
 .nutwater b{font-variant-numeric:tabular-nums}
 .nutwater .wlab{display:inline-flex;align-items:center;gap:5px;color:var(--cyan)}
@@ -244,7 +245,7 @@ body.coach .nutsect[data-kind="snack"] .nutemj{color:#7fe8a8}
 .nring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .nring .ntr{fill:none;stroke:#141d3a;stroke-width:5.5}
 .nring .nst{fill:none;stroke-width:3.2;stroke-linecap:round;opacity:.16}
-.nring .nsf{fill:none;stroke-width:3.4;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.nring .nsf{fill:none;stroke-width:3.8;stroke-linecap:round;filter:drop-shadow(0 0 2.5px var(--sc,transparent));transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1),stroke .3s}
 .nring .npg{fill:none;stroke:var(--rc);stroke-width:9;stroke-linecap:round;opacity:.4;filter:url(#rglow2);transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1),stroke .3s}
 .nring .npr{fill:none;stroke:var(--rc);stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--rc)) drop-shadow(0 0 7px color-mix(in srgb,var(--rc) 70%,transparent));transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1),stroke .3s}
 .nring .txt{padding:0 8px}
@@ -261,8 +262,8 @@ body.coach .nutsect[data-kind="snack"] .nutemj{color:#7fe8a8}
 .mr2 svg{position:absolute;inset:0;width:100%;height:100%}
 .mr2 circle{fill:none;stroke-width:2.6}
 .mr2 .mtr{stroke:#141d3a}
-.mr2 .mpr{stroke:var(--mc);stroke-linecap:round;filter:drop-shadow(0 0 2px var(--mc));transition:stroke-dashoffset .55s cubic-bezier(.2,.8,.2,1),stroke .3s}
-.mr2 i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--mc);font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.mr2 .mpr{stroke:var(--mc);stroke-linecap:round;filter:drop-shadow(0 0 2px var(--mc)) drop-shadow(0 0 5px color-mix(in srgb,var(--mc) 65%,transparent));transition:stroke-dashoffset .55s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.mr2 i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--mc);font-variant-numeric:tabular-nums;letter-spacing:-.2px;text-shadow:0 0 8px color-mix(in srgb,var(--mc) 70%,transparent)}
 .nutpct{font-size:11px;color:var(--muted);text-align:center;line-height:1.4;font-variant-numeric:tabular-nums}
 .ntab{display:flex;flex-direction:column;font-size:13px;min-width:0}
 .ntab .nr{display:grid;grid-template-columns:minmax(64px,1fr) auto auto;gap:8px;border-top:1px solid var(--line);padding:4px 0;align-items:center}
@@ -692,13 +693,13 @@ body.coach .hrow2:hover{border-color:#ffb347;box-shadow:0 0 11px #ffb34740}
 .searchw .sic{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;pointer-events:none;z-index:61;color:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
 .searchw .sic .ic{width:19px;height:19px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
 .searchw input{padding-left:41px!important}
-.bnav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translate(-50%,0);z-index:18;display:flex;gap:10px;padding:6px;border-radius:27px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(22,27,48,.34);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05);touch-action:none;user-select:none;-webkit-user-select:none}
+.bnav{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:540px;z-index:18;display:flex;gap:8px;padding:6px;border-radius:27px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(22,27,48,.34);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05);touch-action:none;user-select:none;-webkit-user-select:none}
 body.plus .bnav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(24,16,42,.34)}
 body.coach .bnav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(29,22,10,.34)}
 .bnav.hide{display:none}
 .bnav .bnsl{position:absolute;top:6px;left:0;width:0;height:48px;border-radius:21px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);opacity:0;pointer-events:none;transition:transform .34s cubic-bezier(.22,.75,.22,1),width .34s cubic-bezier(.22,.75,.22,1),opacity .2s ease}
 .bnav .bnsl.on{opacity:1}
-.bnav button{position:relative;z-index:1;width:46px;height:48px;padding:0;border:0;border-radius:21px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.bnav button{position:relative;z-index:1;flex:1 1 0;min-width:0;width:auto;height:48px;padding:0;border:0;border-radius:21px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
 .bnav button .eic{width:27px;height:27px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5));transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
 .bnav button.on,.bnav button.hov,.bnav button.tap{background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .bnav button.on .eic{transform:scale(1.1)}
@@ -1644,7 +1645,7 @@ function homeHTML(){
   <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico ${FCLS[ic]||''}">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
 </div>`;
 }
-const APP_VER='18';
+const APP_VER='19';
 function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
@@ -2346,12 +2347,12 @@ function microRing(p,color){
 function nutRing(pctOf,sum,nm,anim){
  const p=Math.max(0,+pctOf('kcal')||0),cl=Math.min(100,p),st=p>102?'st-over':p>=97?'st-full':p>=88?'st-near':'st-ok';
  const C=2*Math.PI*33,off=C*(1-cl/100),R=42,CS=2*Math.PI*R,L=CS*114/360;
- const secs=[['prot','#39e58c'],['fat','#ffcf5c'],['carb','var(--violet)']];
+ const secs=[['prot','#3dffa6'],['fat','#ffe64d'],['carb','#b06bff']];
  let arcs='';
  secs.forEach(([k,col],j)=>{
   const start=(3+j*120)/360*CS,v=Math.max(0,+pctOf(k)||0),f=Math.min(1,v/100),fl=v>102?'var(--red)':col;
   arcs+=`<circle class="nst" cx="46" cy="46" r="${R}" stroke="${col}" stroke-dasharray="${L.toFixed(1)} ${CS.toFixed(1)}" stroke-dashoffset="${(-start).toFixed(1)}"/>`;
-  if(f>0.004)arcs+=`<circle class="nsf" cx="46" cy="46" r="${R}" stroke="${fl}" stroke-dasharray="${(L*f).toFixed(1)} ${CS.toFixed(1)}" stroke-dashoffset="${(-start).toFixed(1)}" style="--len:${(L*f).toFixed(1)}"/>`;
+  if(f>0.004)arcs+=`<circle class="nsf" cx="46" cy="46" r="${R}" stroke="${fl}" stroke-dasharray="${(L*f).toFixed(1)} ${CS.toFixed(1)}" stroke-dashoffset="${(-start).toFixed(1)}" style="--len:${(L*f).toFixed(1)};--sc:${fl}"/>`;
  });
  const sp=[[20,0],[80,.25],[140,.5],[200,.12],[260,.37],[320,.62]].map(([a,d])=>`<i class="sp" style="--a:${a}deg;--d:${d}s"></i>`).join('');
  return `<div class="ring nring ${st}${anim?' anim':''}" role="img" aria-label="${esc(t('dayTotal'))}: ${Math.round(p)}%"><svg viewBox="0 0 92 92" aria-hidden="true"><defs><filter id="rglow2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter></defs><g transform="rotate(-90 46 46)">${arcs}<circle class="ntr" cx="46" cy="46" r="33"/><circle class="npg" cx="46" cy="46" r="33" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--len:${C.toFixed(1)}"/><circle class="npr" cx="46" cy="46" r="33" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--len:${C.toFixed(1)}"/></g></svg><div class="txt"><b>${Math.round(p)}%</b><small>${Math.round(sum.kcal)} / ${nm.kcal} ${esc(t('kcalShort'))}</small></div>${sp}</div>`;
@@ -2411,7 +2412,7 @@ function nutritionHTML(){
  const gline=goal&&gn?`<p class="muted" style="margin-top:4px">${esc(t('goalNow',t(GOALS[goal.goal][0]),goal.target?fmtW(goal.target):'—',wUnitTxt()))}</p>`:'';
  h+=`<div class="card"><h2 class="nutdd">${t('dayTotal')} · ${nice(nutDay)}<button type="button" class="nutedit" data-a="normedit" title="${esc(t('normT'))}" aria-label="${esc(t('normT'))}">${svgI('pen')}</button></h2>${gline}
   <div class="nutend"><div class="nutring">${nutRing(pctOf,sum,norm,ranim)}</div>
-  <div class="ntab">${['prot','fat','carb','kcal'].map(k=>`<div class="nr c-${k}"><span>${t(k)}${k==='prot'&&bw?` <i class="perkg">${rnd1(sum.prot/bw)} ${esc(t('perKg'))}</i>`:''}</span><span class="nv">${k==='kcal'?Math.round(sum.kcal)+' / '+norm.kcal+' '+t('kcalShort'):rnd1(sum[k])+' / '+norm[k]+' '+t('g')}</span>${k==='kcal'?`<span class="np">${Math.round(pctOf(k))}%</span>`:microRing(pctOf(k),k==='prot'?'var(--green)':k==='fat'?'#ffcf5c':'var(--violet)')}</div>`).join('')}</div></div>
+  <div class="ntab">${['prot','fat','carb','kcal'].map(k=>`<div class="nr c-${k}"><span>${t(k)}${k==='prot'&&bw?` <i class="perkg">${rnd1(sum.prot/bw)} ${esc(t('perKg'))}</i>`:''}</span><span class="nv">${k==='kcal'?Math.round(sum.kcal)+' / '+norm.kcal+' '+t('kcalShort'):rnd1(sum[k])+' / '+norm[k]+' '+t('g')}</span>${k==='kcal'?`<span class="np">${Math.round(pctOf(k))}%</span>`:microRing(pctOf(k),k==='prot'?'#3dffa6':k==='fat'?'#ffe64d':'#b06bff')}</div>`).join('')}</div></div>
   <div class="nutsum">${tot('fiber',rnd1(sum.fiber),'g')}${tot('sugar',rnd1(sum.sugar),'g')}${tot('na',Math.round(sum.na),'mgU')}${tot('mg',Math.round(sum.mg),'mgU')}${tot('k',Math.round(sum.k),'mgU')}${tot('ca',Math.round(sum.ca),'mgU')}${tot('fe',rnd1(sum.fe),'mgU')}</div>
   <div class="nutwater"><span class="wlab${wFxOf('drop').c}" style="${wFxOf('drop').s}"><span class="dropwrap">${svgI('drop')}<i class="dr dr1"></i><i class="dr dr2"></i><i class="dr dr3"></i></span> ${esc(t('water'))}</span><b>${wml} / 2000 ${esc(t('ml'))}</b><span class="row"><button type="button" class="wbtn${wFxOf('tap',-250).c}" style="${wFxOf('tap',-250).s}" data-a="water" data-v="-250" aria-label="−250 ${esc(t('ml'))}">${svgI('minus')}</button><button type="button" class="wbtn${wFxOf('tap',250).c}" style="${wFxOf('tap',250).s}" data-a="water" data-v="250" aria-label="+250 ${esc(t('ml'))}">${svgI('plus')}</button></span></div></div>`;
  h+=weekSumHTML();
