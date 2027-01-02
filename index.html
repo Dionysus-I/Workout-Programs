@@ -26,8 +26,9 @@ body.tablock{user-select:none;-webkit-user-select:none}
 .sheetbtns button{width:100%;justify-content:center}
 /* ---- Червоне світіння корзин у «Харчуванні» ---- */
 button.danger:active,body.coach button.danger:active,body.user button.danger:active,body.plus button.danger:active{color:var(--red);border-color:var(--red);box-shadow:0 0 12px #ff5c8acc,inset 0 0 8px #ff5c8a66}
-#bOut,#bOut:hover{box-shadow:none!important;border-color:var(--line)!important}
-#bOut:active,body.coach #bOut:active,body.user #bOut:active,body.plus #bOut:active{color:var(--red);border-color:var(--red);box-shadow:0 0 12px #ff5c8acc,inset 0 0 8px #ff5c8a66;filter:brightness(1.15)}
+#bOut,#bOut:not(:active){box-shadow:none!important}
+#bOut,#bOut:hover:not(:active){border-color:var(--line)!important}
+#bOut:active,#bOut:hover:active,body.coach #bOut:active,body.coach #bOut:hover:active,body.user #bOut:active,body.user #bOut:hover:active,body.plus #bOut:active,body.plus #bOut:hover:active{color:var(--red)!important;border-color:var(--red)!important;box-shadow:0 0 12px #ff5c8acc,inset 0 0 8px #ff5c8a66!important;filter:brightness(1.15)}
 .msacts .msact.mdel:active,.mealrow .msact.mdel:active{box-shadow:inset 0 0 0 2px var(--red),0 0 12px #ff5c8acc;filter:brightness(1.15)}
 </style>
 </head><body>
