@@ -695,11 +695,12 @@ body.coach .hrow2:hover{border-color:#ffb347;box-shadow:0 0 11px #ffb34740}
 .bnav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translate(-50%,0);z-index:18;display:flex;gap:10px;padding:6px;border-radius:27px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(22,27,48,.34);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05);touch-action:none;user-select:none;-webkit-user-select:none}
 body.plus .bnav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(24,16,42,.34)}
 body.coach .bnav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(29,22,10,.34)}
+.bnav.hide{display:none}
 .bnav .bnsl{position:absolute;top:6px;left:0;width:0;height:48px;border-radius:21px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);opacity:0;pointer-events:none;transition:transform .34s cubic-bezier(.22,.75,.22,1),width .34s cubic-bezier(.22,.75,.22,1),opacity .2s ease}
 .bnav .bnsl.on{opacity:1}
 .bnav button{position:relative;z-index:1;width:46px;height:48px;padding:0;border:0;border-radius:21px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
 .bnav button .eic{width:27px;height:27px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5));transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
-.bnav button.on,.bnav button.hov{background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.bnav button.on,.bnav button.hov,.bnav button.tap{background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .bnav button.on .eic{transform:scale(1.1)}
 .bnav button.locked .eic{opacity:.55}
 .ditem.locked{opacity:.72}
@@ -1259,7 +1260,9 @@ function bnavGo(v){
  if(!canView(v)){paywallModal(v);return}
  setDrawer(false);
  if(view===v){window.scrollTo({top:0,behavior:'smooth'});return}
- navPush();view=v;render();window.scrollTo(0,0);
+ const el=$('#bnav'),tb=el&&el.querySelector(`button[data-bnav="${v}"]`);
+ if(tb)tb.classList.add('tap');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(view===v)return;navPush();view=v;render();window.scrollTo(0,0)}));
 }
 document.addEventListener('pointerdown',e=>{
  const btn=e.target.closest&&e.target.closest('#bnav button[data-bnav]');if(!btn)return;
@@ -1393,7 +1396,8 @@ const navTxt=k=>t(k).replace(/^[^\p{L}\p{N}]+/u,'');
 const drawerHTML=()=>`
  <div class="dh">${titleHTML()}<p class="muted">${esc(t(role==='coach'?'subCoach':'sub'))}</p><button id="status" type="button" class="pill" data-a="liveinfo"></button></div>
  <nav class="dnav">${[['progress','navProgress','chart'],['measure','navMeasure','ruler']].map(([v,k,ic])=>`<button class="ditem ${view===v?'on':''}${canView(v)?'':' locked'}" data-view="${v}"><span class="dlab"><span class="dic k-${v}">${svgI(ic)}</span><span>${esc(navTxt(k))}</span></span></button>`).join('')}</nav>
- <div class="dsep"></div>`;
+ <div class="dsep"></div>
+ ${mode==='trainer'?`${viewUid?'':`<div class="dsub"><b>${esc(t('myCodeT'))}: ${esc(myCode||'…')}${myCode?` <button class="cpbtn" type="button" data-a="copycode" aria-label="${esc(t('copyCode'))}" title="${esc(t('copyCode'))}">${emImg('copy')}</button>`:''}</b><p class="muted">${esc(t('codeHint'))}</p></div>`}${viewUid?`<button class="ditem" data-a="backclient"><span class="dlab"><span class="dic k-coach">${svgI('whistle')}</span><span>${esc(t('trainerMode'))}</span></span></button>`:''}${clients.length?clients.map(c=>`<button class="ditem ${viewUid===c.uid?'on':''}" data-client="${esc(c.uid)}"><span class="dlab"><span class="dic k-client">${svgI('user')}</span><span>${esc(c.email||c.uid)}</span></span></button>`).join(''):`<p class="muted" style="padding:0 12px">${esc(t('noClients'))}</p>`}`:''}`;
 let drawerOpen=false,drawerPrev=null;
 function setDrawer(open){
  const was=drawerOpen;drawerOpen=open;
@@ -1632,7 +1636,7 @@ function homeHTML(){
   <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico ${FCLS[ic]||''}">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
 </div>`;
 }
-const APP_VER='16';
+const APP_VER='17';
 function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
@@ -2089,6 +2093,7 @@ function mmOpen(i){
  const chips=arr=>arr.map(k=>{const n=MMN[k];return n?`<span><i></i>${esc(n[lang==='en'?1:0])}</span>`:''}).join('');
  const legend=(pri.length?`<div class="mmtier pri"><b>${esc(t('mmPrimary'))}</b><div class="mmlegend">${chips(pri)}</div></div>`:'')+(sec.length?`<div class="mmtier sec"><b>${esc(t('mmSecondary'))}</b><div class="mmlegend sec">${chips(sec)}</div></div>`:'');
  m.innerHTML=`<form role="dialog" aria-modal="true" aria-label="${esc(exName(e))}"><h2>${esc(exName(e))}</h2><div class="mmbig">${mmSvg(i)}</div><div class="mmcaps">${v.f?`<span>${esc(t('mmFront'))}</span>`:''}${v.b?`<span>${esc(t('mmBack'))}</span>`:''}</div>${legend||`<div class="mmlegend"><span class="muted">${esc(t('mmNone'))}</span></div>`}${a?`<p class="muted mmacc">${esc(t('accent'))}${esc(a)}</p>`:''}<div class="row" style="margin-top:12px"><button type="button" data-close>${esc(t('closeBtn'))}</button></div></form>`;
+ const bn=$('#bnav');if(bn)bn.classList.add('hide');
  modalPrev=document.activeElement;m.classList.add('open');
  m.querySelector('button').focus({preventScroll:true});
 }
@@ -2457,7 +2462,7 @@ function modal(title,fields,ok,okText,opt){
  m.querySelector('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(fields.some(f=>(f.req!==undefined?f.req:!(opt&&opt.any))&&!String(v[f.n]??'').trim()))return toast(t('fillAll'));if(opt&&opt.check&&opt.check(v)===false)return;close();ok(v);save();render()};
  m.querySelector('input,select,button').focus({preventScroll:true});
 }
-const close=()=>{const m=$('#modal'),was=m.classList.contains('open');m.classList.remove('open');if(was&&modalPrev&&modalPrev.isConnected)try{modalPrev.focus({preventScroll:true})}catch(e){}if(was){try{topSc()}catch(e){}setTimeout(()=>{try{topSc()}catch(e){}},60)}};
+const close=()=>{const m=$('#modal'),was=m.classList.contains('open');m.classList.remove('open');const bn=$('#bnav');if(bn)bn.classList.remove('hide');if(was&&modalPrev&&modalPrev.isConnected)try{modalPrev.focus({preventScroll:true})}catch(e){}if(was){try{topSc()}catch(e){}setTimeout(()=>{try{topSc()}catch(e){}},60)}};
 const tabOptions=()=>visibleTabs().map(x=>[x.id,tabName(x)]);
 let calY=0,calM=0;
 function calHTML(){
