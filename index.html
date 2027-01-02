@@ -701,7 +701,7 @@ body.coach .hrow2:hover{border-color:#ffb347;box-shadow:0 0 11px #ffb34740}
 .bnav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translate(-50%,0);z-index:18;display:flex;gap:10px;padding:6px;border-radius:27px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(22,27,48,.34);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05);touch-action:none;user-select:none;-webkit-user-select:none}
 body.plus .bnav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(24,16,42,.34)}
 body.coach .bnav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(29,22,10,.34)}
-.bnav .bnsl{position:absolute;top:6px;left:0;width:0;height:48px;border-radius:21px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);opacity:0;pointer-events:none;transition:transform .34s cubic-bezier(.22,.75,.22,1),width .34s cubic-bezier(.22,.75,.22,1),opacity .2s ease}
+.bnav .bnsl{position:absolute;top:6px;left:0;width:0;height:48px;border-radius:21px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);opacity:0;pointer-events:none;transition:transform .36s cubic-bezier(.25,.8,.25,1),width .36s cubic-bezier(.25,.8,.25,1),opacity .2s ease}
 .bnav .bnsl.on{opacity:1}
 .bnav button{position:relative;z-index:1;width:46px;height:48px;padding:0;border:0;border-radius:21px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
 .bnav button .eic{width:27px;height:27px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5));transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
@@ -1249,18 +1249,16 @@ function bnavSlide(anim){
  const r=b.getBoundingClientRect();
  sl.style.width=r.width+'px';sl.style.transform=`translateX(${r.left-el.getBoundingClientRect().left}px)`;
 }
-function bnavCurX(el){const sl=el.querySelector('.bnsl');if(!sl)return 0;const r=sl.getBoundingClientRect(),er=el.getBoundingClientRect();return Math.round(r.left-er.left)}const bnavCurV=()=>{const el=$('#bnav');if(!el)return '';const sl=el.querySelector('.bnsl'),b=el.querySelector('button[data-bnav].on');if(!sl||!b||!sl.classList.contains('on')||sl.getAnimations&&sl.getAnimations().length===0)return '';return b.dataset.bnav};
 function renderBnav(){
  const el=$('#bnav');if(!el)return;
  const show=!needLogin&&view!=='start'&&!document.getElementById('join');
  if(!show){el.hidden=true;el.innerHTML='';return}
- const oldX=el.querySelector('.bnsl')?el.style.getPropertyValue('--bx'):'',oldV=el.dataset.bv||'';const oldSlide=(oldV&&oldX)?{v:oldV,x:parseFloat(oldX)||0,w:parseFloat(el.style.getPropertyValue('--bw'))||0}:null;
+ const old=el.querySelector('button[data-bnav].on'),oldSlide=old?{v:old.dataset.bnav,x:old.offsetLeft,w:old.offsetWidth}:null;
  el.hidden=false;
  el.innerHTML=`<span class="bnsl" aria-hidden="true"></span>`+BNAV.map(([v,k,ic])=>`<button type="button" data-bnav="${v}" class="${view===v?'on':''}${canView(v)?'':' locked'}" aria-label="${esc(t(k))}" title="${esc(t(k))}">${icoI(ic)}</button>`).join('');
  const nb=el.querySelector('button[data-bnav].on');
- if(oldSlide&&nb&&oldSlide.v!==nb.dataset.bnav){bnavSlide(false);el.style.setProperty('--bx',oldSlide.x+'px');const ps=el.querySelector('.bnsl');ps.style.transform=`translateX(${oldSlide.x}px)`;if(oldSlide.w)ps.style.width=oldSlide.w+'px';void el.offsetWidth;bnavSlide(true)}
+ if(oldSlide&&nb&&oldSlide.v!==nb.dataset.bnav){bnavSlide(false);const ps=el.querySelector('.bnsl');ps.style.transform=`translateX(${oldSlide.x}px)`;ps.style.width=oldSlide.w+'px';void el.offsetWidth;bnavSlide(true)}
  else bnavSlide(false);
- el.dataset.bv=nb?nb.dataset.bnav:'';if(nb){el.style.setProperty('--bx',nb.offsetLeft+'px');el.style.setProperty('--bw',nb.offsetWidth+'px')}
 }
 window.addEventListener('resize',()=>bnavSlide(false));
 function bnavGo(v){
