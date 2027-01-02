@@ -693,7 +693,7 @@ body.coach .hrow2:hover{border-color:#ffb347;box-shadow:0 0 11px #ffb34740}
 .searchw .sic{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;pointer-events:none;z-index:61;color:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
 .searchw .sic .ic{width:19px;height:19px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
 .searchw input{padding-left:41px!important}
-.bnav{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:540px;z-index:18;display:flex;gap:8px;padding:6px;border-radius:27px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(22,27,48,.34);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05);touch-action:none;user-select:none;-webkit-user-select:none}
+.bnav{position:fixed;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:0;margin:0 auto;max-width:540px;z-index:18;display:flex;gap:8px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(22,27,48,.34);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05);touch-action:none;user-select:none;-webkit-user-select:none}
 body.plus .bnav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(24,16,42,.34)}
 body.coach .bnav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(29,22,10,.34)}
 .bnav.hide{display:none}
@@ -701,9 +701,12 @@ body.coach .bnav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(25
 .bnav .bnsl.on{opacity:1}
 .bnav button{position:relative;z-index:1;flex:1 1 0;min-width:0;width:auto;height:48px;padding:0;border:0;border-radius:21px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
 .bnav button .eic{width:27px;height:27px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5));transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.bnav button .bic{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--cyan);filter:drop-shadow(0 0 2px var(--cyan)) drop-shadow(0 0 6px color-mix(in srgb,var(--cyan) 70%,transparent));transition:transform .2s cubic-bezier(.3,1.4,.5,1),filter .2s ease,color .2s ease}
 .bnav button.on,.bnav button.hov,.bnav button.tap{background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .bnav button.on .eic{transform:scale(1.1)}
+.bnav button.on .bic{transform:scale(1.12);filter:drop-shadow(0 0 3px var(--cyan)) drop-shadow(0 0 9px var(--cyan)) drop-shadow(0 0 16px color-mix(in srgb,var(--cyan) 55%,transparent))}
 .bnav button.locked .eic{opacity:.55}
+.bnav button.locked .bic{opacity:.55}
 .ditem.locked{opacity:.72}
 .bnav button:active{transform:scale(.9)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bnav{background:rgba(20,25,44,.94)}}
@@ -1234,7 +1237,7 @@ document.addEventListener('scroll',e=>{
  const el=e.target;if(!el||!el.classList||!el.classList.contains('drum')||!el.classList.contains('open'))return;
  paintDrum(el);
 },true);
-const BNAV=[['home','navHome','home'],['tabs','navTabs','gym'],['nutrition','navNutr','apple'],['lib','navLib','book'],['settings','navMenu','settings']];
+const BNAV=[['home','navHome','home'],['tabs','navTabs','dumb'],['nutrition','navNutr','apple'],['lib','navLib','book'],['settings','navMenu','gear']];
 let bnavDrag=null,bnavSkip=false;
 function bnavSlide(anim){
  const el=$('#bnav'),sl=el&&el.querySelector('.bnsl');if(!sl)return;
@@ -1251,13 +1254,13 @@ function renderBnav(){
  if(!show){el.hidden=true;el.innerHTML='';return}
  const old=el.querySelector('button[data-bnav].on'),oldSlide=old?{v:old.dataset.bnav,x:old.offsetLeft,w:old.offsetWidth}:null;
  el.hidden=false;
- el.innerHTML=`<span class="bnsl" aria-hidden="true"></span>`+BNAV.map(([v,k,ic])=>`<button type="button" data-bnav="${v}" class="${view===v?'on':''}${canView(v)?'':' locked'}" aria-label="${esc(t(k))}" title="${esc(t(k))}">${icoI(ic)}</button>`).join('');
+ el.innerHTML=`<span class="bnsl" aria-hidden="true"></span>`+BNAV.map(([v,k,ic])=>`<button type="button" data-bnav="${v}" class="${view===v?'on':''}${canView(v)?'':' locked'}" aria-label="${esc(t(k))}" title="${esc(t(k))}">${bnavIco(ic)}</button>`).join('');
  const nb=el.querySelector('button[data-bnav].on');
  if(oldSlide&&nb&&oldSlide.v!==nb.dataset.bnav){bnavSlide(false);el.querySelector('.bnsl').style.transform=`translateX(${oldSlide.x}px)`;void el.offsetWidth;bnavSlide(true)}
  else bnavSlide(false);
 }
 window.addEventListener('resize',()=>bnavSlide(false));
-const BNAV_SUB=['profile','sub','lang','notif','privacy','terms'];
+const BNAV_SUB=['progress','measure','profile','sub','lang','notif','privacy','terms'];
 function bnavTyping(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('#main [data-w]')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
 function bnavSync(){const bn=$('#bnav');if(!bn)return;const md=$('#modal');bn.classList.toggle('hide',BNAV_SUB.includes(view)||!!(md&&md.classList.contains('open'))||bnavTyping())}
 document.addEventListener('focusin',e=>{if(e.target&&e.target.closest&&e.target.closest('#main [data-w]'))bnavSync()});
@@ -1270,7 +1273,7 @@ function bnavGo(v){
  if(view===v){window.scrollTo({top:0,behavior:'smooth'});return}
  const el=$('#bnav'),tb=el&&el.querySelector(`button[data-bnav="${v}"]`);
  if(tb)tb.classList.add('tap');
- const go=()=>{if(view===v)return;navPush();view=v;render();window.scrollTo(0,0)};
+ const go=()=>{if(view===v)return;navStack=[];navRestore=null;navBacking=false;view=v;render();window.scrollTo(0,0)};
  if(wasDrawer)setTimeout(go,240);else requestAnimationFrame(()=>requestAnimationFrame(go));
 }
 document.addEventListener('pointerdown',e=>{
@@ -1390,14 +1393,14 @@ const navSnap=()=>({view,viewUid,tab,csub,shot:navShot()});
 function navPush(){navStack.push(navSnap())}
 function navBack(){
  if(drawerOpen){setDrawer(false);return true}
- if(!navStack.length){if(viewUid){switchData('');return true}if(view!=='home'){setDrawer(false);view='home';render();return true}return false}
+ if(!navStack.length){if(viewUid){switchData('');return true}return false}
  const s=navStack.pop();
  if(s.viewUid!==viewUid){navRestore=s;navBacking=true;switchData(s.viewUid);return true}
  view=s.view;tab=s.tab;if(s.csub)csub=s.csub;setDrawer(false);if(!canView(view))view='tabs';render();return true;
 }
 function syncBack(){
  const b=$('#bBack');if(!b)return;
- b.hidden=needLogin||view==='start'||!(navStack.length||drawerOpen||viewUid||view!=='home');
+ b.hidden=needLogin||view==='start'||!(navStack.length||viewUid);
  b.setAttribute('aria-label',t('backT'));b.title=t('backT');
 }
 const titleHTML=()=>`<span class="tlogo">${emImg(EIC[profile.avatar]?profile.avatar:(role==='coach'?'coach':'squat'))}</span><span class="grad">${esc(titleText())}</span>`;
@@ -1645,7 +1648,7 @@ function homeHTML(){
   <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico ${FCLS[ic]||''}">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
 </div>`;
 }
-const APP_VER='19';
+const APP_VER='20';
 function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
@@ -2317,6 +2320,7 @@ rocket:'<g transform="translate(12 20.8)"><circle class="fx rk1" r=".85" fill="#
 };
 const emImg=k=>EIC[k]?`<svg class="eic ${k}" viewBox="0 0 24 24" aria-hidden="true">${EIC[k]}${EAN[k]||''}</svg>`:'';
 const icoI=k=>emImg(k)||svgI(k);
+const bnavIco=k=>`<svg class="bic ${k}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
 const EMO={breakfast:'rise',lunch:'sun',dinner:'moon',snack:'cookie'};
 const emoI=k=>svgI(EMO[k]||EMO.snack);
 function nutSections(){
@@ -2792,9 +2796,9 @@ document.addEventListener('click',e=>{
   case 'picklvl':{const pf=b.closest('form');if(!pf)break;const box=b.closest('.lvbox');if(box){lvSet(box,d.v||'');break}pf.querySelectorAll(`.lvlpick button[data-f="${d.f}"]`).forEach(x=>x.classList.toggle('on',x===b));const h=pf.querySelector(`input[name="${d.f}"]`);if(h)h.value=d.v||'';break}
   case 'copycode':{const code=myCode||'';if(!code)break;const btn=b;
    copyText(code).then(()=>{toast(t('codeCopied'));btn.classList.add('ok');btn.innerHTML=svgI('check');btn.title=t('codeCopied');btn.setAttribute('aria-label',t('codeCopied'));clearTimeout(btn._okTm);btn._okTm=setTimeout(()=>{if(btn.isConnected){btn.classList.remove('ok');btn.innerHTML=emImg('copy');btn.title=t('copyCode');btn.setAttribute('aria-label',t('copyCode'))}},1500)}).catch(()=>toast(t('copyFail')));break}
-  case 'hcont':{const w=homeLast()[0];navPush();view='tabs';if(w){tab=w.tab;if(folded.has(w.id)){folded.delete(w.id);saveFolded()}}setDrawer(false);render();if(w){const el=[...document.querySelectorAll('#main [data-w]')].find(n=>n.dataset.w===w.id);if(el)try{el.scrollIntoView({block:'start'})}catch(e){}}break}
+  case 'hcont':{const w=homeLast()[0];navStack=[];navRestore=null;view='tabs';if(w){tab=w.tab;if(folded.has(w.id)){folded.delete(w.id);saveFolded()}}setDrawer(false);render();if(w){const el=[...document.querySelectorAll('#main [data-w]')].find(n=>n.dataset.w===w.id);if(el)try{el.scrollIntoView({block:'start'})}catch(e){}}break}
   case 'haddex':{if(!canEdit())break;const w=homeLast()[0];if(!w){const tid=T(tab)?tab:(data.tabs[0]&&data.tabs[0].id);if(!tid){toast(t('noTabs'));break}modal(t('newWT'),workoutFields({tab:tid,date:iso()}),v=>createW(v),t('create'));break}
-   navPush();view='tabs';tab=w.tab;if(folded.has(w.id)){folded.delete(w.id);saveFolded()}setDrawer(false);render();const el=[...document.querySelectorAll('#main [data-w]')].find(n=>n.dataset.w===w.id);if(el){try{el.scrollIntoView({block:'center'})}catch(e){}const inp=el.querySelector('input[name=n1]');if(inp)try{inp.focus({preventScroll:true})}catch(e){}}break}
+   navStack=[];navRestore=null;view='tabs';tab=w.tab;if(folded.has(w.id)){folded.delete(w.id);saveFolded()}setDrawer(false);render();const el=[...document.querySelectorAll('#main [data-w]')].find(n=>n.dataset.w===w.id);if(el){try{el.scrollIntoView({block:'center'})}catch(e){}const inp=el.querySelector('input[name=n1]');if(inp)try{inp.focus({preventScroll:true})}catch(e){}}break}
   case 'new':{const tid=tab;if(!T(tid)){toast(t('noTabs'));break}
    modal(t('newWT'),workoutFields({tab:tid,date:iso()}),v=>createW(v),t('create'));break}
   case 'edit':if(!canEdit())break;modal(t('editWT'),workoutFields(w),v=>{w.tab=v.tab;w.title=tabName(T(v.tab));w.date=v.date;day=w.date;tab=w.tab;persist('workouts',w,['title','tab','date'])});break;
