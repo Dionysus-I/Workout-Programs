@@ -1256,13 +1256,21 @@ function renderBnav(){
  else bnavSlide(false);
 }
 window.addEventListener('resize',()=>bnavSlide(false));
+const BNAV_SUB=['profile','sub','lang','notif','privacy','terms'];
+function bnavTyping(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('#main [data-w]')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
+function bnavSync(){const bn=$('#bnav');if(!bn)return;const md=$('#modal');bn.classList.toggle('hide',BNAV_SUB.includes(view)||!!(md&&md.classList.contains('open'))||bnavTyping())}
+document.addEventListener('focusin',e=>{if(e.target&&e.target.closest&&e.target.closest('#main [data-w]'))bnavSync()});
+document.addEventListener('focusout',()=>setTimeout(bnavSync,0));
+window.addEventListener('scroll',()=>{if(bnavTyping())bnavSync()},{passive:true});
 function bnavGo(v){
  if(!canView(v)){paywallModal(v);return}
+ const wasDrawer=drawerOpen;
  setDrawer(false);
  if(view===v){window.scrollTo({top:0,behavior:'smooth'});return}
  const el=$('#bnav'),tb=el&&el.querySelector(`button[data-bnav="${v}"]`);
  if(tb)tb.classList.add('tap');
- requestAnimationFrame(()=>requestAnimationFrame(()=>{if(view===v)return;navPush();view=v;render();window.scrollTo(0,0)}));
+ const go=()=>{if(view===v)return;navPush();view=v;render();window.scrollTo(0,0)};
+ if(wasDrawer)setTimeout(go,240);else requestAnimationFrame(()=>requestAnimationFrame(go));
 }
 document.addEventListener('pointerdown',e=>{
  const btn=e.target.closest&&e.target.closest('#bnav button[data-bnav]');if(!btn)return;
@@ -1636,7 +1644,7 @@ function homeHTML(){
   <div class="feat">${FEATS.map(([ic,k])=>`<div><span class="hico ${FCLS[ic]||''}">${svgI(ic)}</span><span>${esc(t(k))}</span></div>`).join('')}</div></div>
 </div>`;
 }
-const APP_VER='17';
+const APP_VER='18';
 function settingsHTML(){
  return `<div class="card"><h2><span class="hico">${svgI('gear')}</span>${esc(navTxt('navMenu'))}</h2><div class="setrow" style="margin-top:12px">
   <button type="button" class="ditem" data-a="profile"><span class="dlab"><span>${esc(t('myProfile'))}</span></span></button>
@@ -1895,6 +1903,7 @@ function render(){
  topSc();
  tourTick();
  syncBack();
+ bnavSync();
 }
 let dirty=false;
 function softRender(){
@@ -2093,8 +2102,8 @@ function mmOpen(i){
  const chips=arr=>arr.map(k=>{const n=MMN[k];return n?`<span><i></i>${esc(n[lang==='en'?1:0])}</span>`:''}).join('');
  const legend=(pri.length?`<div class="mmtier pri"><b>${esc(t('mmPrimary'))}</b><div class="mmlegend">${chips(pri)}</div></div>`:'')+(sec.length?`<div class="mmtier sec"><b>${esc(t('mmSecondary'))}</b><div class="mmlegend sec">${chips(sec)}</div></div>`:'');
  m.innerHTML=`<form role="dialog" aria-modal="true" aria-label="${esc(exName(e))}"><h2>${esc(exName(e))}</h2><div class="mmbig">${mmSvg(i)}</div><div class="mmcaps">${v.f?`<span>${esc(t('mmFront'))}</span>`:''}${v.b?`<span>${esc(t('mmBack'))}</span>`:''}</div>${legend||`<div class="mmlegend"><span class="muted">${esc(t('mmNone'))}</span></div>`}${a?`<p class="muted mmacc">${esc(t('accent'))}${esc(a)}</p>`:''}<div class="row" style="margin-top:12px"><button type="button" data-close>${esc(t('closeBtn'))}</button></div></form>`;
- const bn=$('#bnav');if(bn)bn.classList.add('hide');
  modalPrev=document.activeElement;m.classList.add('open');
+ bnavSync();
  m.querySelector('button').focus({preventScroll:true});
 }
 
@@ -2446,6 +2455,7 @@ function mealSheet(key,label,editId){
  <div class="row" style="margin-top:14px"><button class="primary">${ed?t('save'):t('add')}</button>${ed?'':`<button type="button" data-a="newfood">${t('ownFood')}</button>`}<button type="button" data-close>${t('cancel')}</button></div></form>`;
  modalPrev=document.activeElement;
  m.classList.add('open');
+ bnavSync();
  initDrums();
  nutHint(m.querySelector('form'));
  m.querySelector('input').focus({preventScroll:true});
@@ -2462,7 +2472,7 @@ function modal(title,fields,ok,okText,opt){
  m.querySelector('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(fields.some(f=>(f.req!==undefined?f.req:!(opt&&opt.any))&&!String(v[f.n]??'').trim()))return toast(t('fillAll'));if(opt&&opt.check&&opt.check(v)===false)return;close();ok(v);save();render()};
  m.querySelector('input,select,button').focus({preventScroll:true});
 }
-const close=()=>{const m=$('#modal'),was=m.classList.contains('open');m.classList.remove('open');const bn=$('#bnav');if(bn)bn.classList.remove('hide');if(was&&modalPrev&&modalPrev.isConnected)try{modalPrev.focus({preventScroll:true})}catch(e){}if(was){try{topSc()}catch(e){}setTimeout(()=>{try{topSc()}catch(e){}},60)}};
+const close=()=>{const m=$('#modal'),was=m.classList.contains('open');m.classList.remove('open');bnavSync();if(was&&modalPrev&&modalPrev.isConnected)try{modalPrev.focus({preventScroll:true})}catch(e){}if(was){try{topSc()}catch(e){}setTimeout(()=>{try{topSc()}catch(e){}},60)}};
 const tabOptions=()=>visibleTabs().map(x=>[x.id,tabName(x)]);
 let calY=0,calM=0;
 function calHTML(){
@@ -2745,7 +2755,7 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
  if(d.lang){lang=d.lang;try{localStorage.setItem(langKey(),lang)}catch(x){}return render()}
  if(d.bnav){if(bnavSkip){bnavSkip=false;return}bnavGo(d.bnav);return}
- if(d.view){if(!canView(d.view)){setDrawer(false);paywallModal(d.view);return}if(d.view!==view)navPush();view=d.view;setDrawer(false);return render()}
+ if(d.view){if(!canView(d.view)){setDrawer(false);paywallModal(d.view);return}setDrawer(false);setTimeout(()=>{if(d.view!==view)navPush();view=d.view;render()},240);return}
  if(d.csub){csub=d.csub;try{localStorage.setItem(LK+'.csub',csub)}catch(x){}return render()}
  if(d.tab){tab=d.tab;return render()}
  if(d.group){group=d.group;return render()}
